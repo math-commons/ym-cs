@@ -1,0 +1,114 @@
+import LevelAngularBox
+/-!
+# An angular phase criterion for infinite volume and the physical mass gap
+-/
+set_option autoImplicit false
+noncomputable section
+open Finset Filter Real MeasureTheory
+open scoped Classical Topology Matrix.Norms.L2Operator
+namespace YMCS.Level.PureGuard
+open YMCS.Torus YMCS.Torus.Vacuum Comparison Cells Forest Slice Prediction
+open Slice.Continuation ScoreRows ScoreRows.Propagation Assembly
+open YMCS.Ward.Path YMCS.HighForm.Series
+open YMCS.Level.Noise
+open YMCS.AbsoluteSeries YMCS.AbsoluteComposition YMCS.Evaluation YMCS.MeanSeries
+open YMCS.SpatialCost YMCS.RowSubstitution YMCS.ImplicitRows
+open YMCS.Degrees YMCS.SeriesGradient YMCS.ClassicalTail
+open Schur.Window Schur.Window.Density
+open ScoreRows.Propagation.VacuumDensity.Mixed
+variable {l : ℕ+} {M : Shape} {r K ε β y h a : ℝ}
+open ScoreRows.Propagation.VacuumDensity
+open Slice.Continuation.Combined.Axial Smoothing.MatrixData
+open YMCS.Marked.FiniteLevel.FiveBox.LocalDet
+open scoped ComplexConjugate
+variable {U V W : Field M} {g : Frames M} {A : Field M → ℝ} {C : Schur.Cov M}
+  {G : Dens M} {I : Laws M} {P : Plan l 1} {n k : ℕ} {J t ρ : ℝ}
+variable {F : Field M → ℝ} {c q : ℝ} {hr : 0 < r}
+variable {ht : 0 < t} {D : Field M → ℝ}
+variable {s b u η : ℝ}
+open YMCS.Torus.Vacuum.Slice.Continuation.Combined.Axial.RegularCover
+open YMCS.Torus.WilsonLoop.Time.Step YMCS.Marked.FiniteLevel.Depth
+open YMCS.Contour YMCS.Marked.FiniteLevel YMCS.Marked.FiniteLevel.FiveBox
+open YMCS.Marked.FiniteLevel.FiveBox.SiteCut.Positive
+open scoped ENNReal
+variable {p₀ : PhaseConstants} {W₀ : Comparison.Window l M} {I₀ : Laws (fine l M)}
+variable {m d n₀ j b₀ : ℕ} {v w p δ σ θ z u₀ α D₀ E : ℝ}
+  {γ : Grid D₀ θ k l.val} {R : Shape3} {X : ℕ → Record} {x : Record}
+
+variable {i : ℕ} {Y : Shape3 → ℕ → Record} {Q : Shape3 → Prop} {L : ℝ}
+
+variable {w ξ D₁ τ : ℝ}
+namespace AngularTest
+open Orbit
+open Tent
+variable {L₀ θ₀ ρ₀ q₁ w₁ D₂ : ℝ} {m₁ : ℕ}
+variable {src : Setup γ P a h s δ p w r u₀ d m m₁ t J ρ ρ₀ w₁ q₁ τ D₁ p₀}
+open YMCS.Marked.InfiniteBox
+open YMCS.Marked.FiniteLevel.MixedUV
+open YMCS.Marked.FiniteLevel.MixedUV.Axial.Fourier
+open YMCS.Marked.InfiniteBox.FiniteRead.Fusion
+open YMCS.Marked.XJ.Match.Compatible
+theorem criterion :
+    ∃ L₀ : ℝ, ∀ l : ℕ+, Odd l.val → 32 ≤ l.val → L₀ < l.val →
+      ∃ P : Plan l 1,
+      ∀ a ρ : ℝ, 0 < a → 0 < ρ →
+        ∃ h₀, 0 < h₀ ∧ ∀ h, 0 < h → h ≤ h₀ →
+          ∃ ρ₀ w₁ limit, 0 < ρ₀ ∧ 0 < w₁ ∧ 0 < limit ∧ ∀ u₀, 0 < u₀ → u₀ ≤ limit →
+            ∃ e, 0 < e ∧ ∀ s, 0 < s → s ≤ e →
+              ∃ (d : ℕ) (upper : ℝ), 0 < upper ∧ ∀ δ, 0 < δ → δ ≤ upper →
+                ∃ p w r m, Buffered P a h s δ p w r u₀ d m ∧
+                ∀ t J : ℝ, ∀ ht : 0 < t, 0 ≤ J →
+                ∃ τ : ℝ, 0 < τ ∧
+                ∃ σ₀ θ₀ : ℝ, 0 < σ₀ ∧ 0 < θ₀ ∧
+                ∀ σ, 0 < σ → σ ≤ σ₀ → ∀ θ, 0 < θ → θ ≤ θ₀ →
+                ∀ D, 0 < D → 8*θ ≤ D*t → ∀ E, 0 < E →
+                  ∃ᶠ k : ℕ in atTop, ∃ g : Grid D θ k l.val,
+                    Delayed P a h s δ p w r σ d g.scheme k ∧ StopControl l k s r g.scheme ∧
+                    Joined g s h σ d ∧ ∃ V : ℝ, 0 < V ∧ Canonical.Family l 1 (k:ℤ) V ∧
+                    ∃ trial : Trial l k, Shared trial V ∧
+                      ((∃ᶠ n in atTop, Criteria g P a h s δ p w r d ht J ρ ρ₀ w₁ τ E n) →
+                       Constructed k ∧ (trial.sees → GapAt k (2*k))) := by
+  obtain ⟨L₀,D₁,_,start⟩ := Joint.energy_criterion
+  refine ⟨L₀,?_⟩
+  intro l odd big high₀
+  obtain ⟨P,plan⟩ := start l odd big high₀
+  refine ⟨P,?_⟩
+  intro a ρ ha hy
+  obtain ⟨h₁,κ,hp,hk,charts⟩ := plan a ρ ha hy
+  refine ⟨min h₁ (ρ/2),lt_min hp (half_pos hy),?_⟩
+  intro h hh small
+  obtain ⟨h₀,half⟩ := le_min_iff.mp small
+  obtain ⟨ρ₀,w₁,q₁,sz⟩ := Orbit.sizes hy hh half
+  obtain ⟨m₁,limit₁,upper₁,l₁,v₁,common⟩ := Spread.select P (half_pos sz.room.pos)
+  obtain ⟨limit₂,l₂,enter⟩ := charts h hh h₀
+  refine ⟨ρ₀,w₁,min limit₁ limit₂,sz.pos,sz.room.pos,lt_min l₁ l₂,?_⟩
+  intro u₀ hu u
+  obtain ⟨u₁,u₂⟩ := le_min_iff.mp u
+  obtain ⟨e,pe,cuts⟩ := enter u₀ hu u₂
+  refine ⟨e,pe,?_⟩
+  intro s hs se
+  obtain ⟨d,upper₂,v₂,choose⟩ := cuts s hs se
+  refine ⟨d,min upper₁ upper₂,lt_min v₁ v₂,?_⟩
+  intro δ hd small₀
+  obtain ⟨δ₁,δ₂⟩ := le_min_iff.mp small₀
+  obtain ⟨p,w,r,m,c,get⟩ := choose δ hd δ₂
+  refine ⟨p,w,r,m,c,?_⟩
+  intro t J ht hj
+  obtain ⟨τ,pt,spend⟩ := Spread.rates l (Orbit.constant ρ t w₁ J) hk
+  obtain ⟨p₀,hκ,_,price,σ₀,θ₀,pσ,pθ,levels⟩ := get t J τ 1 ht hj pt zero_le_one
+  refine ⟨τ,pt,σ₀,θ₀,pσ,pθ,?_⟩
+  intro σ hs₁ cost θ hθ tiny D hD top E hE
+  apply ((levels σ hs₁ cost θ hθ tiny D hD top E hE).and_eventually
+    (((high (max m m₁) hD hθ).and (Tent.protect (l:=l) hθ hD top)).and
+      (Orbit.ready (D:=D) (l:=l) hθ))).mono
+  rintro k ⟨⟨γ,delay,stop,joint,V,pV,can,trial,shared,finish⟩,⟨height,safe⟩,rd⟩
+  have src : Setup γ P a h s δ p w r u₀ d m m₁ t J ρ ρ₀ w₁ q₁ τ D₁ p₀ :=
+    ⟨rd γ,safe γ,big,height,c,sz,common _ _ hu u₁ hd δ₁,by rw [hκ]; exact spend,price,pt,hj⟩
+  exact ⟨γ,delay,stop,joint,V,pV,can,trial,shared,fun z =>
+    finish (z.mono (fun _ a₀ => src.reduce a₀))⟩
+
+#print axioms criterion
+
+end AngularTest
+
+end YMCS.Level.PureGuard

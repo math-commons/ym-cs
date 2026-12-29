@@ -1,0 +1,19 @@
+import CrossSweep
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.position_limit
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.uniform_cap
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.slope_nonneg
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.slope_pos
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.slope_small
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.slope_unique
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.exception_count
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.swept_clear
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.sweep_limit
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.sweep_estimate
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.sweep_average
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.averaged_decay
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.all_stable
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.progression_stable
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.sites_bound
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.sites_fade
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.volume_decay
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.progression_decay

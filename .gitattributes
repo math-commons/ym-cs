@@ -1,0 +1,7 @@
+*.lean text eol=lf
+*.sha256 text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+Makefile text eol=lf
+lean-toolchain text eol=lf
+*.csv -text

@@ -1,0 +1,20 @@
+import CrossDecay
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.inside_panel
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.single_signal
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.single_square
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.odd_decay
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.ThinRead.cycle
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.odd_thin
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.odd_along
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.shifted_single
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.pad_single
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.pad_many
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.thin_decay
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.shear_decay
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.vertex_decay
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.opposite_decay
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.test_decay
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.pos_real_norm
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.little_eight
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.twin_decay
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.five_decay

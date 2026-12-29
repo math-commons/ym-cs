@@ -1,0 +1,27 @@
+import CrossCopies
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.mean_product
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.leg_properties
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.grain_product
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.pair_value
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.sub_front
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.copies_eq
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.plane_signed
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.term_nonneg
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.plane_power
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.term_norm
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.sum_bound
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.copies_nonneg
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.copies_comparison
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.five_comparison
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.five_iff_clover
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.five_compactness
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.five_construction
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.coarse_test
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.coarse_five
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.partition_ne
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.weighted_eq
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.numerator_eq
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.joint_norm
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.integral_iff_five
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.integral_compactness
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.integral_construction

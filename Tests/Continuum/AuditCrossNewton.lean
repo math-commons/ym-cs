@@ -1,0 +1,22 @@
+import CrossNewton
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.jet_local
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.jet_shift
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.jet_two
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.SymmetricAt.next
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.changePath_eq
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.changePath_safe
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.first_increase
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.jet_pos
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.partial_pascal
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.partial_full
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.scaled_choose
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.absolute_path
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.AbsoluteAt.nonneg
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.AbsoluteAt.mono
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.AbsoluteAt.upper
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.AbsoluteAt.single
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.AbsoluteAt.compare
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.AbsoluteAt.single_bound
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.AbsoluteAt.remainder
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.depth_cost
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.AbsoluteAt.log_remainder

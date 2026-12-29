@@ -1,0 +1,24 @@
+import CrossWeighted
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.Controlled.weaken
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.Controlled.congr
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.Controlled.mul
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.Controlled.constant
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.Controlled.neg
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.Controlled.sum
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.Controlled.prod
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.Controlled.dominated
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.pooled_factor
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.pooled_gram
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.controlled_borrowed
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.controlled_shift
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.controlled_read
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.rolled_factor
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.rolled_read
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.rolled_flag
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.rate_step
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.rate_cuts
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.controlled_empty
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.single_rate
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.centered_scale
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.centered_cost
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.mixed_decay

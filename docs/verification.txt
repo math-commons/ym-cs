@@ -1,0 +1,83 @@
+YM-CS pre-comparison repository
+Local checks on 29 December 2026
+
+Inventory: 12014 proof modules, one root, 160 Lean checks, 250 direct library imports
+Lean (version 4.32.0, arm64-apple-darwin24.6.0, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
+SHA-256 of proofs.sha256
+bd63df3815692c2efcb523dd719c5770b0ab84fdbc7cc403ff3b5662974aa3b9
+
+Initial incremental build and selected source refresh
+Using 11930 cached objects. Building 85 modules.
+PASS check: 12015 objects, 85 fresh compilations
+55 direct root imports, 18 other targets, 11 support files and the root.
+The cached prerequisites came from the earlier working builds. The 85 fresh
+compilations used the assembled tree. This was not a cold source rebuild.
+
+Final incremental check, including the extension signature comparison
+Using 12015 cached objects. Building 0 modules.
+Joint named axiom checks: 16
+Matching extension signatures: 1360
+LeanChecker replays: 73
+PASS check: 12015 objects, 0 fresh compilations
+SHA-256 of Signatures.log
+9f094f5c68e9e30e3bf39789b60346a6248dddf27cc5df0c4f2eec59f341696e
+
+Full project axiom audit
+PASS 12015 modules, 106456 constant records, 78371 theorem records, 188 unsafe or partial skipped
+Allowed axioms are propext, Classical.choice and Quot.sound.
+All 188 excluded records were generated partial _unsafe_rec helpers.
+
+Kernel replay from external imports
+PASS 12015 modules, 106456 constant records including 55 repeated theorem records, 188 unsafe or partial skipped
+This replay uses batches, with additional copies of compatible repeated
+theorems checked under fresh names. See BUILD.md for the scope of replay.
+
+Original continuum scripts
+PASS build: 12015 objects, 0 fresh compilations
+79 axiom scripts with 4255 reports and 79 isolated replay scripts passed.
+
+Finite convention tests
+Ran 57 tests in 10.824s
+OK
+PASS 5192 oriented square words at both reflection parities
+PASS 53517 strip placements including unequal widths and the zero-width time case
+
+LeanChecker targets in both incremental checks
+BeamEnclosure BellDensity BlockStep BoxGapTest CircuitCriterion CurrentShift CutAngle
+CutGraph CutMoments CylTestPhysical CylinderTheory DegreeCriterion EarlyInputs
+EntropyTwo EvenCube FixedTorusConstruction HaarSharp HeatBath InfiniteCloverTheory
+IntervalCriterion JointCommon LevelShellsMeasure LocalJetInsertion LocalJetPricedTail
+LoopContinuum LoopMarkedProbe LoopStepCornerLaw LoopStepFrequencyDynamics
+LoopStepGasBase LoopStepRectanglePair LoopStepSeamNonvanishing LoopStepSpectrumCriterion
+LoopStepStopCap LoopStepSwitchProfile LoopStepWindingSlots LoopTimeAuxCCDrop
+LoopTimeSquareLinkTest LoopTimeTilePackets LoopTimeTowerCountable LoopTimeUniformCutoff
+MarginalCriterion MarkedCylinder NormalDisk OctavePhysical OffsetLattice PureCompose
+RateThresholds RectanglePhysical RefCost RefSignalCost RefereeLag RefereeShell SerialRun
+ShellLaw ShortPass SlicePressure SlopeBox StillUniform TerminalCurl ThinIntegrated
+TrackRoute TwinSaving WardBoundary WickThreshold WilsonCubicPeriod WilsonJoint
+WilsonSpaceCompactAttain WilsonSpaceCompactSharp WilsonSpaceLossIdentity
+WilsonSpaceLossPeriod WilsonSpaceTorusPeriod WindowIdentify WindowLimit
+
+Additional source files compiled during initial refresh
+CornerInterval CornerLift CurlRows Detour Frames LinearTag LocalTag PureGauge TagMoment
+TagStep TiltProduct YMCS
+
+Additional source check in a separate object directory
+PASS build: 12015 objects, 54 fresh compilations
+The 54 modules below are disjoint from the initial 85. Their dependencies were
+available from the original build. 54 of 54 rebuilt objects matched the original
+object digests.
+BulkBoxJoint CellTargets CharacterCancellation CompactCalibration CompactDepthBounds
+DepthReturn DualDefect DyadicSplit ElementaryScore FiniteLevel FiniteWitness
+FiveBoxLimit FixedTorusFields HalfCut InfiniteCloverGap InfiniteCloverVacuum
+IsotropicMesh LargeGrid LightMass MarginalAfter MixedReading NewtonMajorant
+NewtonShiftOne NewtonTail NoDrift NormalizedStrip OddProjection OddRows OddSector
+OneSided PhaseLift PowerGrowth PrimedCube RationalWilson SeedConstants SeedLines
+SeedTail ShortReturn SmallCube SpectatorCone StripDouble StripExtrapolate StripMove
+StripNewPoint TerminalTargets TruncatedPowers UniformComparison VolumeGrid WilsonCooling
+WilsonCuts WilsonGrowth WilsonPlaceMatrix WilsonPowers WilsonStrip
+
+The separate make replay target for all 12,014 modules in individual import
+contexts was not run. External library objects were trusted. Inherited test
+and proof sources retain their byte-level hashes. The checks concern the
+formal statements and finite examples only.

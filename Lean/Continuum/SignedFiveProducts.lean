@@ -1,0 +1,49 @@
+import SignedFiveExpand
+/-! Signed concentration for every fixed number of arbitrarily positioned complex tests. -/
+set_option autoImplicit false
+noncomputable section
+open Filter Finset MeasureTheory
+open scoped Topology ComplexConjugate Classical
+namespace YMCS.Marked.Shell.LocalPhase
+open Torus Torus.Rigid Cyclic Stencil Replicas
+open Torus.Bridge.Chart Torus.Vacuum Torus.Vacuum.Comparison
+open Unpaired LinkRP
+variable {N : Shape} {β : ℝ} {k : ℤ} {L : Period}
+variable {r m : ℕ} {F G : Field N → ℂ}
+
+variable {n i : ℕ} {v u B C δ : ℝ} {f : Probe}
+variable {x : Fin n → Site N} {s : Fin n → Probe} {t : Fin n → ℝ}
+variable {A : Fin n → Field N → ℂ}
+
+lemma product_bound (q : jointBound β k n i N B) (w : 0 < n)
+    (e : ∀ d, (n+1)*reserve n i ≤ (N d).val) (b : Wide N)
+    (x : Fin n → Site N) (l : ∀ j, 0 ≤ t j)
+    (h : ∀ j, Box 7 (A j)) (a : ∀ j, Rare 6 (t j) (A j)) :
+    ‖expectation β k (scatter x A)‖ ≤
+      4^n * Real.exp (n*B - β*((∑ j, t j)/n)/16) := by
+  rw [expand_array h,← blend_norm,sum_mul]
+  refine (norm_sum_le _ _).trans (sum_le_sum fun y _ => ?_)
+  rw [norm_mul]
+  refine mul_le_mul_of_nonneg_left (spoke_bound q w x e l
+    (fun j => mask_local (h j) (y j)) ?_) (norm_nonneg _)
+  intro j
+  have z : 7 ≤ radius n := by unfold radius Unpaired.width; omega
+  exact mask_spends b ((h j).grow z) (a j) (y j) i
+
+def Products (β : ℝ) (k : ℤ) (N : Shape) (n : ℕ) (B : ℝ) :=
+  ∀ (x : Fin n → Site N) (A : Fin n → Field N → ℂ), (∀ j, Box 7 (A j)) →
+    ∀ t : Fin n → ℝ, (∀ j, 0 ≤ t j) → (∀ j, Rare 6 (t j) (A j)) →
+      ‖expectation β k (scatter x A)‖ ≤
+        4^n * Real.exp (n*B - β*((∑ j, t j)/n)/16)
+
+theorem all_products (k : ℤ) (h : L ∈ sizes) (w : 0 < n) :
+    ∃ B : ℝ, 0 < B ∧ ∀ᶠ o : Mesh 1 in approach thermalNode L,
+      Products (beta 1 o.a) k o.sides n B := by
+  obtain ⟨δ,t,u⟩ := plenty h n
+  obtain ⟨B,b,q⟩ := joint_grid k h t n
+  refine ⟨B,b,?_⟩
+  filter_upwards [u,q,wide_eventually h] with o e a z x A f t l r
+  exact product_bound a w e z x l f r
+
+end YMCS.Marked.Shell.LocalPhase
+end

@@ -1,0 +1,19 @@
+import CrossShear
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.ShearLabel.turn
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.shear_of_odd
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.shear_direction
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.shear_based
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.shear_borrowed
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.shear_foreign
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.raw_cap
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.rawGram_join
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.rawGram_cap
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.cluster_pow
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.raw_leg
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.raw_vanish
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.scaled_shrink
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.moved_short
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.moved_self
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.moved_long
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.moved_pair
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.pad_zero

@@ -1,0 +1,14 @@
+# Machine-specific configuration and transient verification results
+/.local/
+/.build/
+/.lake/
+/.env
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.trace
+*.profraw
+__pycache__/
+*.pyc
+.DS_Store

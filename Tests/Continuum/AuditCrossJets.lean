@@ -1,0 +1,19 @@
+import CrossJets
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.jet_succ
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.jump_cont
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.jump_early
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.jump_next
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.jump_inner
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.jump_square
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.jet_mid
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.jet_interval
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.choose_step
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.choose_upper
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.choose_lower_step
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.choose_lower
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.power_slack
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.jet_dyadic
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.jet_one
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.SparseOrder.even
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.dyadic_bracket
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.sparse_sum

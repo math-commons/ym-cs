@@ -1,0 +1,21 @@
+import CrossCenter
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.room_small
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.CenterRoom.cut
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.CenterRoom.ratio
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.CenterRoom.ticks
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.face_eq
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.face_even
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.face_absolute
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.at_target
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.at_outside
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.outside_limit
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.outside_cap
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.outside_coarse
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.center_term_bound
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.center_remainder
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.center_approx
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.center_to_sum
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.center_gives_cap
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.center_iff_bounds
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.center_compactness
+#print axioms YMCS.Marked.XJ.Match.Cross.Gram.Board.center_construction
