@@ -1,10 +1,14 @@
 # SU(2) Yang–Mills–Chern–Simons theory in 2+1 dimensions
 
-This repository collects the Lean proofs and research notes for a lattice construction with heavy Wilson fermions. The signed integrals retain the complex determinant phase. The snapshot ends before the comparison with a different regulator.
+What happens to the Wilson lattice construction when the Euclidean weight has a Chern–Simons phase? Here the gauge group is SU(2), spacetime is three-dimensional, and the phase comes from integrating out heavy Wilson fermions. We keep the full complex determinant. The central problem is to control cancellations as the cutoff is removed.
 
-**The fixed-torus continuum construction is proved for separated clover products at every integer level.** The bulk pressure also has a large-volume limit. Infinite-volume clover correlations and a nontrivial physical mass gap at a positive interacting level remain open. For Wilson squares, the current theorem gives subsequential, mean-normalized pairs on sufficiently small cubes.
+**[Start with the introduction for readers of OpenAI’s constructions](docs/INTRODUCTION.md).** The direct input from the four-dimensional Yang–Mills proof is a locality estimate for the free gauge field. We use it to control how a change in coarse curvature propagates to the fine lattice. Two further ideas handle the determinant. We carry two positive comparison integrals alongside the complex one during blocking, and we keep the fermion states at a time cut to recover reflection positivity.
 
-* Read the [claims, restrictions and remaining work](REPORT.md) first.
+**The main theorem** constructs continuum correlations at every integer level on every fixed rectangular three-torus. The observables are six local quadratic expressions in the curvature, represented by clovers. Products of any order converge at distinct physical points. The reference-subtracted bulk pressure also has a large-volume limit.
+
+Infinite-volume clover correlations and a nontrivial physical mass gap at a positive interacting level remain open. A separate result for thin Wilson squares gives mean-normalized two-point functions along subsequences on sufficiently small cubic tori.
+
+* The [claims report](REPORT.md) gives the precise restrictions and the estimates still needed.
 * The [mathematical guide](docs/INDEX.md) groups the arguments by topic. The [source inventory notes](docs/SOURCES.md) describe the scope of this snapshot.
 * The [build guide](docs/BUILD.md) explains the dependencies and checks. The [verification record](docs/verification.txt) describes this snapshot.
 * [Named statements](Tests/Results.lean) gives a short list of theorem names. [YMCS.lean](YMCS.lean) imports the complete library.

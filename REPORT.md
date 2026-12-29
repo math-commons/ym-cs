@@ -2,6 +2,8 @@
 
 **Local baseline before the regulator comparison · 29 December 2026**
 
+New to this construction? The [introduction](docs/INTRODUCTION.md) explains how the Chern–Simons level enters the lattice weight, which part of OpenAI’s proof we use and why positivity survives the time cut.
+
 The strongest unconditional field result is the **fixed rectangular torus continuum limit** for all separated products of the six clovers, at every integer level. The **bulk pressure** also has an unrestricted large-volume limit after reference subtraction. We have yet to establish infinite-volume clover correlations or a nontrivial physical mass gap for even one fixed positive interacting level.
 
 For **Wilson squares** we obtain subsequential, mean-normalized two-point functions on sufficiently small cubic tori. They come from the uncut integrals. No result yet forces a nonzero connected signal.

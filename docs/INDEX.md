@@ -1,11 +1,14 @@
 # Guide to the mathematics
 
-Start with the [claims and outstanding estimates](../REPORT.md). These selected research notes explain the arguments at different stages of development. Earlier notes may use stronger hypotheses or smaller tolerances. The current statements in Lean take precedence. The flat-field and momentum appendices and the contour application of the separation estimates are paper arguments.
+Start with the [introduction to the construction](INTRODUCTION.md) for the physics conventions and the connection to OpenAI’s Yang–Mills proof. The [claims report](../REPORT.md) gives the current theorems and outstanding estimates.
+
+These selected research notes explain the arguments at different stages of development. Earlier notes may use stronger hypotheses or smaller tolerances. The current statements in Lean take precedence. The flat-field and momentum appendices and the contour application of the separation estimates are paper arguments.
 
 The library keeps the original flat module names. For example, use `import FixedTorusConstruction` even though the file lives in the Observables directory.
 
 ## Continuum fields and limits
 
+* [Why one heavy Wilson fermion counts as one level](continuum/LEVEL.md) (smooth-background paper argument)
 * [The fixed-torus continuum construction](continuum/FIXED-TORUS.md)
 * [Removing the time period at fixed spatial size](continuum/CYLINDER.md)
 * [Infinite volume and common time evolution for the six clovers](continuum/INFINITE-CLOVERS.md)
