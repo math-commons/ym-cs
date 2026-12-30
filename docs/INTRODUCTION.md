@@ -4,7 +4,7 @@ We construct continuum correlations in a three-dimensional SU(2) gauge theory at
 
 **On a fixed rectangular three-torus**, the normalized partition function converges to a strictly positive number. The six renormalized fields corresponding to $\mathrm{tr}(B_i B_j)$, with $B_i=\tfrac12\epsilon_{ijk}F_{jk}$, have unique continuum correlations for every finite product at distinct physical points.
 
-**On sufficiently small cubic tori**, we also obtain subsequential limits for thin Wilson squares. For a sufficiently small square and its time translate at the same position, the connected correlation is strictly positive and decreases strictly up to half a period. A fixed nonzero spatial momentum also detects time dependence. Different subsequences could still give different correlations.
+**On sufficiently small cubic tori**, we also obtain subsequential limits for correlations of thin Wilson squares. Each square has a **fixed positive physical side length** in the continuum limit. For a sufficiently small square and its time translate at the same position, the connected correlation is strictly positive and decreases strictly up to half a period. A fixed nonzero spatial momentum also detects time dependence. Different subsequences could still give different correlations.
 
 **In the large-volume limit**, we determine the bulk pressure. Infinite-volume field correlations and a nontrivial vacuum mass gap remain open. The [claims report](../REPORT.md) gives the precise hypotheses.
 
@@ -106,14 +106,22 @@ Both factors are nonnegative. Using the [same history](../Lean/Regulator/Recorde
 
 ## Thin Wilson squares
 
-At fixed physical side, a thin square uses more links each time the lattice is refined. Its mean can change with the cutoff. We divide by one mean per square. Write $W_n(t)$ for half the trace around a square in the time slice at fraction $t$ of the period. For a pair at the same spatial position the limiting ratio on the selected subsequence is
+First choose a sufficiently small side fraction $\alpha>0$, then a sufficiently small physical torus period $L>0$. Hold both fixed as the lattice is refined. With $N_n$ sites per direction, the lattice spacing is $a_n=L/N_n$ and each side of the square uses $\lfloor\alpha N_n\rfloor$ links. As $N_n$ grows, the physical side length satisfies
+
+$$
+a_n\lfloor\alpha N_n\rfloor
+=\frac{L}{N_n}\lfloor\alpha N_n\rfloor
+\longrightarrow \alpha L > 0.
+$$
+
+The mean of a single square can change with the cutoff. We divide by one mean per square. Write $W_n(t)$ for half the trace around a square in the time slice at fraction $t$ of the period. For a pair at the same spatial position the limiting ratio on the selected subsequence is
 
 $$
 G(t)=\lim_{n\to\infty}
 \frac{\langle W_n(t)W_n(0)\rangle}{\langle W_n\rangle^2}.
 $$
 
-The connected part is $G(t)-1$. The [Wilson theorem](../Lean/Signal/WSignedCubes.lean) gives $G(1/4)>G(1/2)>1$. We first choose a sufficiently small ratio of side to period, then a sufficiently small period. We keep both physical lengths fixed during refinement.
+The connected part is $G(t)-1$. The [Wilson theorem](../Lean/Signal/WSignedCubes.lean) gives $G(1/4)>G(1/2)>1$.
 
 The [proof of nonvanishing](wilson/SIGNAL.md) uses translated square currents to obtain a positive quadratic contribution. Subtracting a translate by half a spatial period isolates odd Fourier modes. At least one member of a finite list detects time dependence in every joint limit. Its physical momentum stays fixed as the lattice spacing goes to zero.
 
