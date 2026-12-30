@@ -6,7 +6,9 @@ This repository formalizes a three-dimensional SU(2) lattice gauge theory in Lea
 * **Wilson squares.** At every integer level, sufficiently small thin squares on sufficiently small cubic tori have nonzero, time-dependent connected autocorrelations. Each square retains a **fixed positive physical side length** in the continuum limit as the number of links per side grows. The [subsequential limits](Lean/Signal/WSignedCubes.lean) include a fixed nonzero Fourier mode and sharp spatial positions with separated projections. The sharp autocorrelation and the selected mode carry positive spectral weight in a common interval away from zero.
 * **Large volume.** The reference-subtracted bulk pressure has a unique large-volume limit. Infinite-volume field correlations and a nontrivial mass gap at a positive interacting level remain open.
 
-The renormalization group argument builds on [OpenAI’s four-dimensional Yang–Mills construction](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317). We use its multiscale analysis of the free gauge field to control how changes on a coarse lattice affect the field on finer lattices. The [introduction](docs/INTRODUCTION.md#the-free-curvature-estimate) explains how we transfer these results to three dimensions and use them in the interacting theory. The [claims report](REPORT.md) gives the hypotheses and open problems.
+The overall organization of our ultraviolet analysis owes much to [OpenAI’s four-dimensional construction of Wilson Yang–Mills theory](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317). Our approach follows the tradition of [Tadeusz Bałaban’s constructive renormalization group for lattice gauge theories](#references). We draw extensively on OpenAI’s mathematical methods and Lean formalization, adapting them to the three-dimensional theory with a complex fermion determinant.
+
+The [introduction](docs/INTRODUCTION.md#the-four-dimensional-yangmills-input) explains how we transfer the free gauge field estimates to three dimensions and use them in the interacting theory. The [claims report](REPORT.md) gives the hypotheses and open problems.
 
 [Mathematical guide](docs/INDEX.md) · [Named results](Tests/Results.lean) · [Source inventory](docs/SOURCES.md) · [Build guide](docs/BUILD.md) · [Verification](docs/verification.txt)
 
@@ -54,6 +56,11 @@ We thank Edward Witten for suggesting this problem and for helpful discussions.
 We thank the OpenAI Yang–Mills team for the analysis and Lean proofs of the quadratic blocking recursion, the minimizing interpolation between lattices, and the locality bounds for curvature and its first differences. The [dependency analysis](docs/INTRODUCTION.md#lean-dependencies) details how the proofs for local fields, Wilson squares and bulk pressure use this work.
 
 We thank the Lean and Mathlib communities for the proof assistant and mathematical library.
+
+## References
+
+* Tadeusz Bałaban, [The variational problem and background fields in renormalization group method for lattice gauge theories](https://doi.org/10.1007/BF01229381), *Communications in Mathematical Physics* **102** (1985), 277–309.
+* Tadeusz Bałaban, [Ultraviolet stability of three-dimensional lattice pure gauge field theories](https://doi.org/10.1007/BF01229380), *Communications in Mathematical Physics* **102** (1985), 255–275.
 
 ## License
 
