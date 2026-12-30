@@ -53,5 +53,8 @@ import WardBoundary
 import WickThreshold
 import WilsonSpaceCompactAttain
 import WindowIdentify
+import WOffsetLipschitz
+import WOffsetTransverse
+import WSignedCubes
 
 /-! The complete pre-bridge YM–CS proof library. See REPORT.md for the hypotheses. -/
