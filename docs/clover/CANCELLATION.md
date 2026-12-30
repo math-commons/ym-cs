@@ -6,7 +6,7 @@
 
 ## The proposed reading
 
-Let $F$ be the density of the [actual unrestricted observation](../../Lean/FiniteLevel/LevelTrail.lean) on the terminal links, obtained by $n$ exact pushes, and let $Z_*=\int F$. Its trace equals the [microscopic signed trace](../../Lean/FiniteLevel/LevelObservation.lean) on the fine torus and is nonzero. Use the original product Haar probabilities. Write $\beta$ for terminal coupling, $S=\sigma\beta$ and $N=\lceil\beta^{10}\rceil$. Put $d(A)=1-\Re\operatorname{tr}(A)/2$ for one link in the fundamental representation of $SU(2)$.
+Let $F$ be the density of the [actual unrestricted observation](../../Lean/FiniteLevel/LevelTrail.lean) on the terminal links, obtained by $n$ exact pushes, and let $Z_*=\int F$. Its trace equals the [microscopic signed trace](../../Lean/FiniteLevel/LevelObservation.lean) on the fine torus and is nonzero. Use the original product Haar probabilities. Write $\beta$ for terminal coupling, $S=\sigma\beta$ and $N=\lceil\beta^{10}\rceil$. Put $d(A)=1-\Re\ \mathrm{tr}(A)/2$ for one link in the fundamental representation of $SU(2)$.
 
 $$
  \mathcal E_N =

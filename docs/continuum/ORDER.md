@@ -58,7 +58,7 @@ There is a second way to remove the upper limit on $T$, even for a split band. [
 The hypothesis has a direct [correlation test](../../Lean/Observables/LateCluster.lean). For each positive-time word $P$ write
 
 $$
-V(P)=\operatorname{Re}\!\left(\operatorname{sign}(P)C^{\rm plane}_{P\cup\Theta P}\right)-|C^{\rm plane}_P|^2 .
+V(P)=\mathrm{Re}\left(\mathrm{sign}(P)C^{\mathrm{plane}}_{P\cup\Theta P}\right)-|C^{\mathrm{plane}}_P|^2 .
 $$
 
 Here $\Theta$ reflects positions in time and the sign is the product of the reflection parities. The plane vacuum is unique exactly when $V(P+j)\to0$ as the integer time shift $j$ grows for every such word. The forward direction uses the common gap. For the converse, [invariant vectors](../../Lean/Observables/LateVisible.lean) are orthogonal to all mean-subtracted words by symmetry of the semigroup and decay of their translates. Density determines them from their vacuum overlap.

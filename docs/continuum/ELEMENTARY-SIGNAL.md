@@ -5,7 +5,7 @@
 **Conditional theorem, 25 December 2026.** Assume the [scalar trace estimate](INFINITE-CLOVERS.md) at **any finite thermal rank**. Use coupling one, nonnegative integer level $l$, reference length one, and axes $0,1,2$ with time along $2$. For a label $p$ let
 
 $$
-C_p(t)=\operatorname{Re}\left\langle Q_p(0,0,t/2)\,Q_p(0,0,-t/2)\right\rangle_{\rm plane}.
+C_p(t)=\mathrm{Re}\left\langle Q_p(0,0,t/2)\ Q_p(0,0,-t/2)\right\rangle_{\mathrm{plane}}.
 $$
 
 These are the [reference-subtracted fields](FIXED-TORUS.md), with no further subtraction of the infinite-volume mean. The following statements are equivalent.
@@ -48,8 +48,8 @@ Write $V_{p,t}$ for the ordinary signed two-point reading on the cube. Write $W_
 
 | Choice | Upper bounds | Lower bound |
 |---|---|---|
-| Mixed label | $\lvert W_{01,2}\rvert+\gamma\le H^8$ | $\operatorname{Re} V_{01,2}\ge A H\varepsilon+\gamma$ |
-| Diagonal label | $\lvert W_{22,2}\rvert+\gamma\le H^8$ and $\lvert W_{22,4}\rvert+\gamma\le K^8$ | $\operatorname{Re}(V_{22,2}-V_{22,4})\ge A(H+K)\varepsilon+\gamma$ |
+| Mixed label | $\lvert W_{01,2}\rvert+\gamma\le H^8$ | $\mathrm{Re}\ V_{01,2}\ge A H\varepsilon+\gamma$ |
+| Diagonal label | $\lvert W_{22,2}\rvert+\gamma\le H^8$ and $\lvert W_{22,4}\rvert+\gamma\le K^8$ | $\mathrm{Re}(V_{22,2}-V_{22,4})\ge A(H+K)\varepsilon+\gamma$ |
 
 [Measured](../../Lean/Observables/ElementaryBare.lean) repeats the same pair in both positions for the mixed choice. One can take $K=H$ there. For the diagonal choice **both** copies move outwards from the reflection plane. This differs from the earlier [arbitrary-word test](FINITE-SIGNAL.md), whose second reading moves just one copy.
 

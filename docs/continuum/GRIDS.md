@@ -7,12 +7,14 @@
 Choose coprime integers $\ell,m>1$ with $\ell$ odd. Fix $k\in\mathbb Z$. The following test for **both** factors is equivalent to `FixedTorusLimit g k R` for every $g,R>0$. This includes the normalized partition function, the prescribed means and the products of the six local fields at separated points with arbitrary allowed approximations. The test concerns the original signed regulator at unit coupling and level $|k|$.
 
 For factor $l\in\{\ell,m\}$, order $n\ge2$ and label list $P$, choose $b>0$. Take integer counts $M_\alpha\ge2$, $F>0$ and fractional positions $A_i\in\mathbb R^3$. Set $L_\alpha=4M_\alpha/F$. Test only configurations with all $L_\alpha<b$ and some $c>0$ such that
+
 $$
  c<L_\alpha<2c,\qquad
  \min_{i\ne j}\max_\alpha L_\alpha
-       \operatorname{dist}(A_{i\alpha}-A_{j\alpha},\mathbb Z)
+       \ \mathrm{dist}(A_{i\alpha}-A_{j\alpha},\mathbb Z)
      >\frac{c}{4(n+1)} .
 $$
+
 At depth $d$ and parameter $u>0$ use
 $$
  N_\alpha=M_\alpha l^d,\quad \beta=u l^d,\quad a=4/\beta,\qquad

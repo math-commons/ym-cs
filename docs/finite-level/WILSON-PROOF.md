@@ -42,7 +42,7 @@ $$
  H_m^*=H_{-m},\qquad H_m H_n=H_{m+n}H_0,\qquad H_0\ge0.
 $$
 
-[Sewing](../../Lean/FiniteLevel/SeamSewing.lean) and [closing](../../Lean/FiniteLevel/SeamClosure.lean) give $W(t,x,y;m)=\operatorname{Tr}(H_m H_0^{tL-1})$. The [finite model](../../Lean/FiniteLevel/SpatialModel.lean) is defined for spatial steps that are permutations, so it also handles the oblique plane with ordinary closure in the spectator direction.
+[Sewing](../../Lean/FiniteLevel/SeamSewing.lean) and [closing](../../Lean/FiniteLevel/SeamClosure.lean) give $W(t,x,y;m)=\mathrm{Tr}(H_m H_0^{tL-1})$. The [finite model](../../Lean/FiniteLevel/SpatialModel.lean) is defined for spatial steps that are permutations, so it also handles the oblique plane with ordinary closure in the spectator direction.
 
 Write $\chi(a)=\exp(2\pi i a/x)$ and $D_s=x^{-1}\sum_m \chi(-sm)H_m$ over a full set of residues. [SeamBlocks](../../Lean/FiniteLevel/SeamBlocks.lean) and [SeamHeat](../../Lean/FiniteLevel/SeamHeat.lean) prove $D_s^*=D_s$, $D_s^2=D_sH_0$ and, for $L\ge2$,
 
@@ -50,7 +50,7 @@ $$
  D_s^L=D_sH_0^{L-2}D_s^*\ge0.
 $$
 
-[Inversion](../../Lean/FiniteLevel/SeamInverse.lean) and the [spectral step](../../Lean/FiniteLevel/SeamSpectrum.lean) give $W(t,x,y;m)=\sum_s\chi(sm)\operatorname{Tr}((D_s^L)^t)$ for every integer $m$ and positive integer $t$. In particular, one family of nonnegative weights works for all odd numerators in a rational projection.
+[Inversion](../../Lean/FiniteLevel/SeamInverse.lean) and the [spectral step](../../Lean/FiniteLevel/SeamSpectrum.lean) give $W(t,x,y;m)=\sum_s\chi(sm)\ \mathrm{Tr}((D_s^L)^t)$ for every integer $m$ and positive integer $t$. In particular, one family of nonnegative weights works for all odd numerators in a rational projection.
 
 ## 4. The period calculation
 

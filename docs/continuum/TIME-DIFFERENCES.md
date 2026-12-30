@@ -5,10 +5,12 @@
 ## What survives removal of the cutoff
 
 Work at unit coupling and reference length one with any integer level $k$. Write $f(T)=P(X,Y,T)$ for the continuum reference-subtracted log partition function, at positive spatial lengths $X,Y$. Keep the two spatial counts $b,c$ and the spacing $a$ fixed throughout a single difference calculation. Put
+
 $$
- B(m)=\log\operatorname{Re} Z_a(m,b,c),\qquad
+ B(m)=\log\mathrm{Re}\ Z_a(m,b,c),\qquad
  D_a B(m)=\frac{B(m)-B(m+1)}a .
 $$
+
 The signed partition value is real and strictly positive. The determinant phase is retained. Theorem [Time.actual](../../Lean/Observables/TimeSigned.lean) gives, for **each fixed integer $j\ge2$**,
 $$
       D_a^j B(m) \longrightarrow (-1)^j f^{(j)}(T)

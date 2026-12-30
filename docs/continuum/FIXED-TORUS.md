@@ -21,7 +21,7 @@ The theorem uses the [regulator's signed expectation and canonical observables](
 
 $$
 Q_{ij}(x)=a^{-3}\left(Y_{ij}(x)-\langle Y_{ij}(0)\rangle_{m^3}\right),\qquad
-Y_{ij}(x)=\frac{\beta}{2}\operatorname{tr}(X_i(x)X_j(x)),\qquad i\le j.
+Y_{ij}(x)=\frac{\beta}{2}\ \mathrm{tr}(X_i(x)X_j(x)),\qquad i\le j.
 $$
 
 Here $X_i$ is the four-leaf clover normal to axis $i$. The determinant phase is retained. There are three assertions.
@@ -52,7 +52,7 @@ The incidence row acts by the ordinary linear curl. The input links and faces ar
 The prediction row is a unit link minus $\tau$ times the Schur action row. [Factor the action](../../Lean/Observables/FluxExpansion.lean) into a convolution against the ordinary curl, using the [multiplier](../../Lean/Observables/FluxSymbol.lean)
 
 $$
-m_{ib}(q)=\operatorname{face}(h(C,q),k(q),b,i)\,\overline{k_b(q)} .
+m_{ib}(q)=\mathrm{face}(h(C,q),k(q),b,i)\ \overline{k_b(q)} .
 $$
 
 Here $k_b(q)$ denotes the lattice difference symbol. Its zero at zero momentum gives the required zero-mode identity. The previously controlled analytic metric and reverse difference give exponential coefficient decay uniformly on the Schur orbit. At a rate $r$ no greater than half the decay exponent, [summing the coefficients](../../Lean/Observables/FluxAction.lean) costs a constant $T$ independent of the periods and $l$. Thus the action contributes only to the curl part.

@@ -25,7 +25,7 @@ Put $t=b^{-1/2}$. Write $O(t^n)$ for an absolute Taylor cost at most $C t^n$, ev
 Suppose in a bounded neighborhood of a marked fine site $x$ that links differ from identity by $O(t^2)$, plaquettes at $x$ differ from identity by $O(t^4)$ and every nearby plaquette agrees with its counterpart at $x$ up to $O(t^5)$. Here “nearby” allows any family of sites at uniformly bounded fine lattice distance, with the constant allowed to depend on that distance. Let $x'$ be the parent and $Y_h$ the dimensionless clover pair with label $h$. Then
 
 $$
-  l^4Y_h(U,x)-Y_h(\operatorname{predict}(U),x')=O(t^9).
+  l^4Y_h(U,x)-Y_h(\mathrm{predict}(U),x')=O(t^9).
 $$
 
 [`SmoothPatch.compare`](../../Lean/Observables/PatchPair.lean) and [`SmoothPatch.coarse_small`](../../Lean/Observables/PatchUnit.lean) give this statement. In particular the individual terms are of order $t^8$, and their difference saves a factor of $t$. The proof does not divide by any clover value.

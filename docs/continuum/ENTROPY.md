@@ -81,7 +81,7 @@ Hence purity at $R$ is at least $9/10$ and the four-thirds iteration applies. Th
 
 ## What the lattice measures
 
-At time count $m$ and spacing $a$ let $B_m=\log\operatorname{Re}Z_m$ on the original signed lattice. Hold all other counts fixed during differencing. The [meter](../../Lean/Observables/EntropyMesh.lean) is
+At time count $m$ and spacing $a$ let $B_m=\log\mathrm{Re}\ Z_m$ on the original signed lattice. Hold all other counts fixed during differencing. The [meter](../../Lean/Observables/EntropyMesh.lean) is
 $$
  S_a(m)=(m+1)B_m-mB_{m+1}.
 $$

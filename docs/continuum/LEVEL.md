@@ -20,7 +20,7 @@ Set $E=D_0^{-1}(D_A-D_0)$. We have $\|E\|=O_A(a)$, and the number of sites is $O
 
 $$
 \log\frac{\det D_A}{\det D_0}
-=\operatorname{Tr}\left(E-\tfrac12 E^2+\tfrac13 E^3\right)+O_A(a).
+=\mathrm{Tr}\left(E-\tfrac12 E^2+\tfrac13 E^3\right)+O_A(a).
 $$
 
 Expand the links to the same order. Exponential decay makes all fixed moments of the relative displacements summable. Winding terms cross a whole period and are exponentially small in its lattice length. These facts allow a local Taylor expansion of the background in the traces.
@@ -30,11 +30,11 @@ The term linear in $A$ vanishes by the color trace. The quadratic term at zero m
 This leaves one derivative in the quadratic term and zero derivatives in the cubic term. Higher terms cost at least $a^4$ per site. Proper cubic rotations and color invariance give the form
 
 $$
-\alpha\int\operatorname{tr}(A\wedge dA)
-+b\int\operatorname{tr}(A\wedge A\wedge A).
+\alpha\int\mathrm{tr}(A\wedge dA)
++b\int\mathrm{tr}(A\wedge A\wedge A).
 $$
 
-Under $\delta A=d\theta+i[A,\theta]$, the two integrals vary by $2i$ and $-3$ times the same integral $\int\operatorname{tr}\theta(dA\wedge A-A\wedge dA)$. Infinitesimal gauge invariance of the determinant therefore gives $2i\alpha=3b$.
+Under $\delta A=d\theta+i[A,\theta]$, the two integrals vary by $2i$ and $-3$ times the same integral $\int\mathrm{tr}\ \theta(dA\wedge A-A\wedge dA)$. Infinitesimal gauge invariance of the determinant therefore gives $2i\alpha=3b$.
 
 ## Fixing the coefficient by winding
 
@@ -42,20 +42,20 @@ Use constant noncommuting $A_j$ to read off $b$. Each directional part of $Q$ se
 
 $$
 \frac13\int\frac{d^3p}{(2\pi)^3}
-\sum_{ijh}\operatorname{tr}_{\rm spin}(X_i X_j X_h)
-\operatorname{tr}_{\rm color}(A_i A_j A_h)
-=\frac{\nu}{\pi}\operatorname{tr}_{\rm color}(A_0 A_1 A_2),
+\sum_{ijh}\mathrm{tr}_{\mathrm{spin}}(X_i X_j X_h)
+\ \mathrm{tr}_{\mathrm{color}}(A_i A_j A_h)
+=\frac{\nu}{\pi}\ \mathrm{tr}_{\mathrm{color}}(A_0 A_1 A_2),
 \qquad
-\nu=\frac1{24\pi^2}\int\operatorname{tr}_{\rm spin}(Q^{-1}dQ)^3 .
+\nu=\frac1{24\pi^2}\int\mathrm{tr}_{\mathrm{spin}}(Q^{-1}dQ)^3 .
 $$
 
-The cube of the one-form denotes a wedge product. Normalizing $Q$ by its positive scalar modulus leaves this alternating trace unchanged. The resulting map $g=Q/\sqrt{\det Q}$ takes the momentum torus into SU(2). The three-form $\operatorname{tr}(g^{-1}dg)^3$ integrates to $24\pi^2$ on SU(2) with the orientation given by the three $i\gamma_j$ at the identity.
+The cube of the one-form denotes a wedge product. Normalizing $Q$ by its positive scalar modulus leaves this alternating trace unchanged. The resulting map $g=Q/\sqrt{\det Q}$ takes the momentum torus into SU(2). The three-form $\mathrm{tr}(g^{-1}dg)^3$ integrates to $24\pi^2$ on SU(2) with the orientation given by the three $i\gamma_j$ at the identity.
 
-The only preimage of $-I$ is $p=0$. There $g^{-1}\partial_jg=-i\gamma_j$, so the degree is $\nu=-1$. Since the three-form $\operatorname{tr}(A\wedge A\wedge A)$ contributes $6\operatorname{tr}(A_0A_1A_2)$ per unit volume, we obtain $6b=-1/\pi$ and $\alpha=i/(4\pi)$. In particular,
+The only preimage of $-I$ is $p=0$. There $g^{-1}\partial_jg=-i\gamma_j$, so the degree is $\nu=-1$. Since the three-form $\mathrm{tr}(A\wedge A\wedge A)$ contributes $6\ \mathrm{tr}(A_0A_1A_2)$ per unit volume, we obtain $6b=-1/\pi$ and $\alpha=i/(4\pi)$. In particular,
 
 $$
 \log\frac{\det D_A}{\det D_0}
-=\frac{i}{4\pi}\int\operatorname{tr}
+=\frac{i}{4\pi}\int\mathrm{tr}
 \left(A\wedge dA+\frac{2i}{3}A\wedge A\wedge A\right)+O_A(a).
 $$
 

@@ -13,7 +13,7 @@ For a label $p$ let $R_p(t)$ denote the **magnitude** of the plane two-point fun
   $$
   R_p(t)\le e^{-2\mu(t-s)}R_p(s).
   $$
-  With any positive-time word $X$ moved forward by $u\ge0$, the magnitude of the reflected joint moment with the singleton at height $s$ is at most $e^{-\mu u}\sqrt{R_p(s)\operatorname{Var}(X)}$. The variance is the reflected norm squared after removing the mean. No subtraction from the joint moment is needed.
+  With any positive-time word $X$ moved forward by $u\ge0$, the magnitude of the reflected joint moment with the singleton at height $s$ is at most $e^{-\mu u}\sqrt{R_p(s)\ \mathrm{Var}(X)}$. The variance is the reflected norm squared after removing the mean. No subtraction from the joint moment is needed.
 * Either all three $R_p$ vanish at every positive time or [all three are strictly positive](../../Lean/Observables/RayLabels.lean) at every positive time and **all diverge to infinity** as $t\downarrow0$. Positivity of any one at any time proves that an excitation survives. An excitation is also possible through the diagonal channel. These results do not select which case holds for the interacting regulator.
 * On spatial bases with both periods between $2n$ and $2Mn$ for fixed $M$, $n\to\infty$, the off-diagonal **one-point** functions have the same zero limit when time is taken to infinity first or the period takes arbitrary values $T\ge2n$. [The proof](../../Lean/Observables/RayOrder.lean) covers split thermal rank via the [wordwise variance criterion](ORDER.md). This last statement does not extend the order theorem to arbitrary products at split rank.
 

@@ -116,7 +116,7 @@ Every strictly positive-time product is the forward shift of another such produc
 
 ### Common gap on the generated space
 
-For each positive-time product $x$ let $v_x$ be its state and $R_x(j)=\operatorname{Re}\langle v_x,T(j)v_x\rangle$. The Hilbert space includes all finite products at distinct positive-time points with arbitrary labels. Put
+For each positive-time product $x$ let $v_x$ be its state and $R_x(j)=\mathrm{Re}\langle v_x,T(j)v_x\rangle$. The Hilbert space includes all finite products at distinct positive-time points with arbitrary labels. Put
 
 $$
 D_x(j)=R_x(2j)-2R_x(2j+1)+R_x(2j+2)
@@ -130,9 +130,9 @@ $$
 Use transverse periods $6n+2$. The short time period is $2n$, the long one $6n+2$. Fix $x$ before growing the boxes. Eventually it fits strictly inside $(0,n)$ with room for every clover. At the finite polynomial approximation let $Y$ represent its short half and let $U,V$ denote empty slabs of lengths $n,n+1$. The placements at shifts $n,n+1$ have matrices $VYU,UYV$. For arbitrary complex matrices of the same size,
 
 $$
-\|VYU-UYV\|_{\rm HS}^2
-\le 4\left(\|U\|_{\rm HS}^2\|V\|_{\rm HS}^2-
-  (\operatorname{Re}\operatorname{tr}(V^*U))^2\right)\|Y\|_{\rm HS}^2.
+\Vert VYU-UYV\Vert_{\mathrm{HS}}^2
+\le 4\left(\Vert U\Vert_{\mathrm{HS}}^2\Vert V\Vert_{\mathrm{HS}}^2-
+  (\mathrm{Re}\ \mathrm{tr}(V^\ast U))^2\right)\Vert Y\Vert_{\mathrm{HS}}^2.
 $$
 
 [Subtract](../../Lean/Observables/SlabSwapGram.lean) the real orthogonal projection of $V$ on $U$ in both terms and apply the triangle inequality. The proof handles $U=0$ separately. No Hermiticity of $Y$ is needed. [Joining at both ends](../../Lean/Observables/SlabSwapMask.lean) uses one finite gate and the same expansion of the marked function. [The signed limit](../../Lean/Observables/SlabSwapSigned.lean) precedes division by a partition function.

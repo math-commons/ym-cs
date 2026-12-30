@@ -123,7 +123,7 @@ It applies to any fixed product fitting the positive octant with the stated eigh
 Let $v_x$ be the vector associated with $x$. Up to the same unit sign, the two limiting readings are $\langle v_x,v_x\rangle$ and $\langle v_x,T(1)v_x\rangle$. If they differ, the time difference $(I-T(1))v_x$ is nonzero and orthogonal to every invariant vector. Conversely, contraction gives
 
 $$
- \|(I-T(1))v_x\|^2\le 2\operatorname{Re}\langle v_x,(I-T(1))v_x\rangle .
+ \Vert(I-T(1))v_x\Vert^2\le 2\ \mathrm{Re}\langle v_x,(I-T(1))v_x\rangle .
 $$
 
 Thus [two placements suffice](../../Lean/Observables/ReadSignal.lean). The argument works even when the invariant space has dimension greater than one.

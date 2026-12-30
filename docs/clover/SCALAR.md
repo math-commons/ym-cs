@@ -3,9 +3,10 @@
 [Charts.marginals](../../Lean/Clover/MarginalCriterion.lean) is the latest sufficient condition. At each scale where the finer reading is within budget one can choose **a single ordering of the terminal links**. Change straight transport to predicted transport in that order. Estimate a weighted variation of the joint projected density before and after each change. Equation (6) below is sufficient. An alternative uses integrals of gauge-invariant circuits. These reductions are checked. The estimates for the interacting law remain open.
 
 Use the [reflection notation](REFLECTION.md). Write $F=F_0$ for the exact terminal density, $Z=\int F\ne0$, $E$ for the number of terminal links, $\beta$ for terminal coupling and $S=\sigma\beta$. Use product Haar probability. The clover application uses the specified even grids, sufficiently large level, $S\ge1024$ and a positive starting depth. Set
+
 $$
- q(g)=1-d(g)/2,\quad d(g)=1-\tfrac12\Re\operatorname{tr}g,\qquad
- m=\lceil 2\mathrm e\,\beta+10S\rceil.
+ q(g)=1-d(g)/2,\quad d(g)=1-\tfrac12\Re\ \mathrm{tr}\ g,\qquad
+ m=\lceil 2\mathrm e\ \beta+10S\rceil.
 $$
 
 ## 1. Why degree proportional to the coupling suffices

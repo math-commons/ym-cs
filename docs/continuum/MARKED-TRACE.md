@@ -60,8 +60,8 @@ Keep the interior half fixed and vary the empty exterior. For any finite family 
 
 $$
  \left|\sum_i x_i M(T_i)C_Q(T_i)\right|^2
- \le N_Q(R)M(R)\,
- \operatorname{Re}\sum_{i,j}\overline{x_i}x_j M(T_i+T_j-R).
+ \le N_Q(R)M(R)
+ \ \mathrm{Re}\ \sum_{i,j}\overline{x_i}x_j M(T_i+T_j-R).
 $$
 
 At the [polynomial cutoff](../../Lean/Observables/MarkedGram.lean) apply matrix Cauchy–Schwarz to a linear combination of empty halves. The [signed limit](../../Lean/Observables/MarkedSigned.lean) retains the Wilson determinant. Positive [half-length factors](../../Lean/Observables/MarkedScale.lean) insert the same [volume subtraction](../../Lean/Observables/MarkedPanel.lean) in every entry. The marked and unmarked terms then converge along one [common mesh](../../Lean/Observables/MarkedMesh.lean).

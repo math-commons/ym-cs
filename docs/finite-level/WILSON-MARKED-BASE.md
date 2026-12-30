@@ -5,10 +5,12 @@ Work on the **same retained signed fiber** as in [the clearing estimates](WILSON
 ## 1. A comparison without charging the whole stationary word
 
 Let $C$ be a Wilson word of $n$ links or a product of words of total length $n$. Put $x=n/\beta_0$, $q=1/\beta$ and $\beta_0=\ell^J\beta$. Write
+
 $$
- W_C(v)=C(\operatorname{back}(\exp_t v)),\qquad
- A_C(v)=e^{r_C}\,\mathcal U_C(\exp_t v)/\mathcal J(\exp_t v)
+ W_C(v)=C(\mathrm{back}(\exp_t v)),\qquad
+ A_C(v)=e^{r_C}\ \mathcal U_C(\exp_t v)/\mathcal J(\exp_t v)
 $$
+
 using the successive stationary fields of the actual plan. For a single loop we claim every ordered pair of slots and take $r_C=\lambda(C)$ as in Section 5 of the clearing estimates. For two loops we claim precisely the pairs in the same trace and take $r_{CD}=\lambda(C)+\lambda(D)$. This identity of factors holds on the same plan. The curves need not be coarsened by choosing approximate lattice words.
 
 With $G=2(D_2+D_4)\ell w$, $c=3(4d)^2/2$, $F=4d\ell w$ and $D=1+3B e^K|\mathrm{siteFee}(\ell,\mu)|$ as in that note, define
@@ -156,11 +158,13 @@ For instance the sufficient hypothesis $D_h/Z_0\le C_0 e^{-c_0\beta_h}$ with $C_
 [Common selection with funds](../../Lean/FiniteLevel/LoopMarkedExitSchedule.lean) keeps the same window conclusion as Section 4 and the fixed angular budgets needed to follow all prefixes. At sufficiently large coupling it gives $1\le\beta$ and the required clearing range for every higher coupling and depth at least $I$. [The square comparison](../../Lean/FiniteLevel/LoopMarkedExitSquare.lean) applies to every planar square of positive side at most half each in-plane lattice period. This is for a single fundamental square on the plan supplied by the construction. No additional random choice of cuts is needed.
 
 Let $E$ be a measurable exceptional set on the terminal grid. Suppose that for each $Y\in\Omega\setminus E$ **some** representative $\exp_t v$ with $\|v\|\le b$ satisfies
+
 $$
- \exp\{x[P\|v\|+(E_{\rm row}+A)/\beta]\}-1
-       + |C(\operatorname{back}(\exp_t v))-1|\le\eta .
+ \exp\lbrace x[P\Vert v\Vert+(E_{\mathrm{row}}+A)/\beta]\rbrace-1
+       + |C(\mathrm{back}(\exp_t v))-1|\le\eta .
  \tag{B8}
 $$
+
 Here $E_{\rm row}$ is the constant called $E$ in Section 1, and $\eta\ge0$. The only loop term in this test is the deterministic stationary word. It does not involve the conditional marked ratio. By (B1) the adjusted ratio differs from one by at most $\eta$ there. Everywhere on $\Omega$ its modulus is at most $e^{D_*}$. Since the actual ratio is gauge invariant and the denominator is nonzero on the chart, [a measurable upper bound suffices](../../Lean/FiniteLevel/LoopMarkedExitMajor.lean) and one need not select the representatives measurably.
 
 Write $m(E)=\int_E|J_i|$ with terminal Haar measure. The [unmarked error](../../Lean/FiniteLevel/LoopMarkedExitUnmarked.lean) in replacing $Z_0$ by $\int P_i J_i$ is at most $T_i(0)$. Thus (B7), [the terminal integral comparison](../../Lean/FiniteLevel/LoopMarkedExitUnit.lean) and $\int|J_i|\le4Z_0$ yield [the uncut estimate](../../Lean/FiniteLevel/LoopMarkedExitOne.lean)

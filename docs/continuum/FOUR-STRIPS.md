@@ -13,8 +13,8 @@ The earlier [two-sided slab argument](../../Lean/Observables/SlabRankDimension.l
 For any finite family of positive-time words $W_i$ put $G_{ij}=\langle P\phi W_j,P\phi W_i\rangle$, using the inner product linear in its second argument. The stronger [quadratic inequality](../../Lean/Observables/FourStripTrace.lean) is
 
 $$
-\boxed{\big(\operatorname{tr}(MGM^*)\big)^2
-        \le d\,\|MGM^*\|_{\mathrm F}^2}
+\boxed{\big(\mathrm{tr}(MGM^\ast)\big)^2
+        \le d\ \Vert MGM^\ast\Vert_{\mathrm F}^2}
 \qquad\text{for every complex square matrix } M.
 $$
 
@@ -22,10 +22,10 @@ Take independent projected words spanning the stationary space, available by [de
 
 ## The finite inequality
 
-For matrix families $A_i,B_i,C_i,D_i$ write $R(A)_{ij}=\operatorname{Tr}(A_j^* A_i)$ and $[F,H]=\operatorname{Re}\sum_{ij} F_{ij}\overline{H_{ij}}$. The [crossed estimate](../../Lean/Observables/CrossTraceInequality.lean) is
+For matrix families $A_i,B_i,C_i,D_i$ write $R(A)_ {ij}=\mathrm{Tr}(A_j^\ast A_i)$ and $[F,H]=\mathrm{Re}\ \sum_{ij} F_{ij}\overline{H_{ij}}$. The [crossed estimate](../../Lean/Observables/CrossTraceInequality.lean) is
 
 $$
-2\operatorname{Re}\sum_{ij}\operatorname{Tr}\big((C_jB_i)^*A_iD_j\big)
+2\ \mathrm{Re}\ \sum_{ij}\mathrm{Tr}\big((C_jB_i)^\ast A_iD_j\big)
  \le [R(A),R(B)]+[R(C),R(D)].
 $$
 
@@ -73,7 +73,7 @@ $$
                    V_{\alpha\gamma}(s)\right\|^2.
 $$
 
-Keeping just the squared empty-word coordinate and taking $s\to\infty$ gives the [lower bound](../../Lean/Observables/FourStripLower.lean) $(\operatorname{tr}MGM^*)^2$. This proves the intermediate estimate with right side $d[MFM^*,MHM^*]$.
+Keeping just the squared empty-word coordinate and taking $s\to\infty$ gives the [lower bound](../../Lean/Observables/FourStripLower.lean) $(\mathrm{tr}\ MGM^\ast)^2$. This proves the intermediate estimate with right side $d[MFM^*,MHM^*]$.
 
 Finally advance every word by $n$ and take $c=6n$, so that $h=2n$. The stationary Gram matrix is unchanged. [Both end matrices converge to $G$](../../Lean/Observables/FourStripCentered.lean), proving the displayed quadratic inequality. Each stage uses a separate limit. No uniform convergence over growing field lists or colliding insertion sites is used.
 

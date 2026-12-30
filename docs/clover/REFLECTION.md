@@ -45,7 +45,7 @@ $$
 where $E$ is the number of terminal links. [The proof](../../Lean/Clover/TwinSaving.lean) has no dependence on $m,n,j$ in the price. Taking $r=\lceil\sqrt{\beta E\pi^2+1}\rceil$ gives $C_r\le 2e(\beta E\pi^2+2)$ by [rounding](../../Lean/Clover/TwinPolyCost.lean). The first inequality alone implies
 $B_0\le |Z|^2+\sum_{j<n}g_j$ by [telescoping](../../Lean/Clover/TwinTotal.lean).
 
-1. **Move the noise.** Write $s=\beta_j$ and let $p_s(Z')$ be the product link density proportional to $\exp(-s\sum_e d(Z'_e))$, $d(x)=1-\Re\operatorname{tr}(x)/2$. For a fixed pre-noise field $U$ and a terminal rotation $H$, the [prefix frame construction](../../Lean/Clover/TwinCovariance.lean) gives $K$ such that
+1. **Move the noise.** Write $s=\beta_j$ and let $p_s(Z')$ be the product link density proportional to $\exp(-s\sum_e d(Z_e'))$, $d(x)=1-\Re\ \mathrm{tr}(x)/2$. For a fixed pre-noise field $U$ and a terminal rotation $H$, the [prefix frame construction](../../Lean/Clover/TwinCovariance.lean) gives $K$ such that
    $T_j(KZ'K^{-1}U)=HT_j(Z')H^{-1}T_j(U)$ for all $Z'$. Haar measure and $p_s$ are invariant under these conjugations. The identity is applied inside a single conditional integral, so a measurable selection of $K$ is unnecessary. The [noise average](../../Lean/Clover/TwinOrbits.lean) gives the translated response $v(G)=c(GT_j,F_j)$ as the average of $f_G(Z')=c(GT_j(Z')T_jP,F_{j+1})$. Its squared norm is $B_j$. Each integrand has squared norm $A_j$ by [common left invariance](../../Lean/Clover/TwinRotate.lean). The summed variance is therefore $A_j-B_j$.
 2. **Compare a shift.** For $q(Z')=p_s(Z'U^{-1})$, [the centered difference](../../Lean/Clover/TwinSecond.lean) on $SU(2)$ gives
    $q(Z')^2\le \exp(2s\sum_e d(U_e))p_s(Z')p_s(Z'U^{-2})$.
