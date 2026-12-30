@@ -2,7 +2,7 @@
 
 We construct continuum correlations in a three-dimensional SU(2) gauge theory at every integer level $k$. A heavy Wilson fermion determinant defines the level. We integrate its full complex weight, including the phase.
 
-**On a fixed rectangular three-torus**, the normalized partition function converges to a strictly positive number. The six renormalized fields corresponding to $\operatorname{tr}(B_i B_j)$, with $B_i=\tfrac12\epsilon_{ijk}F_{jk}$, have unique continuum correlations for every finite product at distinct physical points.
+**On a fixed rectangular three-torus**, the normalized partition function converges to a strictly positive number. The six renormalized fields corresponding to $\mathrm{tr}(B_i B_j)$, with $B_i=\tfrac12\epsilon_{ijk}F_{jk}$, have unique continuum correlations for every finite product at distinct physical points.
 
 **On sufficiently small cubic tori**, we also obtain subsequential limits for thin Wilson squares. For a sufficiently small square and its time translate at the same position, the connected correlation is strictly positive and decreases strictly up to half a period. A fixed nonzero spatial momentum also detects time dependence. Different subsequences could still give different correlations.
 
@@ -18,15 +18,15 @@ The fermions serve a different purpose from the light degrees of freedom in QCD.
 
 ## Lattice weight and the meaning of the level
 
-Put periodic SU(2) links on the torus. Write $W(U)=\sum_p(1-\frac12\operatorname{Re}\operatorname{tr} U_p)$, use product Haar probability $dU$, and let $d(U)=\det D_W(U)$ for one two-component fundamental Wilson fermion. The [cutoff prescription](../Lean/Regulator/TorusRegulator.lean#L100) is
+Put periodic SU(2) links on the torus. Write $W(U)=\sum_p(1-\frac12\ \mathrm{Re}\ \mathrm{tr}\ U_p)$, use product Haar probability $dU$, and let $d(U)=\det D_W(U)$ for one two-component fundamental Wilson fermion. The [cutoff prescription](../Lean/Regulator/TorusRegulator.lean#L100) is
 
 $$
-Z_k=\int e^{-\beta W(U)}d_k(U)\,dU,\qquad
+Z_k=\int e^{-\beta W(U)}d_k(U)\ dU,\qquad
 d_k(U)=
 \begin{cases}
 d(U)^k & k>0,\\
 1 & k=0,\\
-\overline{d(U)}^{\,|k|} & k<0.
+\overline{d(U)}^{|k|} & k<0.
 \end{cases}
 $$
 
@@ -44,7 +44,7 @@ The heavy band has a parity-odd response on smooth backgrounds. For a fixed smoo
 
 $$
 \log\frac{d_k(U_A)}{d_k(1)}
-=\frac{ik}{4\pi}\int\operatorname{tr}
+=\frac{ik}{4\pi}\int\mathrm{tr}
 \left(A\wedge dA+\frac{2i}{3}A\wedge A\wedge A\right)+O_A(a)
 $$
 
@@ -56,16 +56,16 @@ Write $B_i=\frac12\epsilon_{ijk}F_{jk}$. The lattice representative of $B_i$ use
 
 $$
 X_i(x)=\frac1{8i}\sum_{\text{four leaves }P}(P-P^{-1}),\qquad
-Y_{ij}(x)=\frac{\beta}{2}\operatorname{tr}(X_i(x)X_j(x)),\quad i\le j .
+Y_{ij}(x)=\frac{\beta}{2}\ \mathrm{tr}(X_i(x)X_j(x)),\quad i\le j .
 $$
 
-On a smooth field $X_i\sim a^2 B_i$, so $a^{-3}Y_{ij}$ has leading term $2\operatorname{tr}(B_iB_j)/g_3^2$. This gives the engineering normalization. The quantum definition also fixes the additive constant by choosing a physical reference cube of side $R$.
+On a smooth field $X_i\sim a^2 B_i$, so $a^{-3}Y_{ij}$ has leading term $2\ \mathrm{tr}(B_iB_j)/g_3^2$. This gives the engineering normalization. The quantum definition also fixes the additive constant by choosing a physical reference cube of side $R$.
 
 For example, on a torus of periods $L$, the mixed two-point function is
 
 $$
 G_{01,01}^{L,R}(x,y)=
-\lim_{a\to0}\left\langle Q_{01}^{(a,R)}(x_a)\,Q_{01}^{(a,R)}(y_a)\right\rangle_{L,a},
+\lim_{a\to0}\left\langle Q_{01}^{(a,R)}(x_a)\ Q_{01}^{(a,R)}(y_a)\right\rangle_{L,a},
 \qquad
 Q_{ij}^{(a,R)}(x)=
 \frac{Y_{ij}(x)-\langle Y_{ij}(0)\rangle_{R^3,a}}{a^3}.
@@ -82,8 +82,8 @@ Both expectations use the same $k$ and spacing. The subtraction uses the nearest
 To use the four-dimensional estimate, lift the linearized spatial links periodically to a common cube, extend them constantly along an extra coordinate and set the extra link component to zero. Average over the copies on return. The [comparison of quadratic minima](../Lean/Kernels/Compare.lean) identifies the minimizing curl. The [resulting three-dimensional estimate](../Lean/Kernels/Descent4G.lean#L67) has the form
 
 $$
-d_{\rm fine}S^0=R_\ell d_{\rm coarse},\qquad
-\sup_x\sum_y e^{\mu\,\mathrm{dist}(x,\ell y)/\ell}
+d_{\mathrm{fine}}S^0=R_\ell d_{\mathrm{coarse}},\qquad
+\sup_x\sum_y e^{\mu\ \mathrm{dist}(x,\ell y)/\ell}
 |R_\ell(x,y)|\le C\ell^{-2}.
 $$
 
@@ -96,8 +96,8 @@ The [nonlinear argument](continuum/FIXED-TORUS.md) then controls the corrections
 **During blocking**, a rare set under a positive gauge measure can matter after division by a small signed partition function. The proof carries [three integrals through the same sequence of cuts](../Lean/Kernels/UniformThree.lean). With $d\mu=e^{-\beta W}dU$, the basic estimate on a discarded event $E$ is
 
 $$
-\left|\int_E d_k\,d\mu\right|^2
-\le \mu(E)\int_E |d_k|^2\,d\mu .
+\left|\int_E d_k\ d\mu\right|^2
+\le \mu(E)\int_E |d_k|^2\ d\mu .
 $$
 
 Both factors are nonnegative. Using the [same history](../Lean/Regulator/RecordedRun.lean#L45) makes their exceptional events line up. This controls the cost of discarding fields. A [separate comparison of the signed normalizations](../Lean/Kernels/UniformSigned.lean) tracks the scalar factors accumulated during blocking. [Restoring the original partition function](../Lean/Kernels/UniformScalar.lean) is essential because our two-point function is a ratio.
