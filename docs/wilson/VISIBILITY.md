@@ -27,10 +27,10 @@ The label $s_p=10\alpha$ represents the chosen side. Countably many other admiss
 
 The sharp law $\mu$ and each mode law $\nu_m$ are positive finite measures determined by their respective correlations on the open time interval. With $|s|<1/2$,
 
-$$
+```math
  G(1/2+s)-1=\int e^{sE}\,d\mu(E),\qquad
  C_m(1/2+s)=\int e^{sE}\,d\nu_m(E).
-$$
+```
 
 [`SpectralOrder.dominate`](../../Lean/Signal/WSignedDomination.lean) proves the following inequality on every Borel set $B$,
 
@@ -44,7 +44,7 @@ This is stronger than comparing correlation values at each time. The proof avoid
 2. Fix a finite $S\subset\mathbb Z^2$. Its elements restrict to [distinct lattice characters](../../Lean/Signal/WSignedDistinct.lean) for all sufficiently large $N$. Otherwise two distinct continuous waves would agree on every point of the limiting torus. Passing to the joint limit gives [reflection positivity](../../Lean/Signal/WSignedRemainder.lean) of $G-1-\sum_{m\in S}C_m$.
 3. [Bilateral Laplace reconstruction](../../Lean/Wilson/WilsonArrayLaplace.lean) gives a positive remainder law $\rho_S$. Uniqueness gives $\mu=\rho_S+\sum_{m\in S}\nu_m$. Taking the supremum over finite sets gives the inequality.
 
-The [detected mode](SIGNAL-ENERGY.md) satisfies $\nu_m((-w,-r))\ge\varepsilon$ for some $0<r<w$ and $\varepsilon>0$. Since $G(t)=G(1-t)$, uniqueness also makes $\mu$ invariant under $E\mapsto-E$. Thus [both intervals carry at least $\varepsilon$ for the sharp square](../../Lean/Signal/WSignedBands.lean). The bounds, the finite list of candidate indices and the early time interval are chosen before extraction. The [quantifiers](../../Lean/Signal/WSignedSpectrum.lean) allow the winning index to depend on the joint limit. The constants can depend on the physical setup.
+The [detected mode](SIGNAL-ENERGY.md) satisfies $\nu_m((-w,-r))\ge\varepsilon$ for some $0<r<w$ and $\varepsilon>0$. Since $G(t)=G(1-t)$, uniqueness also makes $\mu$ invariant under $E\mapsto-E$. Thus [both intervals](../../Lean/Signal/WSignedBands.lean) carry at least $\varepsilon$ for the sharp square. The bounds, the finite list of candidate indices and the early time interval are chosen before extraction. The [quantifiers](../../Lean/Signal/WSignedSpectrum.lean) allow the winning index to depend on the joint limit. The constants can depend on the physical setup.
 
 In particular $G(t)>1$ for $0<t<1$ and $G$ increases strictly with $|t-1/2|$. Integrating the even derivatives against either detected interval gives a strictly positive lower bound, including at the midpoint. The energy variable is a signed thermal difference multiplied by the period. Additional weight can lie arbitrarily close to zero. A volume-independent vacuum gap remains open.
 

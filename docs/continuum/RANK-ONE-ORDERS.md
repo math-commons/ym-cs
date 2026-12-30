@@ -40,7 +40,7 @@ e^{s(2t,x,y)}-1\le(e^{s(t,x,y)}-1)^2,\qquad
 s(2t,x,y)\le4s(t,x,y)^2\quad(s(t,x,y)\le1/2).
 $$
 
-Define $A_i=e^{-2^i}/82944$. The [Ready condition](../../Lean/Observables/LatticeRates.lean) at a single integer $t\ge2$ with $\beta\ge0$ asks for $s(t,x,y)\le A_0$ at $x,y\in\{t,2t\}$. It suffices to bound the four **bare** log ratios $d$ by $A_0$. At a sufficiently large fixed physical size $L$ the continuum ratios are strictly smaller by the rank-one hypothesis. The reference contributions [cancel exactly](../../Lean/Observables/LatticeInitial.lean). Consequently [SmallStart.boot](../../Lean/Observables/LatticeBoot.lean) gives Ready along every refining family with $at\to L$. Here $a$ denotes lattice spacing. We use $t=2r+2$ with $r=\lfloor L/(2a)\rfloor+1$.
+Define $A_i=e^{-2^i}/82944$. The [Ready condition](../../Lean/Observables/LatticeRates.lean) at a single integer $t\ge2$ with $\beta\ge0$ asks for $s(t,x,y)\le A_0$ at $`x,y\in\{t,2t\}`$. It suffices to bound the four **bare** log ratios $d$ by $A_0$. At a sufficiently large fixed physical size $L$ the continuum ratios are strictly smaller by the rank-one hypothesis. The reference contributions [cancel exactly](../../Lean/Observables/LatticeInitial.lean). Consequently [SmallStart.boot](../../Lean/Observables/LatticeBoot.lean) gives Ready along every refining family with $at\to L$. Here $a$ denotes lattice spacing. We use $t=2r+2$ with $r=\lfloor L/(2a)\rfloor+1$.
 
 ## Propagation to every spatial rectangle
 
@@ -102,9 +102,9 @@ For $i\ge5$ and all counts at least $2^i t$, [all_boxes](../../Lean/Observables/
 
 Suppose the rank-one adjusted thermal trace has error at most $C e^{-\mu L}$ on comparable boxes, in the sense of the scalar hypothesis. Fix $0<\sigma<\rho<\mu$. At a sufficiently large fixed $L$, the [log bound](../../Lean/Observables/LatticeSharpSeed.lean) makes all four starting costs strictly less than $e^{-\rho L}/(36\cdot82944)$. This leaves room for cutoff errors. The first spatial comparison costs at most $36$. Thereafter [the induction](../../Lean/Observables/LatticeSharpStep.lean) controls **every** transverse pair between the initial width $t$ and $2u$, where $u=2^it$. Before doubling time the worst factor is $144$. Since $4\cdot144^2=82944$, the [normalized heat mass](../../Lean/Observables/LatticeSharpRate.lean) satisfies
 
-$$
+```math
 \frac{Z(2^it,x,y)}{\lambda_0(x,y)^{2^it}}\le1+e^{-\rho\,2^i L}.
-$$
+```
 
 * [GridRate](../../Lean/Observables/LatticeSharpGrid.lean) gives $\lambda_j/\lambda_0\le e^{-\sigma a}$ for every $j>0$ on every sufficiently fine lattice with both physical spatial sides at least $2L$. The inequality uses $at\to L$ and $\sigma<\rho$.
 * [sharp_heat](../../Lean/Observables/LatticeSharpHeat.lean) passes the bound to each continuum base by fixing a large enough $i$ first. Leading multiplicity is an integer bounded by the heat mass, which is strictly below two. Each normalized positive nonleading weight at time $2^iL$ is bounded by the exponential remainder, so its energy difference is at least $\rho$.

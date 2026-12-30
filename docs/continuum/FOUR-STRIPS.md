@@ -45,7 +45,7 @@ $$
  a=9n+3,\qquad b=3n,\qquad t=3n+c,\qquad v=a-t.
 $$
 
-At fixed $c$, the bulk factors cancel exactly. The three shapes have bounded aspect ratios, so the [factor tends to $d$](../../Lean/Observables/FourStripPrice.lean).
+At fixed $c$, the bulk factors cancel exactly. The three shapes have bounded aspect ratios, so the [factor](../../Lean/Observables/FourStripPrice.lean) tends to $d$.
 
 ## Moving the insertions into the interior
 
@@ -61,20 +61,20 @@ Put a spatially translated copy of the family $W$ at distance $L$ in one probe a
 
 Write $\tau$ for time translation, $\theta$ for time reflection of sites and $\sigma$ for the parity sign. At fixed $s$, form the stationary vectors
 
-$$
+```math
  V_{\alpha\gamma}(s)=\sigma(W_\gamma)\,P\phi\!\left(
   \tau_h\left[(\tau_{h+s}W_\alpha)\cup\theta W_\gamma\right]\right).
-$$
+```
 
-All sites in each bracket become strictly positive in time after the outer translation. Their [empty-word coordinate](../../Lean/Observables/FourStripBilinear.lean) is $\langle\phi W_\gamma,T(h+s)\phi W_\alpha\rangle$. For ket indices $(\alpha,\beta)$ and bra indices $(\gamma,\delta)$ the [large-$L$ entry](../../Lean/Observables/FourStripCopies.lean) is $\langle V_{\delta\beta}(s),V_{\alpha\gamma}(s)\rangle$. Consequently the full weighted sum is the [squared norm](../../Lean/Observables/FourStripSquare.lean)
+All sites in each bracket become strictly positive in time after the outer translation. Their [empty-word coordinate](../../Lean/Observables/FourStripBilinear.lean) is $\langle\phi W_\gamma,T(h+s)\phi W_\alpha\rangle$. For ket indices $(\alpha,\beta)$ and bra indices $(\gamma,\delta)$ the [entry](../../Lean/Observables/FourStripCopies.lean) for large $L$ is $\langle V_{\delta\beta}(s),V_{\alpha\gamma}(s)\rangle$. Consequently the full weighted sum is the [squared norm](../../Lean/Observables/FourStripSquare.lean)
 
-$$
+```math
  \left\|\sum_{i,\alpha,\gamma}M_{i\alpha}\overline{M_{i\gamma}}
                    V_{\alpha\gamma}(s)\right\|^2.
-$$
+```
 
-Keeping just the squared empty-word coordinate and taking $s\to\infty$ gives the [lower bound](../../Lean/Observables/FourStripLower.lean) $(\mathrm{tr}\ MGM^\ast)^2$. This proves the intermediate estimate with right side $d[MFM^*,MHM^*]$.
+Keeping just the squared empty-word coordinate and taking $s\to\infty$ gives the [lower bound](../../Lean/Observables/FourStripLower.lean) $(\mathrm{tr}\ MGM^\ast)^2$. This proves the intermediate estimate with right side $`d[MFM^*,MHM^*]`$.
 
-Finally advance every word by $n$ and take $c=6n$, so that $h=2n$. The stationary Gram matrix is unchanged. [Both end matrices converge to $G$](../../Lean/Observables/FourStripCentered.lean), proving the displayed quadratic inequality. Each stage uses a separate limit. No uniform convergence over growing field lists or colliding insertion sites is used.
+Finally advance every word by $n$ and take $c=6n$, so that $h=2n$. The stationary Gram matrix is unchanged. [Both end matrices](../../Lean/Observables/FourStripCentered.lean) converge to $G$, proving the displayed quadratic inequality. Each stage uses a separate limit. No uniform convergence over growing field lists or colliding insertion sites is used.
 
 The result allows $k<d$. It does not establish a decomposition into pure phases, integer phase weights or the scalar estimate for the interacting action. For a gap test independent of the number of stationary vectors see one fixed displacement.

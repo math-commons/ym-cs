@@ -4,7 +4,7 @@ The current proof map separates the two remaining interacting estimates. See [th
 
 [Construction](../../Lean/Observables/InfiniteCloverTheory.lean#L56) · [Gap](../../Lean/Observables/InfiniteCloverGap.lean) · [Vacuum](../../Lean/Observables/InfiniteCloverVacuum.lean) · [Fixed torus](FIXED-TORUS.md) · [Time spectra of individual clovers](VOLUME.md) · [Verification](../BUILD.md)
 
-**Conditional theorem, 25 December 2026.** One quantitative scalar trace bound gives the infinite-volume correlations, a common time evolution, a gap at the trace exponent and an invariant space of [dimension between one and $d$](FOUR-STRIPS.md). At $d=1$ the vacuum is unique up to a scalar and reflected correlations cluster exponentially. Proving the trace bound and detecting a nonzero excitation remain open.
+**Conditional theorem, 25 December 2026.** One quantitative scalar trace bound gives the infinite-volume correlations, a common time evolution, a gap at the trace exponent and an invariant space of [dimension](FOUR-STRIPS.md) between one and $d$. At $d=1$ the vacuum is unique up to a scalar and reflected correlations cluster exponentially. Proving the trace bound and detecting a nonzero excitation remain open.
 
 **One new partition function per scale.** The successive volume test characterizes finite thermal rank using boxes of sides $(12\cdot6^n R,3^n R,3^n R)$. Any finite upper bound on $(54\log Z_n-\log Z_{n+1})/53$ at all large sizes, on arbitrarily fine common cutoffs, suffices. The limit after cutoff removal gives $\log d$. An equivalent criterion uses only ground energies on consecutive spatial squares.
 
@@ -68,9 +68,9 @@ The rate $\rho$ controls errors from the size of the enclosing box. A mass-gap e
 
 Keep the transverse periods fixed. Represent a word supported in one half of a short box by a matrix $A$ at the finite transfer approximation. Appending an empty slab on its far side multiplies $A$ by an empty transfer $D$. The [Frobenius inequality](../../Lean/Observables/SlabPadGram.lean) gives
 
-$$
+```math
 \|DA\|_{\mathrm{HS}}^2\le\|D\|_{\mathrm{HS}}^2\|A\|_{\mathrm{HS}}^2 .
-$$
+```
 
 The [signed limit](../../Lean/Observables/SlabPadRaw.lean) passes from the matrix approximations to the Wilson measure. In a reflected norm squared, growing the full length from $c$ to $c+u$ costs at most
 
@@ -82,11 +82,11 @@ Here and below the unchanged transverse lengths are implicit. All lengths in the
 
 For the expectation itself, the [two-length comparison](../../Lean/Continuum/YMCSOrbit.lean#L1820) gives a different factor,
 
-$$
+```math
 |\langle A\rangle_{c+u}-\langle A\rangle_c|^2
 \le \|A\|_{\mathrm{RP},c}^2
  \left|\frac{Z(c)Z(c+2u)}{Z(c+u)^2}-1\right|.
-$$
+```
 
 For comparable large lengths the first factor $K_{\rm pad}$ stays bounded, while the absolute ratio defect in the second inequality goes to zero exponentially. Both statements hold for the same signed field measurements. See the [word comparison](../../Lean/Observables/BoxWordPad.lean) and [bounds for real lengths](../../Lean/Observables/BoxRealPrice.lean).
 
@@ -108,9 +108,9 @@ For a product shifted by $t$, let $g_R(t)$ denote its reflected norm squared on 
 
 For [strong continuity](../../Lean/Observables/BoxTimeRegular.lean), the time maps $T$ satisfy
 
-$$
+```math
 n\|T(nt)(x-T(t)x)\|^2\le\|x\|^2-\|T(nt)x\|^2.
-$$
+```
 
 Every strictly positive-time product is the forward shift of another such product through a positive interval. The inequality gives continuity there. Density and contraction then give strong continuity throughout the Hilbert space.
 
@@ -118,12 +118,12 @@ Every strictly positive-time product is the forward shift of another such produc
 
 For each positive-time product $x$ let $v_x$ be its state and $R_x(j)=\mathrm{Re}\langle v_x,T(j)v_x\rangle$. The Hilbert space includes all finite products at distinct positive-time points with arbitrary labels. Put
 
-$$
+```math
 D_x(j)=R_x(2j)-2R_x(2j+1)+R_x(2j+2)
       =\|T(j)(I-T(1))v_x\|^2 .
-$$
+```
 
-[The exact criterion](../../Lean/Observables/BoxGapTest.lean#L76) identifies $D_x(j)\le e^{-2\alpha j}D_x(0)$ for all $x$ and all integers $j\ge0$ with $\|T(t)y\|\le e^{-\alpha t}\|y\|$ for **every real $t\ge0$** and every $y$ orthogonal to the invariant subspace. This includes combinations, limits of words and null vectors. [The new implication](../../Lean/Observables/SlabSwapDecay.lean) proves that estimate from the scalar trace hypothesis with its original exponent $\alpha$.
+[The exact criterion](../../Lean/Observables/BoxGapTest.lean#L76) identifies $D_x(j)\le e^{-2\alpha j}D_x(0)$ for all $x$ and all integers $j\ge0$ with $`\|T(t)y\|\le e^{-\alpha t}\|y\|`$ for **every real $t\ge0$** and every $y$ orthogonal to the invariant subspace. This includes combinations, limits of words and null vectors. [The new implication](../../Lean/Observables/SlabSwapDecay.lean) proves that estimate from the scalar trace hypothesis with its original exponent $\alpha$.
 
 #### Two placements
 
@@ -141,19 +141,19 @@ $$
 
 Write $Z_j$ for the adjusted trace at time $j$ with these transverse periods. Define $D^{(n)}_x(j)$ by the reflected squared norm of the difference between shifts $j$ and $j+1$ on the long cube. The [normalized bound](../../Lean/Observables/SlabSwapLimit.lean) is
 
-$$
+```math
 D^{(n)}_x(n)\le
 4\frac{Z_{2n}^2}{Z_{4n}}
  \frac{Z_{2n+2}Z_{4n}}{Z_{6n+2}}
  \left|\frac{Z_{2n}Z_{2n+2}}{Z_{2n+1}^2}-1\right|
  \left|\|x\|^2_{\mathrm{RP},\mathrm{short}}\right|.
-$$
+```
 
 Every ratio cancels the bulk term. The first two stay bounded, the third is $O(e^{-2\alpha n})$ by the trace estimate at shortest side $2n$ and aspect bound four. The short norm converges by fixed-product convergence. Thus [one late reading](../../Lean/Observables/SlabSwapLate.lean) per cube satisfies $e^{2\alpha n}D^{(n)}_x(n)\le C_x$.
 
 #### From late to fixed times
 
-Let $W_j=e^{2\alpha j}D^{(n)}_x(j)$. Apply [reflection positivity to four translates](../../Lean/Observables/SlabSwapConvex.lean) with coefficients $e^{\alpha j},-e^{\alpha j},-e^{\alpha(j+2)},e^{\alpha(j+2)}$. Common translation identifies the mixed terms at the midpoint. Hence $2W_{j+1}\le W_j+W_{j+2}$, including at zeros. The [discrete chord inequality](../../Lean/Observables/SlabSwapChord.lean) gives
+Let $`W_j=e^{2\alpha j}D^{(n)}_x(j)`$. Apply [reflection positivity to four translates](../../Lean/Observables/SlabSwapConvex.lean) with coefficients $e^{\alpha j},-e^{\alpha j},-e^{\alpha(j+2)},e^{\alpha(j+2)}$. Common translation identifies the mixed terms at the midpoint. Hence $`2W_{j+1}\le W_j+W_{j+2}`$, including at zeros. The [discrete chord inequality](../../Lean/Observables/SlabSwapChord.lean) gives
 
 $$
 W_j \le (1-j/n)W_0+(j/n)C_x .
@@ -167,19 +167,19 @@ The [four-strip estimate](FOUR-STRIPS.md) gives dimension at most $d$ and the [s
 
 [The two-sided dimension bound](../../Lean/Observables/SlabRankDimension.lean) is $1\le \dim\ker(I-T(1))\le d^2$. The kernel consists exactly of vectors fixed at all times. The square arises because both ends of the marked matrix carry a transfer index. An equality with the thermal multiplicity is not established.
 
-Use another geometry with transverse periods $6n$, short time $2n$ and long time $6n$. Write $U$ for the empty length $n$, $V=U^2$ and $Y_i$ for $k>d^2$ marked matrices of length $n$. At a finite gate the squared Hilbert–Schmidt norm of the map $X\mapsto UXU$ on the matrix space is $\|U\|_{\rm HS}^4$. [Bessel's inequality on each output entry](../../Lean/Observables/SlabRankRows.lean) gives the same upper bound for the sum of squared image norms of any orthonormal family. In the span of the $UY_iU$ [choose a direction](../../Lean/Observables/SlabRankPick.lean) with at most the average cost. For $Y=\sum b_iY_i$ the result is
+Use another geometry with transverse periods $6n$, short time $2n$ and long time $6n$. Write $U$ for the empty length $n$, $V=U^2$ and $Y_i$ for $k>d^2$ marked matrices of length $n$. At a finite gate the squared Hilbert–Schmidt norm of the map $X\mapsto UXU$ on the matrix space is $`\|U\|_{\rm HS}^4`$. [Bessel's inequality on each output entry](../../Lean/Observables/SlabRankRows.lean) gives the same upper bound for the sum of squared image norms of any orthonormal family. In the span of the $UY_iU$ [choose a direction](../../Lean/Observables/SlabRankPick.lean) with at most the average cost. For $Y=\sum b_iY_i$ the result is
 
-$$
+```math
 \|b\|_\infty=1,\qquad
 k\|VYV\|_{\rm HS}^2\le \|U\|_{\rm HS}^4 \|UYU\|_{\rm HS}^2 .
-$$
+```
 
 If the images are dependent, take a nonzero relation instead. Here the coefficient norm is the maximum modulus. Put $A=Z_{2n}, B=Z_{3n}, D=Z_{4n}, E=Z_{6n}$ for this geometry. The [error calculation](../../Lean/Observables/SlabRankError.lean) first allows any real multiplier $x$ in $V-xU$. Its squared norm is $D-2xB+x^2 A$ at the finite approximation, with the corresponding unnormalized traces. Allowing free $x$ postpones division until after the [signed limit](../../Lean/Observables/SlabRankSigned.lean). Then choose $x=B/A$. For $f=A^2/D$, $g=AD/E$, $p=AD/B^2-1$ and arbitrary $\delta>0$, the [dimensionless inequality](../../Lean/Observables/SlabRankCost.lean) for the long and short reflected squared norms $L(b),R(b)$ becomes
 
-$$
+```math
 \delta\,[k-(1+\delta) f^2(1+p)^2] L(b)
 \le 2k(1+\delta)fg(2+p)p\,R(b).
-$$
+```
 
 The same $b$ occurs on both sides. Its choice may depend on the regulator. [Compactness and domination](../../Lean/Observables/SlabRankIntegral.lean) handle the polynomial approximation. [Entrywise convergence on the coefficient sphere](../../Lean/Observables/SlabRankStable.lean) gives the [continuum box inequality](../../Lean/Observables/SlabRankFixed.lean), including words of different lengths.
 
@@ -204,7 +204,7 @@ $$
 
 A polynomial lower bound on an unbounded sequence would suffice. Indeed $S_n(x)$ converges exponentially to $D_x(0)$ by [fixed-position volume estimates](../../Lean/Observables/InfiniteCloverWindow.lean). A zero limit would force exponential decay. Positivity on each individual lattice alone leaves that possibility open. Alternatively, a [strictly positive reflected Gram matrix](../../Lean/Observables/InfiniteCloverSignal.lean#L85) of size greater than the squared rank ceiling forces an excitation.
 
-At rank one the same criterion works with just the reflected covariance $V_n(x)$, the reflected norm squared minus the squared modulus of the mean. In infinite volume write $V(x)=\|v_x\|^2-|\langle\Omega,v_x\rangle|^2$. [Exponential clustering](../../Lean/Observables/InfiniteCloverCluster.lean) holds for arbitrary words and every $t\ge0$,
+At rank one the same criterion works with just the reflected covariance $V_n(x)$, the reflected norm squared minus the squared modulus of the mean. In infinite volume write $`V(x)=\|v_x\|^2-|\langle\Omega,v_x\rangle|^2`$. [Exponential clustering](../../Lean/Observables/InfiniteCloverCluster.lean) holds for arbitrary words and every $t\ge0$,
 
 $$
 |\langle v_y,T(t)v_x\rangle-\langle v_y,\Omega\rangle\langle\Omega,v_x\rangle|

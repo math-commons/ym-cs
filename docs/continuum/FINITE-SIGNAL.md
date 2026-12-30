@@ -96,7 +96,7 @@ The first estimate propagates the full eight-copy bound. The second uses the ref
 
 ### Summing all larger boxes
 
-First take rank one. Set $J=51/50$. At each of the three extensions of a cube of side $2R$ to one of side $4R$, [the purity deficit at time $R$](../../Lean/Observables/ReadEdges.lean) is bounded by $u=\varepsilon,2\varepsilon,4\varepsilon$, respectively, for the transverse periods then in use. All three values are at most $1/16$. The [doubled-time inequality](../../Lean/Observables/ReadThermal.lean) gives
+First take rank one. Set $J=51/50$. At each of the three extensions of a cube of side $2R$ to one of side $4R$, the [purity deficit](../../Lean/Observables/ReadEdges.lean) at time $R$ is bounded by $u=\varepsilon,2\varepsilon,4\varepsilon$, respectively, for the transverse periods then in use. All three values are at most $1/16$. The [doubled-time inequality](../../Lean/Observables/ReadThermal.lean) gives
 
 $$
  0\le\frac{Z(2R)Z(6R)}{Z(4R)^2}-1
@@ -128,11 +128,11 @@ $$
 
 Thus [two placements suffice](../../Lean/Observables/ReadSignal.lean). The argument works even when the invariant space has dimension greater than one.
 
-For the [converse to the numerical test](../../Lean/Observables/ReadNecessary.lean), take a word with distinct limiting readings. Their finite-volume distance tends to a positive number. Under the scalar estimate the [initial deficit](../../Lean/Observables/ReadTiny.lean) is strictly below $32\,\mathrm{pref}(d)e^{-\mu R}$ at all large scales for a suitable $\mu>0$. The [octant bound](../../Lean/Observables/ReadOctet.lean) costs only polynomial growth in $n$. The resulting error goes to zero, so the strict finite-box test passes for every sufficiently large $n$ with suitable error budgets.
+For the [converse to the numerical test](../../Lean/Observables/ReadNecessary.lean), take a word with distinct limiting readings. Their finite-volume distance tends to a positive number. Under the scalar estimate the [initial deficit](../../Lean/Observables/ReadTiny.lean) is strictly below $`32\,\mathrm{pref}(d)e^{-\mu R}`$ at all large scales for a suitable $\mu>0$. The [octant bound](../../Lean/Observables/ReadOctet.lean) costs only polynomial growth in $n$. The resulting error goes to zero, so the strict finite-box test passes for every sufficiently large $n$ with suitable error budgets.
 
 ## Repeated spectra
 
-For a complete thermal trace divisible into [exact blocks of $d$ equal weights](../../Lean/Observables/SquareFactor.lean), apply the argument to $Z/d$ for the purity estimates. The marked data are still measured with the original signed regulator. The comparison ratio is unchanged and the padding ratio acquires a factor $d$. More generally, [`Pass.ranked`](../../Lean/Observables/ReadPhysical.lean) needs a positive heat trace in every direction after the log shift by $-\log d$. Use $1-dZ_2/Z_1^2$ in the deficit, $J\ge1$, $J^8\ge129d/128$, $\varepsilon\le1/64$, $J^3\varepsilon\le1/56$ and $C(J)$ in the signal threshold.
+For a complete thermal trace divisible into [exact blocks](../../Lean/Observables/SquareFactor.lean) of $d$ equal weights, apply the argument to $Z/d$ for the purity estimates. The marked data are still measured with the original signed regulator. The comparison ratio is unchanged and the padding ratio acquires a factor $d$. More generally, [`Pass.ranked`](../../Lean/Observables/ReadPhysical.lean) needs a positive heat trace in every direction after the log shift by $-\log d$. Use $1-dZ_2/Z_1^2$ in the deficit, $J\ge1$, $J^8\ge129d/128$, $\varepsilon\le1/64$, $J^3\varepsilon\le1/56$ and $C(J)$ in the signal threshold.
 
 At $d=2$, [`paired`](../../Lean/Observables/ReadPhysical.lean) uses $J=9/8$, $\varepsilon\le1/80$ and $C(J)=133/15$. It gives an invariant dimension between one and four and a nonzero excited sector. Exact pairing for the actual regulator limit is open. For split bands the separate [asymptotic signal criterion](INFINITE-CLOVERS.md) still applies.
 

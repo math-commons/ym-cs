@@ -66,9 +66,11 @@ This avoids an affine pressure estimate or a bound on every shell as a prerequis
 ## A uniform estimate for the vacuum on every interval
 
 [Still.uniform](../../Lean/Clover/StillUniform.lean) strengthens [Drift.uniform](../../Lean/FiniteLevel/LevelDriftUniform.lean). Given $\eta>0$ and admissible incoming analytic parameters, choose the physical cutoff small enough and then a sufficiently narrow thermal band. For each eligible grid, at **every depth** on a recorded history with the required incoming rows, the same actual sequence of positive normalization factors $f_i$ works on all intervals $0\le j\le m\le n$. For $a_i$ the magnitude at the identity and $V_i$ the number of sites,
-$$
+
+```math
  \left|\log a_m-\log a_j-\sum_{i=j}^{m-1}\log f_i\right|\le \eta(V_j-V_m).
-$$
+```
+
 The statement uses the original high-mode determinants in $f_i$ and the actual vacuum values. In the zero-length case the error is identically zero. At positive depth the link estimates also give nonvanishing at each recorded vacuum.
 
 The new point is the absence of the old $48\delta^2 D^2 k^2/(\ell\beta_i)$ term **at the vacuum**. For every individual real high coordinate, a constant half-turn in colour space reverses that coordinate. The stationary relative density is exactly even along this line by [covariance and gauge invariance](../../Lean/Clover/StillSpin.lean). Its [first derivative](../../Lean/Clover/StillRay.lean) is obtained by differentiating the total exponent, including the masked local terms. Since the exponential never vanishes, [evenness](../../Lean/Clover/StillEven.lean) sets each component of the total source to zero. No global branch choice enters. The original shifted estimate can now be used with zero source bound, at [cost](../../Lean/Clover/StillLink.lean) $2\xi$ per free mode. [The seed](../../Lean/Clover/StillSeed.lean) uses the same linear $k/\beta$ condition as later steps, and [the costs telescope](../../Lean/Clover/StillIntervals.lean) to $6\xi(V_j-V_m)$.

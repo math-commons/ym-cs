@@ -6,7 +6,7 @@
 
 Choose coprime integers $\ell,m>1$ with $\ell$ odd. Fix $k\in\mathbb Z$. The following test for **both** factors is equivalent to `FixedTorusLimit g k R` for every $g,R>0$. This includes the normalized partition function, the prescribed means and the products of the six local fields at separated points with arbitrary allowed approximations. The test concerns the original signed regulator at unit coupling and level $|k|$.
 
-For factor $l\in\{\ell,m\}$, order $n\ge2$ and label list $P$, choose $b>0$. Take integer counts $M_\alpha\ge2$, $F>0$ and fractional positions $A_i\in\mathbb R^3$. Set $L_\alpha=4M_\alpha/F$. Test only configurations with all $L_\alpha<b$ and some $c>0$ such that
+For factor $`l\in\{\ell,m\}`$, order $n\ge2$ and label list $P$, choose $b>0$. Take integer counts $M_\alpha\ge2$, $F>0$ and fractional positions $A_i\in\mathbb R^3$. Set $L_\alpha=4M_\alpha/F$. Test only configurations with all $L_\alpha<b$ and some $c>0$ such that
 
 $$
  c<L_\alpha<2c,\qquad
@@ -16,16 +16,20 @@ $$
 $$
 
 At depth $d$ and parameter $u>0$ use
-$$
+
+```math
  N_\alpha=M_\alpha l^d,\quad \beta=u l^d,\quad a=4/\beta,\qquad
  x_{i\alpha}=\lfloor N_\alpha\{A_{i\alpha}\}\rfloor .
-$$
+```
+
 Braces denote the fractional part. For $W_i=Y(1,x_i,P_i)$ require existence of the joint limit
-$$
+
+```math
  \lim_{(u,d)\to(F,\infty)}
      \left\langle\prod_{i=1}^n
        4(\beta/4)^4\big(W_i-\langle W_i\rangle\big)\right\rangle.
-$$
+```
+
 Both expectations use the same signed weight on the box being tested. Each test can have its own limit. There is no rate or agreement hypothesis across grids. Joint convergence includes varying $u$, even for arbitrarily slow approach to $F$.
 
 This equivalence is [`near_construction`](../../Lean/Observables/MarginGrids.lean). Necessity follows by taking compatible approximations in the full limit. The [construction](FIXED-TORUS.md) now gives this test for the interacting fields. The next reduction applies for sufficiently large odd factors and isolates one finite-grid estimate.

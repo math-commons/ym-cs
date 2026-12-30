@@ -15,3 +15,7 @@ The extension signature check is intentionally strict. If a statement changes, c
 ## Reviewing a claim
 
 Check the theorem's quantifier order, scale dependence, normalization and limiting procedure. For clovers, distinguish a fixed spatial base from a uniform bound on growing boxes. For Wilson pairs, specify the allowed side lengths, smearing, normalization and subsequence. A derivation in a research note should remain labelled as a paper argument until its claimed application is checked in Lean.
+
+## Checking mathematics in Markdown
+
+Run `make docs` to check local links, then preview the changed equations on GitHub. For display equations with TeX escapes, use a fenced `math` block outside lists. For inline math that contains Markdown punctuation, enclose the TeX in backticks inside the dollar signs. Keep formulas outside link labels so that GitHub renders them. Check norms, braces, subscripts and row breaks against the source.

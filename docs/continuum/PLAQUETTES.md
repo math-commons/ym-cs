@@ -8,15 +8,15 @@ The two-resolution clover cancellation follows from three bounds on a single rep
 
 Use a setup $p$ as in LIFTS, one stationary arc of length $d$, dilation $b=l^d$ and terminal inverse coupling $H=\beta/b$. Choose one representative in the fine angle chart of the lifted field over the terminal real chart. Write $A_i^\alpha(x)$ for the normalized angle coordinates of a link, $P_{ij}(x)$ for the **full group plaquette** in that representative and $\Delta_u$ for an ordinary forward difference with step one. In the anchored absolute Taylor norm at $x$ it suffices to prove
 
-$$
+```math
   \|A_i^\alpha(x)\|\le C b^{-1},\qquad
   \|(dA^\alpha)_{ij}(x)\|\le C b^{-2},\qquad
   \|\Delta_u P_{ij}(x)\|\le C b^{-5/2}.
-$$
+```
 
 The curl $dA$ is the signed sum of the four angle rows. The last bound is entrywise on the complex $2\times2$ matrix. All the series have the same terminal variables. The distance from the fine anchor to their terminal corners is measured in terminal lattice units. These bounds include the constant term. A choice of unrelated gauges at neighboring sites would not justify the third estimate.
 
-[InFrame and SmoothRows](../../Lean/Observables/PatchRows.lean) specify this test. The constants $C,a_*>0$ may depend on the setup. The estimates must hold uniformly for $H\ge a_*$, all sufficiently large $d$, all terminal shapes and all the allowed arcs. [`row_construction`](../../Lean/Observables/PatchTests.lean) gives the full fixed-torus limit from this test for two sufficiently large coprime odd factors. The [one-step induction](LOCAL-ROWS.md) supplies these bounds for the chosen setups. EXTENSIONS gives a more local sufficient criterion.
+[InFrame and SmoothRows](../../Lean/Observables/PatchRows.lean) specify this test. The constants $`C,a_*>0`$ may depend on the setup. The estimates must hold uniformly for $`H\ge a_*`$, all sufficiently large $d$, all terminal shapes and all the allowed arcs. [`row_construction`](../../Lean/Observables/PatchTests.lean) gives the full fixed-torus limit from this test for two sufficiently large coprime odd factors. The [one-step induction](LOCAL-ROWS.md) supplies these bounds for the chosen setups. EXTENSIONS gives a more local sufficient criterion.
 
 ## The local result
 
@@ -42,10 +42,12 @@ $$
 [PatchExp](../../Lean/Observables/PatchExp.lean) through [PatchAngles](../../Lean/Observables/PatchAngles.lean) control the exponential remainder. The plaquette has linear part given by the curl, and all terms of degree at least two already have size $O(t^4)$ by the link bound. [PatchWalk](../../Lean/Observables/PatchWalk.lean) and [PatchMove](../../Lean/Observables/PatchMove.lean) sum the adjacent differences along short periodic paths and move the series anchors. [PatchInstall](../../Lean/Observables/PatchInstall.lean) installs these bounds in one common representative.
 
 [PatchTrial](../../Lean/Observables/PatchTrial.lean) checks gauge invariance of the comparison. The sites snapped from one fractional position are a fine site and its parent even across the periodic cut. Write $\beta=lF$. Multiplication by the physical factor $4(F/4)^4$ now costs at most a constant times
-$$
+
+```math
    F^4 b^{-9/2}=(H/l)^4 b^{-1/2}\le H^4 2^{-d}
    \qquad(l\ge4).
-$$
+```
+
 This is exactly the gain used by [PatchGain](../../Lean/Observables/PatchGain.lean) and the [signed product argument](PACKETS.md). No convergence of a one-point mean and no identification with a single Wilson current are used.
 
 ### Subsequent reduction

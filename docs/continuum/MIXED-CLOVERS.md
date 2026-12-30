@@ -6,16 +6,21 @@ The two- and eight-insertion comparison transfers a short-distance input from fi
 
 **Conditional theorem, 25 December 2026.** Assume the [scalar trace estimate](INFINITE-CLOVERS.md) at any finite thermal rank. We use coupling one, nonnegative integer level and unit reference length. The common clover Hilbert space may have several independent invariant states.
 
-For a label $p$ let $R_p(t)$ denote the **magnitude** of the plane two-point function for that same label at times $\pm t$ at one spatial location, $t>0$. The separation is $2t$. Reflection positivity gives $R_p(t)=\|v_p(t)\|^2$, where $v_p(t)$ is the corresponding one-point state. The raw expectations for $01,02,12$ are respectively $R_{01},-R_{02},-R_{12}$. In the notation of the [three-reading test](ELEMENTARY-SIGNAL.md), $R_{01}(1)=C_{01}(2)$.
+For a label $p$ let $R_p(t)$ denote the **magnitude** of the plane two-point function for that same label at times $\pm t$ at one spatial location, $t>0$. The separation is $2t$. Reflection positivity gives $`R_p(t)=\|v_p(t)\|^2`$, where $v_p(t)$ is the corresponding one-point state. The raw expectations for $01,02,12$ are respectively $R_{01},-R_{02},-R_{12}$. In the notation of the [three-reading test](ELEMENTARY-SIGNAL.md), $R_{01}(1)=C_{01}(2)$.
 
-* For $p=01,02,12$, at any spatial point and height $t>0$, $v_p(t)$ is [orthogonal to every invariant vector](../../Lean/Observables/RayOrthogonal.lean). The one-point expectation is zero.
-* For **every** rate $\mu>0$ valid on the orthogonal complement and $0<s\le t$,
-  $$
-  R_p(t)\le e^{-2\mu(t-s)}R_p(s).
-  $$
-  With any positive-time word $X$ moved forward by $u\ge0$, the magnitude of the reflected joint moment with the singleton at height $s$ is at most $e^{-\mu u}\sqrt{R_p(s)\ \mathrm{Var}(X)}$. The variance is the reflected norm squared after removing the mean. No subtraction from the joint moment is needed.
-* Either all three $R_p$ vanish at every positive time or [all three are strictly positive](../../Lean/Observables/RayLabels.lean) at every positive time and **all diverge to infinity** as $t\downarrow0$. Positivity of any one at any time proves that an excitation survives. An excitation is also possible through the diagonal channel. These results do not select which case holds for the interacting regulator.
-* On spatial bases with both periods between $2n$ and $2Mn$ for fixed $M$, $n\to\infty$, the off-diagonal **one-point** functions have the same zero limit when time is taken to infinity first or the period takes arbitrary values $T\ge2n$. [The proof](../../Lean/Observables/RayOrder.lean) covers split thermal rank via the [wordwise variance criterion](ORDER.md). This last statement does not extend the order theorem to arbitrary products at split rank.
+For $p=01,02,12$, at any spatial point and height $t>0$, $v_p(t)$ is [orthogonal to every invariant vector](../../Lean/Observables/RayOrthogonal.lean). The one-point expectation is zero.
+
+For **every** rate $\mu>0$ valid on the orthogonal complement and $0<s\le t$,
+
+```math
+R_p(t)\le e^{-2\mu(t-s)}R_p(s).
+```
+
+With any positive-time word $X$ moved forward by $u\ge0$, the magnitude of the reflected joint moment with the singleton at height $s$ is at most $e^{-\mu u}\sqrt{R_p(s)\ \mathrm{Var}(X)}$. The variance is the reflected norm squared after removing the mean. No subtraction from the joint moment is needed.
+
+Either all three $R_p$ vanish at every positive time or [all three are strictly positive](../../Lean/Observables/RayLabels.lean) at every positive time and **all diverge to infinity** as $t\downarrow0$. Positivity of any one at any time proves that an excitation survives. An excitation is also possible through the diagonal channel. These results do not select which case holds for the interacting regulator.
+
+On spatial bases with both periods between $2n$ and $2Mn$ for fixed $M$, $n\to\infty$, the off-diagonal **one-point** functions have the same zero limit when time is taken to infinity first or the period takes arbitrary values $T\ge2n$. [The proof](../../Lean/Observables/RayOrder.lean) covers split thermal rank via the [wordwise variance criterion](ORDER.md). This last statement does not extend the order theorem to arbitrary products at split rank.
 
 **Exact gap.** Under the scalar and excitation hypotheses, [five readings per rational trial word](EXACT-GAP.md) give the largest common decay rate by an infimum. A simultaneous test of any proposed rate allows arbitrary growth of the trial list. At rank one all three periods and the cutoff may vary independently.
 

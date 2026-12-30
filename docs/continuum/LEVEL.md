@@ -14,9 +14,9 @@ i\sum_{j=0}^2\gamma_j\sin p_j,
 \qquad (\gamma_0,\gamma_1,\gamma_2)=(\sigma_2,-\sigma_1,\sigma_3).
 $$
 
-Its squared singular values are $1+2\sum_{i<j}(1-\cos p_i)(1-\cos p_j)$, between 1 and 25. Thus $\|D_0^{-1}\|\le1$, and its kernel decays exponentially in lattice units. For instance, expand $(D_0^\dagger D_0)^{-1}$ as a geometric series in $I-D_0^\dagger D_0/25$. Each power has finite propagation range proportional to its degree.
+Its squared singular values are $1+2\sum_{i<j}(1-\cos p_i)(1-\cos p_j)$, between 1 and 25. Thus $`\|D_0^{-1}\|\le1`$, and its kernel decays exponentially in lattice units. For instance, expand $(D_0^\dagger D_0)^{-1}$ as a geometric series in $I-D_0^\dagger D_0/25$. Each power has finite propagation range proportional to its degree.
 
-Set $E=D_0^{-1}(D_A-D_0)$. We have $\|E\|=O_A(a)$, and the number of sites is $O(a^{-3})$. Consequently
+Set $E=D_0^{-1}(D_A-D_0)$. We have $`\|E\|=O_A(a)`$, and the number of sites is $O(a^{-3})$. Consequently
 
 $$
 \log\frac{\det D_A}{\det D_0}

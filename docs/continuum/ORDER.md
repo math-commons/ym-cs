@@ -75,9 +75,9 @@ See [obstruction](../../Lean/Observables/LateOrder.lean) and the [displacement b
 
 Choose a [heat list](../../Lean/Observables/LongBand.lean) $w_i$ in decreasing order at each base. Write $\Delta_i=-\log(w_i/w_0)$ for $w_i>0$. The scalar bound implies the [spread estimate](../../Lean/Observables/LongSpread.lean)
 
-$$
+```math
 0\le L\Delta_i\le2\sqrt{108 C}\,e^{-\mu L/2}\quad (i<d).
-$$
+```
 
 Every positive weight beyond these $d$ has $\Delta_i\ge\mu/2$ eventually. Thus [choice](../../Lean/Observables/LongChoice.lean) proves equivalence of eventual exact equality of the first $d$ weights and some uniform positive lower bound on all strictly positive thermal energy differences from the ground. At rank one equality is automatic. With exact equality the normalized trace excess is at most $7C e^{-\mu L}$, giving the sharper uniform bounds at each strict subrate.
 

@@ -22,9 +22,9 @@ $$
 
 The [one-state result](../../Lean/Observables/SquareEndpoint.lean) applies if $P_R\ge 1-\varepsilon$ with $0<\varepsilon\le1/14$. At unit coupling and nonnegative level it gives all the [infinite-volume clover products](INFINITE-CLOVERS.md), a common time flow, a unique invariant line and exponential clustering for arbitrary pairs of reflected words. On the orthogonal complement of the invariant vectors the norm contracts at least as fast as $e^{-Mt}$ for every real $t\ge0$, with
 
-$$
+```math
  M=\frac1R\log\!\left(\frac{32}{441\varepsilon}\right).
-$$
+```
 
 The [excitation test](../../Lean/Observables/InfiniteCloverDetection.lean) still has to succeed for that complement to be nonzero. A scalar trace estimate alone permits a trivial clover sector.
 

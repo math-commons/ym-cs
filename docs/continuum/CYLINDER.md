@@ -20,9 +20,9 @@ $$
 
 for all sufficiently large real $T$. The limits are [translation invariant](../../Lean/Observables/CylinderLimit.lean). Reflected products in the open positive-time half-cylinder give a [positive form](../../Lean/Observables/CylinderPositive.lean) with the appropriate parity on the reflected labels. Its [Hilbert completion](../../Lean/Observables/CylinderHilbert.lean) has a unit invariant vector from the empty word. Positive time translation defines a strongly continuous symmetric contraction semigroup $U(s)$. On the orthogonal complement of the full invariant space,
 
-$$
+```math
  \|U(s)\psi\|\le e^{-\mu s}\|\psi\|\qquad(s\ge0).
-$$
+```
 
 The [thermal series](MARKED-TRACE.md) improves the earlier error bound $O(e^{-\mu T/2})$ to the full exponent in the display. One square-summable coefficient vector represents all sufficiently late marked traces.
 
@@ -51,9 +51,9 @@ $$
 
 [finite_vacuum](../../Lean/Observables/CylRankVacuum.lean) proves unconditionally that the invariant subspace on each fixed cylinder is nonzero and finite-dimensional. For any heat list as above, the sharper statement is
 
-$$
+```math
 1\le\dim\{v: U(t)v=v\text{ for every } t\ge0\}\le d^2.
-$$
+```
 
 The lower bound uses the unit vector from the empty word. For the upper bound, take any $m>d^2$ positive-time words. Apply the [finite rank test](../../Lean/Observables/CylRankGrid.lean) to time periods $2n,6n$ at the same base, then [remove the cutoff](../../Lean/Observables/CylRankFixed.lean). The two [padding fees](../../Lean/Observables/CylRankRatios.lean) tend to $d$, while an exponential weight still leaves the error tending to zero. [Compactness of normalized coefficients and midpoint interpolation](../../Lean/Observables/CylRankLimit.lean) produce a nontrivial linear combination whose time translates decay. Its projection onto the invariant space vanishes. The [dimension argument](../../Lean/Observables/CylRankSpace.lean) uses density to pass from all finite families to the full Hilbert space.
 
@@ -84,7 +84,7 @@ These follow from [finite-matrix estimates](../../Lean/Observables/CylinderRaw.l
 For the diagonal reflected norm of a time-shifted word, reflection positivity gives a [midpoint bound](../../Lean/Observables/CylinderDiagonal.lean). The [wrap identity](../../Lean/Observables/CylinderWrap.lean) brings the far endpoint back to a fixed negative shift on the same periodic cylinder. Passing to the limit gives contractivity on words, then [on their span](../../Lean/Observables/CylinderSpan.lean). The [extension](../../Lean/Observables/CylinderMap.lean), [semigroup law](../../Lean/Observables/CylinderFlow.lean) and [strong continuity](../../Lean/Observables/CylinderRegular.lean) use density and the positive distance of each word from the reflecting plane.
 
 For a word vector $\phi_P$, the second time difference is
-$D_j=\|U(j)(1-U(1))\phi_P\|^2$.
+$`D_j=\|U(j)(1-U(1))\phi_P\|^2`$.
 On a torus of time length $6n+2$ with the same fixed spatial periods, [swap two empty slabs](../../Lean/Observables/CylinderSwapLimit.lean) on opposite sides of the word. The [Gram determinant](../../Lean/Observables/SlabSwapGram.lean) bounds the resulting squared difference by a product of bounded padding factors, a short reflected norm and a trace ratio defect of order $e^{-2\mu n}$. The [weighted endpoint](../../Lean/Observables/CylinderEndpoint.lean) is therefore bounded after multiplication by $e^{2\mu n}$. [Midpoint convexity](../../Lean/Observables/CylinderConvex.lean) and [interpolation](../../Lean/Observables/CylinderDecay.lean) give $e^{2\mu j}D_j\le D_0$ for each fixed $j$. The [common energy criterion](../../Lean/Observables/CylinderEnergy.lean) transfers this to the orthogonal complement of all invariant vectors.
 
 ## Growing spatial periods

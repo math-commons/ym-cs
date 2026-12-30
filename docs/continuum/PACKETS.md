@@ -15,9 +15,11 @@ Fix the order $n\ge 2$ and labels, and a small balanced test as in [GRIDS](GRIDS
 For each distinguished label $i$, put $w_i=2^{-j}$ and $w_a=1$ for all other labels. At the initial marked grid the fields must be the actual insertions $H_a-z_a$. The constants $z_a$ can depend on $i$ and on the history. They are chosen once for all subsets. In the following, $H_h$ with a level index denotes the inverse coupling.
 
 Find constants $K,G\ge1$ so the fields at level $h$ are measurable, gauge invariant, and bounded in magnitude by
-$$
+
+```math
  b_{a,h}=K G^h w_a.
-$$
+```
+
 The constants must be independent of the cutoff, $j$ and nearby $u$. This formulation permits fixed geometric growth on the way back to the cutoff. For instance, a bound $C H_h^4$ for ordinary fields and $C H_h^4 l^{-(j+1-h_0-h)/2}$ for the distinguished one suffices for the size inequality. One can take $G=2l^4$ and increase $K$ at the fixed stop since $l\ge 32$. The same scaling must cover the chart estimates below.
 
 At each step from $h+1$ to $h$, write $J$ for the retained input density and $Q$ for the actual accepted kernel. Denote the incoming fields by $f_a$ and outgoing ones by $g_a$. At **each flat output** $V$ prove the following.
@@ -30,28 +32,36 @@ The conditions are encoded in [Carries](../../Lean/Observables/PacketHistory.lea
 
 ## Why the rates and volumes are compatible
 
-The [allowance theorem](../../Lean/Observables/PacketSupply.lean) permits arbitrarily high fixed stops. For any $\varepsilon>0$, take the boxes sufficiently small and write $c$ for the common lower side in the balance condition. Near $F$, each count divided by its coupling lies in $[c/8,c]$ on every grid, so $v\le c^3$. Separation at the target is greater than $t_*=c/(4(n+1))$. The rate can be chosen with
-$$
+The [allowance theorem](../../Lean/Observables/PacketSupply.lean) permits arbitrarily high fixed stops. For any $\varepsilon>0$, take the boxes sufficiently small and write $c$ for the common lower side in the balance condition. Near $F$, each count divided by its coupling lies in $[c/8,c]$ on every grid, so $v\le c^3$. Separation at the target is greater than $`t_*=c/(4(n+1))`$. The rate can be chosen with
+
+```math
  0<\delta\le \varepsilon t_*,\qquad \delta\le d/8,\qquad C v\le \delta .
-$$
+```
+
 Here $d,C$ are the domain and mass rates of the same history. In particular the output mass is at most $e^{R+\delta H_h}$ relative to $|Z|$, where $R$ is independent of $h,j,D$. The proof in [PacketVolume](../../Lean/Observables/PacketVolume.lean) uses only cubic volume and linear separation. `OpenTransport.tests` explains how to use this supply. It is also enough to establish the updates for one permissible choice of constants and histories, as in `PacketTests`.
 
 ## Verified summation
 
 [PacketPrice](../../Lean/Observables/PacketPrice.lean) uses [TagMoment.moments](../../Lean/Regulator/TagMoment.lean) and $(t/u_{\rm row})^2\le1$. For any subset $T$, [PacketStep](../../Lean/Observables/PacketStep.lean) gives
-$$
+
+```math
  \left|Q\left(J\prod_{a\in T} f_a\right)(V)-QJ(V)\prod_{a\in T}g_a(V)\right|
  \le |QJ(V)|\left(\prod_{a\in T} b_{a,h+1}\right)
        2n e^{2n} e^{-2\delta H_h}.
-$$
+```
+
 Each subset uses the same chart. There is no assumption of conditional independence. Applying the integrated estimate gives the price
-$$
+
+```math
  \left(\prod_{a\in T} b_{a,h+1}\right)(5+2n e^{2n+R})e^{-\delta H_h}
-$$
+```
+
 for the difference of the unrestricted normalized readings. This is [PacketIntegral](../../Lean/Observables/PacketIntegral.lean). Choose $0<r\le H_0\le U$ fixed across all refinements. The cost divided by $\prod_{a\in T}w_a$ is summable over all $h$ because
-$$
+
+```math
  \sum_{h\ge0}(G^n)^{h+1}e^{-\delta r l^h}<\infty .
-$$
+```
+
 [PacketTail](../../Lean/Observables/PacketTail.lean) proves this by a ratio estimate. [PacketBudget](../../Lean/Observables/PacketBudget.lean) propagates the volume comparison and [PacketBound](../../Lean/Observables/PacketBound.lean) telescopes the actual signed integrals. The terminal contribution costs at most $K^n(1+e^{R+\delta U})$ after the same division.
 
 For nonempty subsets the total constant can be enlarged to $B^{|T|}$, while the empty product is exactly one. [PacketStart](../../Lean/Observables/PacketStart.lean) therefore gives the shifted-moment test directly on the unrestricted fine observation. Centering and summing over distinguished marks give $n2^n B^n 2^{-j}$. The tail is uniform in $D$ and $u$. The fixed observation limit takes care of each fixed $j$, and the [two-grid equivalence](GRIDS.md) finishes the implication.

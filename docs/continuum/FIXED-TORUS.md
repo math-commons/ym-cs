@@ -38,12 +38,12 @@ The existing [one-step argument](LOCAL-ROWS.md) needs a representative of the li
 
 Let $A$ denote the response in tree coordinates, $l$ the blocking factor, and $x$ a fine site. Measure fine distances in coarse units. For a row $u$ on coarse links including their color, [`Split`](../../Lean/Observables/FluxSplit.lean) records
 
-$$
+```math
 u=c+\sum_f w_f\,\mathrm{incidence}(f),\quad
 \sum_j|c_j|\le a_0,\quad
 \sum_j e^{r d(x,j)}|c_j|\le b_0,\quad
 \sum_f e^{r d(x,f)}|w_f|\le b_0.
-$$
+```
 
 The incidence row acts by the ordinary linear curl. The input links and faces are located at their base corners. [Addition, convex averaging and moving the anchor](../../Lean/Observables/FluxRules.lean) preserve the bookkeeping. Moving the anchor costs an exponential on $b_0$ and leaves $a_0$ unchanged.
 
@@ -78,15 +78,15 @@ $$
 
 ## Proof of the analytic estimate
 
-Fix $l,Z,\mu$ and the [analytic center constants](../../Lean/Observables/CentreDisk.lean) $r_0,t_0,Z_0>0$. Take any representative $P,S$ meeting the bound above. Use $0<r\le\min(1,\mu,r_0)$. The absolute Taylor cost at $x$ sums the absolute values of the coefficients with weight $\exp(r\,\mathrm{diam}(\{x\}\cup\mathrm{support}))$. A single choice of radius must work before specifying the period counts, history, branch or representative.
+Fix $l,Z,\mu$ and the [analytic center constants](../../Lean/Observables/CentreDisk.lean) $r_0,t_0,Z_0>0$. Take any representative $P,S$ meeting the bound above. Use $0<r\le\min(1,\mu,r_0)$. The absolute Taylor cost at $x$ sums the absolute values of the coefficients with weight $`\exp(r\,\mathrm{diam}(\{x\}\cup\mathrm{support}))`$. A single choice of radius must work before specifying the period counts, history, branch or representative.
 
 Write $L$ for the quaternion chart, $E$ for the link exponential and $C=L^{-1}E$ near zero. On a small neighborhood of zero in real link angles $u$, form
 
-$$
+```math
 H_e(u)=E^{-1}\!\left[
  L(P_x u)\, L\!\left(\mathrm{fill}(\mathrm{selected}_B(C(u)))_e\right)
  L(P_{x+\hat i}u)^{-1}\right].
-$$
+```
 
 The inverse of $E$ here is the local angle chart. This construction uses quaternion gauge factors at the two endpoints. The map of three triples to the output angle is an analytic function of **nine real variables**. Each component has an absolutely convergent expansion of norm at most one at a common radius $a_*>0$ by [`turn_disk`](../../Lean/Observables/AngleProduct.lean).
 

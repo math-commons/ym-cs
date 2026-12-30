@@ -55,8 +55,8 @@ $$
 \end{aligned}
 $$
 
-Define $J(t)=Y-2qX$. [Eliminating $M$](../../Lean/Observables/OctaveDrift.lean) gives
-$J(qt)\ge\max\{3J(t)/4,2J(t)\}-24\eta$.
+Define $J(t)=Y-2qX$. [Eliminating](../../Lean/Observables/OctaveDrift.lean) $M$ gives
+$`J(qt)\ge\max\{3J(t)/4,2J(t)\}-24\eta`$.
 The log trace per unit volume is nonincreasing in each side, so [the jumps are bounded above](../../Lean/Observables/OctaveScales.lean) by $(2q-1)\log d$. Any persistent positive jump would violate this bound. Negative jumps are damped. The [two recursions](../../Lean/Observables/OctaveSqueeze.lean) imply $J(L_n)\to0$. Since $q^2=2$,
 
 $$
@@ -77,7 +77,7 @@ If the linearity errors on $t,4t$ and the two cube doubling errors starting at $
 On the calibrated positive transfer tower take the physical time $L/4$ and the spatial lengths $L,L$. Write $A$ for the corresponding positive power of the finite panel. [Often](../../Lean/Observables/SquareWidthLimit.lean) requires that for every $\delta>0$, at all sufficiently late sizes and arbitrarily late panel indices,
 
 * [LocalBand](../../Lean/Observables/CutSandwich.lean) has rank budget $d$ and missed population budget $\delta$.
-* $d\,\mathrm{Tr}(A^2)/\mathrm{Tr}(A)^2\le1+\delta$ on the same panel.
+* $`d\,\mathrm{Tr}(A^2)/\mathrm{Tr}(A)^2\le1+\delta`$ on the same panel.
 
 The second condition uses just the first two times. To see why it controls the next doubling, let $X_i$ be the limiting heat weights at $L/4$, in decreasing order, with sum $S$. The first condition gives $\sum_{i<d} X_i\ge(1-\delta)S$. The second gives $d\sum_i X_i^2\le(1+\delta)S^2$. [Expanding the squares](../../Lean/Observables/SquareHeadLoss.lean) yields
 

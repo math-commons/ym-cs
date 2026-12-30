@@ -12,7 +12,7 @@
 
 Use unit coupling, nonnegative integer level $l$ and reference length one. Spatial counts $m(w),j(w)\ge2$ on the project's refining reference meshes $w$ can vary with spacing $a$, with $am\to X$, $aj\to Y$. In Lean two spatial families are called beams. Integer lifts of all marked locations can vary too, provided their physical locations converge and the limiting points are distinct modulo the spatial torus. Negative times are allowed.
 
-[SameCylinder](../../Lean/Observables/RegulatedAll.lean) means that **every** such finite product of the six reference-subtracted clovers, evaluated on a lattice with time count $N(w)$, converges to its continuum cylinder value. [simultaneous](../../Lean/Observables/RegulatedAll.lean) supplies an upper schedule $N_*(w)$ satisfying $aN_*(w)\to\infty$ and
+[SameCylinder](../../Lean/Observables/RegulatedAll.lean) means that **every** such finite product of the six reference-subtracted clovers, evaluated on a lattice with time count $N(w)$, converges to its continuum cylinder value. [simultaneous](../../Lean/Observables/RegulatedAll.lean) supplies an upper schedule $`N_*(w)`$ satisfying $`aN_*(w)\to\infty`$ and
 
 $$
  aN(w)\to\infty,\quad N(w)\le N_*(w)\text{ eventually}

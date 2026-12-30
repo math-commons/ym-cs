@@ -22,7 +22,7 @@ All three statements use the same polynomial degree, coupling and determinant po
 
 ## 2. Spin and gauge conventions
 
-A flat central sheet whose sign along each direction stays constant under steps in the other directions can be absorbed by multiplying each link by its assigned central sign. [CentralSheets](../../Lean/FiniteLevel/CentralSheets.lean) proves plaquette cancellation. [FlatSeams](../../Lean/FiniteLevel/FlatSeams.lean) applies Haar invariance to the signed integral. Consequently one may use periodic spatial signs and a single temporal minus sign in each transfer calculation. The original all-negative rectangular convention gives the same integral. This step permits an ordinary order-$x$ site permutation even though an antiperiodic lift on unprojected fermions can have order $2x$.
+A flat central sheet whose sign along each direction stays constant under steps in the other directions can be absorbed by multiplying each link by its assigned central sign. [CentralSheets](../../Lean/FiniteLevel/CentralSheets.lean) proves plaquette cancellation. [FlatSeams](../../Lean/FiniteLevel/FlatSeams.lean) applies Haar invariance to the signed integral. Consequently one may use periodic spatial signs and a single temporal minus sign in each transfer calculation. The original all-negative rectangular convention gives the same integral. This step permits an ordinary site permutation of order $x$ even though an antiperiodic lift on unprojected fermions can have order $2x$.
 
 Each site occurs in two colors, so the lifted [row permutation](../../Lean/FiniteLevel/ColourShift.lean) has determinant one. The [spin transformation](../../Lean/FiniteLevel/SingularLayer.lean) intertwines the full Wilson layer, including singular pivots. At invertible pivots each exterior power carries the determinant factor. Adding the same positive scalar to the two pivots, then taking the limit in the polynomial minors, proves the singular case.
 
@@ -32,9 +32,9 @@ Each site occurs in two colors, so the lifted [row permutation](../../Lean/Finit
 
 Let $Q(y)^* Q(x)$ be the integrated bond kernel at the chosen degree and $M(x)$ the positive slice. Write $g_m$ for pullback of spatial fields by the site permutation and $R_m$ for its amplified spin action. The one-step matrices are
 
-$$
+```math
  H_m=\int Q(x) M(x) R_m Q(g_{-m}x)^*\,d\mu(x).
-$$
+```
 
 Only the Gram kernel must be covariant. The auxiliary index of $Q$ need not carry a given representation. [SeamMeans](../../Lean/FiniteLevel/SeamMeans.lean) uses covariance and the change of variables in the spatial Haar integral to prove
 
