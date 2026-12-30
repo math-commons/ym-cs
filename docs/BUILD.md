@@ -22,17 +22,23 @@ The Python tests exercise finite path, transfer, scaling and reflection conventi
 | [OpenAI-YM](https://github.com/yang-mills-group/OpenAI-YM-20261104) | `c1bb5a5566b2bad9d593980d470439f815895317` |
 | Mathlib in its Lake manifest | `81a5d257c8e410db227a6665ed08f64fea08e997` |
 
-The source tree excludes toolchains, external packages and build products. Access to the separate OpenAI-YM checkout may be required. Use clean dependency checkouts at the indicated revisions. Within that checkout's `lean` directory, prepare the pinned libraries if needed.
+The source tree excludes toolchains, external packages and build products. With Lean and Lake installed, run these commands from the YM–CS repository root to prepare a fresh OpenAI-YM checkout alongside it. The parentheses keep your shell in the YM–CS directory.
 
 ```sh
-lake exe cache get
-lake build YM.Next.FREE_KERNELS.Current YM.Next.FREE_KERNELS.Primal YM.Next.FREE_KERNELS.Traffic
+git clone https://github.com/yang-mills-group/OpenAI-YM-20261104.git ../OpenAI-YM-20261104
+git -C ../OpenAI-YM-20261104 switch --detach c1bb5a5566b2bad9d593980d470439f815895317
+YM_DIR="$(cd ../OpenAI-YM-20261104/lean && pwd)"
+export YM_DIR
+(
+  cd "$YM_DIR" &&
+  lake exe cache get &&
+  lake build YM.Next.FREE_KERNELS.Current YM.Next.FREE_KERNELS.Primal YM.Next.FREE_KERNELS.Traffic
+)
 ```
 
-Return to this repository. Set `YM_DIR` to the absolute path of the external `lean` directory. The `lean` executable on `PATH` must select the pinned toolchain. Alternatively supply `LEAN` as an absolute path to the binary.
+If you already have a clean, built checkout at the pinned revisions, set `YM_DIR` to the absolute path of its `lean` directory and skip the setup above. The `lean` executable on `PATH` must select the pinned toolchain. Alternatively supply `LEAN` as an absolute path to the binary. Run the checks from the YM–CS repository root.
 
 ```sh
-export YM_DIR=/path/to/OpenAI-YM-20261104/lean
 make check JOBS=1
 make audit
 make kernel

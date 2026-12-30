@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+type: software
+title: "SU(2) Yang–Mills–Chern–Simons theory in 2+1 dimensions"
+message: >-
+  Please cite OpenAI Astra and Claude Fable as authors and Michael R. Douglas
+  as director. Include the Git commit you used.
+authors:
+  - name: OpenAI Astra
+  - name: Claude Fable
+contact:
+  - given-names: Michael R.
+    family-names: Douglas
+abstract: >-
+  A Lean 4 formalization of continuum limits for SU(2) lattice gauge theory
+  with a heavy Wilson determinant at integer level. The results cover
+  local curvature fields, correlations of Wilson squares and bulk pressure.
+  Michael R. Douglas directed the research and formalization.
+repository-code: https://github.com/math-commons/ym-cs
+license: Apache-2.0
+keywords:
+  - Yang–Mills theory
+  - Chern–Simons theory
+  - lattice gauge theory
+  - Lean 4

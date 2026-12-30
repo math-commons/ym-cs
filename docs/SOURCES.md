@@ -1,5 +1,7 @@
 # Scope and source provenance
 
+The AI systems OpenAI Astra and Claude Fable developed the mathematics and Lean formalization under the direction of Michael R. Douglas. The [citation file](../CITATION.cff) records the project credits. The code, proofs and documentation are licensed under the [Apache License, Version 2.0](../LICENSE).
+
 The first release contains 12,267 proof modules, the [root module](../YMCS.lean) and 160 Lean test files. It covers the YM–CS construction, including clover fields and Wilson squares. Comparison with other regulators is outside its scope. All local proof modules are ordinary files in this tree. The working directories used during research are unnecessary to build it. External Lean libraries are listed in the [build guide](BUILD.md).
 
 The [source inventory](../proofs.sha256) identifies the Lean proof and test files by their bytes in this repository. The [library map](../README.md) groups modules by subject. Lean imports use flat module names. We kept the original whitespace of the research sources to preserve their hashes.
@@ -31,4 +33,4 @@ These SHA-256 digests identify the source manifests used during assembly. The hi
 
 The original continuum source hashes and support pins were checked. The observable files matched the source copies retained with their objects. All imported finite-level proofs matched the frozen manifest. The research manifest for clover fields, Wilson squares and spatial separation covers 266, 311 and 11 modules respectively. All listed sources matched. The 1,360 printed signatures from those lists match the [recorded digest](../Tests/signatures.sha256).
 
-The [research notes](INDEX.md) are selected and edited for local navigation. The Python tests and sample data cover finite Wilson conventions and contour geometry. Machine-specific settings, build logs, cached objects, private review exchanges, ongoing work outside the frozen proof lists and the regulator comparison have been excluded from Git. This assembly makes no licensing or publication decision.
+The [research notes](INDEX.md) are selected and edited for local navigation. The Python tests and sample data cover finite Wilson conventions and contour geometry.
