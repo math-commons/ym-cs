@@ -1,6 +1,6 @@
 # Wilson histories and actual uncut expectations
 
-For each nonnegative integer level, on every sufficiently small fixed physical cube, one subsequence gives normalized two-point functions for countably many square sizes and all continuous spatial weights. [The sharp-pair error](../../Lean/Wilson/WilsonSpaceCompactSharp.lean) is bounded by precisely measured losses of spatial momentum. Vanishing loss, a nonconstant visible signal, uniqueness of the limit and a mass gap remain open.
+On every sufficiently small fixed cube, the construction gives subsequential mean-normalized two-point functions for countably many square sizes and all continuous spatial tests. The same subsequence gives [sharp limits on separated projections](SEPARATION.md). At every integer level the [small-square theorem](../../Lean/Signal/WSignedCubes.lean) gives a strictly positive, time-dependent connected autocorrelation at a fixed position. A [fixed nonzero spatial momentum](SIGNAL.md) also detects time dependence. The [missing measure](DECOMPOSITION.md) describes the remaining difference between the sharp pair and the sum of its fixed modes. Uniqueness, vanishing loss and an infinite-volume mass gap remain open.
 
 The Wilson estimates extend the [conditional construction](../finite-level/WILSON-MARKED-BASE.md). Its proofs use the same torus, signed input and normalized fundamental trace. Two restrictions matter throughout. First a transition has to pass its recorded cut. Then its output has to belong to the saturation of the closed Wilson chart.
 
@@ -80,7 +80,7 @@ $$
  G_s(q)-1=\tfrac12\int_{(0,1]}
  \left(x^{q-1/2}+x^{1/2-q}\right)d\mu_s(x),\qquad 0<q<1.
 $$
-Its mass equals $G_s(1/2)-1$. [The finite quadrature](../../Lean/Wilson/WilsonMomentAtoms.lean) uses a positive Hankel shift on an interior mesh, including singular Gram matrices. [Folding at the midpoint](../../Lean/Wilson/WilsonMomentMesh.lean) and [positive tilts](../../Lean/Wilson/WilsonMomentPresent.lean) give a common law and retain control of the growing branch. The possible atom at $1$ measures stationary connected weight. A positive spectral gap and a nonzero dynamical component would each need additional estimates.
+Its mass equals $G_s(1/2)-1$. [The finite quadrature](../../Lean/Wilson/WilsonMomentAtoms.lean) uses a positive Hankel shift on an interior mesh, including singular Gram matrices. [Folding at the midpoint](../../Lean/Wilson/WilsonMomentMesh.lean) and [positive tilts](../../Lean/Wilson/WilsonMomentPresent.lean) give a common law and retain control of the growing branch. The possible atom at $1$ measures stationary connected weight. The [sharp activity result](../../Lean/Signal/WSignedActivity.lean) gives strictly positive mass on $0<x<1$ for the selected small squares. The support may still approach $1$.
 
 [Analytic continuation](../../Lean/Wilson/WilsonMomentStrip.lean) of the two signs of $\log x$ yields [uniqueness of the measure](../../Lean/Wilson/WilsonMomentUnique.lean) given samples at any set accumulating in the open real interval. Each profile is [real analytic](../../Lean/Wilson/WilsonMomentAnalytic.lean). At any two lags with distinct distances from $1/2$, [strict increase away from the midpoint](../../Lean/Wilson/WilsonMomentAlive.lean) holds exactly when $\mu_s\{x<1\}>0$. This criterion concerns energy differences on the thermal circle. A nonzero connected value at one interior lag already implies positivity of the connected value at every interior lag. A stationary signal can also satisfy this weaker condition.
 
@@ -121,7 +121,7 @@ A [finite test](../../Lean/Wilson/WilsonSpacePacketWitness.lean) for activity on
 $$
  \Re\left(\int_0^1 K_n^{pp}(t,t)\,dt - K_n^{pp}(1/2,1/2)\right).
 $$
-It has an eventual strictly positive uniform lower bound exactly when the limiting spectral measure is active. The test itself remains to be bounded below.
+It has an eventual strictly positive uniform lower bound exactly when the limiting spectral measure is active. The [nonvanishing argument](VISIBILITY.md) gives activity for the selected small square. Other labels still require a lower bound.
 
 ## Sharp spatial translations
 
@@ -179,9 +179,13 @@ $$
 $$
 The [finite detection bound](../../Lean/Wilson/WilsonSpacePlaceGeometric.lean) controls the axis tail above $4/\delta$ by $2A_{n,j}(\delta)$. Thus $\lim_{\delta\downarrow0}\limsup_n A_{n,j}(\delta)=0$ on both axes suffices. This estimate remains open. Neither this test nor the ratio construction gives a lower bound on the unnormalized continuum single trace.
 
-### A visible-mode test
+### A visible mode in the actual integral
 
-This test and the transfer example below are paper deductions. For each fixed $m\in\mathbb Z^2$ put $f_m(y)=e^{2\pi i m\cdot y}$ and $\chi_{n,m}=f_m\circ\mathrm{chart}_n$. The [finite mode identity](../../Lean/Wilson/WilsonSpaceBlendSignals.lean) and the continuous-test limit give
+Fix the side fraction sufficiently small, then fix a sufficiently small period. The [common-plan expansion and trial lower bound](SIGNAL.md) give a fixed nonzero spatial mode whose connected response changes between two interior lags. [The proof for the sharp square](VISIBILITY.md) transfers the variation back to the original spatial position. These results use the uncut determinant law and the same normalization as above.
+
+### Interpretation in the translation representation
+
+The [norm expansion and Parseval identity](../../Lean/Signal/WSignedParseval.lean) and the [mixed kernel series](../../Lean/Signal/WSignedSeries.lean) are formalized. The explicit frequency cutoff comparison, the general test formula and the transfer example below are paper deductions. For each fixed $m\in\mathbb Z^2$ put $f_m(y)=e^{2\pi i m\cdot y}$ and $\chi_{n,m}=f_m\circ\mathrm{chart}_n$. The [finite mode identity](../../Lean/Wilson/WilsonSpaceBlendSignals.lean) and the continuous-test limit give
 $$
  w_n(\chi_{n,m},t)\to C_m(t)=\|P_m\eta_p(t)\|^2,\qquad
  P_m\xi=\int f_m(y)T(-y)\xi\,dy .
@@ -190,15 +194,15 @@ Haar translation and inversion give $T(y)P_m=f_m(y)P_m$ and $P_m^*=P_m$. Charact
 $$
  4\|m\|_\infty\le m_n(\chi_{n,m})=\max_j 2L_j|\sin(\pi m_j/L_j)|\le2\pi\|m\|_\infty .
 $$
-A fixed cutoff therefore contains only finitely many possible integer modes. On refining cubes it eventually contains exactly those with $2\pi\|m\|_\infty\le R$, including equality. The escaped-mass theorem now gives $\sum_m C_m(t)=\|\eta_p(t)\|^2$. Consequently $\eta_p(t)=\sum_m P_m\eta_p(t)$ in norm. Taking $\widehat f(m)=\int f(y)\overline{f_m(y)}\,dy$ in the bounded window integral yields $\|v_{p,f}(t)\|^2=\sum_m|\widehat f(m)|^2 C_m(t)$. A continuous spatial test with nonconstant diagonal time response exists for this label exactly when some fixed physical mode has a nonconstant response.
+A fixed cutoff therefore contains only finitely many possible integer modes. On refining cubes it eventually contains exactly those with $2\pi\|m\|_\infty\le R$, including equality. The [projection calculation](DECOMPOSITION.md) gives $\sum_m C_m(t)=\|\eta_p(t)\|^2$. Consequently $\eta_p(t)=\sum_m P_m\eta_p(t)$ in norm. Taking $\widehat f(m)=\int f(y)\overline{f_m(y)}\,dy$ in the bounded window integral yields $\|v_{p,f}(t)\|^2=\sum_m|\widehat f(m)|^2 C_m(t)$. A continuous spatial test with nonconstant diagonal time response exists for this label exactly when some fixed physical mode has a nonconstant response.
 
-### Why the visibility input matters
+### The role of the interacting estimate
 
-A separate transfer example tests what can follow just from positivity, bounds and time activity. At each spatial site take an independent periodic two-state chain with transition matrix $P_+ + e^{-E/S_n}P_-$, where $E>0$ and $P_\pm$ project onto $(1,\pm 1)$. Observe $c_n(1+\alpha\sigma)$ with $\sigma=\pm1$, $0<\alpha<1$ and $0<c_n\le(1+\alpha)^{-1}$. The single mean is $c_n$. Multiplication by $\sigma$ swaps the two eigenvectors. Taking the periodic trace and dividing by $1+e^{-E}$ gives the centered self-ratio at $0\le u\le S_n$
+The following example shows why a time-dependent sharp pair alone need not produce a fixed spatial mode. At each spatial site take an independent periodic two-state chain with transition matrix $P_+ + e^{-E/S_n}P_-$, where $E>0$ and $P_\pm$ project onto $(1,\pm 1)$. Observe $c_n(1+\alpha\sigma)$ with $\sigma=\pm1$, $0<\alpha<1$ and $0<c_n\le(1+\alpha)^{-1}$. The single mean is $c_n$. Multiplication by $\sigma$ swaps the two eigenvectors. Taking the periodic trace and dividing by $1+e^{-E}$ gives the centered self-ratio at $0\le u\le S_n$
 $$
  \mathbf1_{v=0}\,\alpha^2\frac{\cosh(E(u/S_n-1/2))}{\cosh(E/2)}.
 $$
-This kernel is bounded and reflection positive for either time parity by its two positive exponential terms. The sharp limit is active. Yet each character has only $1/|B_n|$ of the mass, so the variance of any fixed unit-ball window is at most $\alpha^2/|B_n|$ and vanishes in the limit. Also $c_n$ can tend to zero arbitrarily fast without affecting the ratio. This example concerns the transfer criteria alone and is separate from the YM–CS integral. For the latter, one useful target is a strictly positive limiting change of the centered pair between two interior lags for one fixed continuous spatial test, for example a fixed physical Fourier mode.
+This kernel is bounded and reflection positive for either time parity by its two positive exponential terms. The sharp limit is active. Yet each character has only $1/|B_n|$ of the mass, so the variance of any fixed unit-ball window is at most $\alpha^2/|B_n|$ and vanishes in the limit. Also $c_n$ can tend to zero arbitrarily fast without affecting the ratio. This example concerns the transfer criteria alone and is separate from the YM–CS integral. The [Wilson trial estimate](../../Lean/Signal/WSignalMean.lean) supplies extra information about the YM–CS integral that rules out this behavior for the selected small squares.
 
 [A second paper argument](MOMENTUM.md) gives an exact small-box loss formula and a weaker criterion for spatial mean-square convergence. In the midpoint test replace the **sum** of escaped powers by their **maximum**. After one further extraction the mean-square error equals the sum of squared limiting coefficients along drifting individual modes. Diffuse escaped power, as in the independent-site example, contributes no such error. Neither the maximum nor the sum has yet been shown to vanish for YM–CS.
 

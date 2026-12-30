@@ -2,7 +2,7 @@
 
 Start with the [introduction to the construction](INTRODUCTION.md) for the physics conventions and the connection to OpenAI’s Yang–Mills proof. The [claims report](../REPORT.md) gives the current theorems and outstanding estimates.
 
-These selected research notes explain the arguments at different stages of development. Earlier notes may use stronger hypotheses or smaller tolerances. The current statements in Lean take precedence. The flat-field and momentum appendices and the contour application of the separation estimates are paper arguments.
+These selected research notes explain the arguments at different stages of development. Earlier notes may use stronger hypotheses or smaller tolerances. The current statements in Lean take precedence. The larger-square and spatial mean-square appendices are paper arguments. The separated-position application and the small-square activity theorem are formalized.
 
 The library keeps the original flat module names. For example, use `import FixedTorusConstruction` even though the file lives in the Observables directory.
 
@@ -17,7 +17,7 @@ The library keeps the original flat module names. For example, use `import Fixed
 * [Time derivatives of fixed-torus clover correlations](continuum/CLOVER-RESPONSE.md)
 * [Removing the cutoff and time circle together](continuum/SIMULTANEOUS.md)
 * [Thermal series for clover correlations](continuum/MARKED-TRACE.md)
-* [When can time go to infinity first?](continuum/ORDER.md)
+* [Taking time to infinity first](continuum/ORDER.md)
 * [Rank one and the order of limits](continuum/RANK-ONE-ORDERS.md)
 * [Moving insertions and simultaneous removal of the two cutoffs](continuum/MOVING-PLANE.md)
 * [Three partition functions on each growing square](continuum/SQUARE-SEQUENCE.md)
@@ -60,6 +60,10 @@ The library keeps the original flat module names. For example, use `import Fixed
 ## Wilson square correlations
 
 * [Wilson histories and actual uncut expectations](wilson/WILSON.md)
+* [A nonzero Wilson signal from translated trials](wilson/SIGNAL.md)
+* [The directed energy interval and lattice differences](wilson/SIGNAL-ENERGY.md)
+* [The sharp square and its fixed momentum components](wilson/VISIBILITY.md)
+* [The missing spectral measure and the test at one time](wilson/DECOMPOSITION.md)
 * [A terminal flat-field argument for larger squares](wilson/FLAT.md)
 * [Sharp Wilson pairs in spatial mean square](wilson/MOMENTUM.md)
 

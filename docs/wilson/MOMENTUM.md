@@ -1,6 +1,6 @@
 # Sharp Wilson pairs in spatial mean square
 
-**Paper deductions, pending review.** Work on the [joint small-torus subsequence](../../Lean/Wilson/WilsonSpaceLossPeriod.lean), with any of its countably many side labels. The input is the original uncut pair divided by the two single expectations and centered by subtracting $1$. No further lattice estimate is assumed. We give an exact test for sharp loss, a strictly weaker test for spatial mean-square convergence and a decomposition of its possible error.
+**Scope of verification.** The [Fourier series at each fixed interior time](../../Lean/Signal/WSignedSeries.lean) and the [diagonal loss criterion](DECOMPOSITION.md) are now formalized. The small-box formula, the spatial mean-square test and their consequences below are paper deductions pending review. Work on the [joint small-torus subsequence](../../Lean/Wilson/WilsonSpaceLossPeriod.lean), with any of its countably many side labels. The input is the original uncut pair divided by the two single expectations and centered by subtracting $1$. No further lattice estimate is assumed. We give an exact test for sharp loss, a strictly weaker test for spatial mean-square convergence and a decomposition of its possible error.
 
 ## 1. Coefficients and a box test
 

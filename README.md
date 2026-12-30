@@ -1,17 +1,14 @@
 # SU(2) Yang–Mills–Chern–Simons theory in 2+1 dimensions
 
-What happens to the Wilson lattice construction when the Euclidean weight has a Chern–Simons phase? Here the gauge group is SU(2), spacetime is three-dimensional, and the phase comes from integrating out heavy Wilson fermions. We keep the full complex determinant. The central problem is to control cancellations as the cutoff is removed.
+This repository formalizes a three-dimensional SU(2) lattice gauge theory in Lean. A heavy Wilson determinant supplies the complex weight at integer level $k$. We keep its phase throughout.
 
-**[Start with the introduction for readers of OpenAI’s constructions](docs/INTRODUCTION.md).** The direct input from the four-dimensional Yang–Mills proof is a locality estimate for the free gauge field. We use it to control how a change in coarse curvature propagates to the fine lattice. Two further ideas handle the determinant. We carry two positive comparison integrals alongside the complex one during blocking, and we keep the fermion states at a time cut to recover reflection positivity.
+* **Local fields.** At every integer level, the reference-normalized partition function and all separated products of six quadratic curvature fields have unique continuum limits on every fixed rectangular three-torus.
+* **Wilson squares.** At every integer level, sufficiently small thin squares on sufficiently small cubes have nonzero, time-dependent connected autocorrelations. The [subsequential limits](Lean/Signal/WSignedCubes.lean) include a fixed nonzero Fourier mode and sharp spatial positions with separated projections. The sharp autocorrelation and the selected mode carry positive spectral weight in a common interval away from zero.
+* **Large volume.** The reference-subtracted bulk pressure has a unique large-volume limit. Infinite-volume field correlations and a nontrivial mass gap at a positive interacting level remain open.
 
-**The main theorem** constructs continuum correlations at every integer level on every fixed rectangular three-torus. The observables are six local quadratic expressions in the curvature, represented by clovers. Products of any order converge at distinct physical points. The reference-subtracted bulk pressure also has a large-volume limit.
+The [claims report](REPORT.md) gives the hypotheses and open problems. The [introduction](docs/INTRODUCTION.md) explains the regulator, the observables and the input from OpenAI’s four-dimensional Yang–Mills construction.
 
-Infinite-volume clover correlations and a nontrivial physical mass gap at a positive interacting level remain open. A separate result for thin Wilson squares gives mean-normalized two-point functions along subsequences on sufficiently small cubic tori.
-
-* The [claims report](REPORT.md) gives the precise restrictions and the estimates still needed.
-* The [mathematical guide](docs/INDEX.md) groups the arguments by topic. The [source inventory notes](docs/SOURCES.md) describe the scope of this snapshot.
-* The [build guide](docs/BUILD.md) explains the dependencies and checks. The [verification record](docs/verification.txt) describes this snapshot.
-* [Named statements](Tests/Results.lean) gives a short list of theorem names. [YMCS.lean](YMCS.lean) imports the complete library.
+[Mathematical guide](docs/INDEX.md) · [Named results](Tests/Results.lean) · [Source inventory](docs/SOURCES.md) · [Build guide](docs/BUILD.md) · [Verification](docs/verification.txt)
 
 ## Start here
 
@@ -41,7 +38,8 @@ make kernel
 | [FiniteLevel](Lean/FiniteLevel/) | 4,052 | Finite-size criteria, signed histories and Wilson transport |
 | [Clover](Lean/Clover/) | 266 | Chart bounds, two-copy estimates and the conditional marginal criterion |
 | [Wilson](Lean/Wilson/) | 311 | Uncut square pairs, thermal reconstruction and spatial Fourier loss |
-| [Separation](Lean/Separation/) | 11 | Abstract estimates for separated strips |
+| [Separation](Lean/Separation/) | 55 | Spatial separation, sharp positions and compact convergence |
+| [Signal](Lean/Signal/) | 209 | Wilson trial fields, Fourier detection and spectral measures |
 | [Review](Lean/Review/) | 2 | Auxiliary lag and shell checks |
 
 The directory layout groups files for reading. Lean imports still use the original module names. For example, `import FixedTorusConstruction` loads the fixed-torus theorem. The [contribution guide](CONTRIBUTING.md) explains how to extend the graph and verify changes.

@@ -1,14 +1,22 @@
-# From Wilson Yang–Mills to YM–CS
+# The three-dimensional SU(2) construction
 
-Suppose we want the two-point function of $\operatorname{tr}(F_{12}F_{20})$ on a rectangular three-torus at Chern–Simons level $k$. Can we give it a cutoff-independent meaning even though the weights of individual gauge fields are complex? For the reference-subtracted field defined below, the answer is **yes at every fixed integer $k$**, for distinct insertion points. The same construction works for any finite product of the six quadratic fields.
+We construct continuum correlations in a three-dimensional SU(2) gauge theory at every integer level $k$. A heavy Wilson fermion determinant defines the level. We integrate its full complex weight, including the phase.
 
-For a reader of OpenAI’s four-dimensional Wilson construction, there are three useful points of comparison.
+**On a fixed rectangular three-torus**, the normalized partition function converges to a strictly positive number. The six renormalized fields corresponding to $\operatorname{tr}(B_i B_j)$, with $B_i=\tfrac12\epsilon_{ijk}F_{jk}$, have unique continuum correlations for every finite product at distinct physical points.
 
-* **Ultraviolet scaling.** In three dimensions $g_3^2$ has units of mass. We fix it and take $\beta=4/(a g_3^2)$ as the lattice spacing $a$ tends to zero. Blocking by a factor $\ell$ takes this inverse coupling to $\beta/\ell$. We can study arbitrarily many fine scales while stopping at a fixed physical resolution.
-* **Fermions.** If you come from the massive QCD construction, the important change is the role of the Wilson operator. Here the fermions induce the phase of the gauge integral. Their bare mass stays fixed in lattice units, so its physical magnitude grows like $1/a$. There is no light quark mass to tune. We ask for gauge-invariant observables built from links.
-* **Scope of the theorem.** OpenAI’s [pure Yang–Mills construction](https://github.com/yang-mills-group/OpenAI-YM-20261104) treats a broad algebra of renormalized local fields and proceeds to a vacuum sector in infinite volume. Our fixed-torus theorem singles out six fields and gives pointwise convergence off the diagonals. The infinite-volume field theory remains a separate problem here.
+**On sufficiently small cubic tori**, we also obtain subsequential limits for thin Wilson squares. For a sufficiently small square and its time translate at the same position, the connected correlation is strictly positive and decreases strictly up to half a period. A fixed nonzero spatial momentum also detects time dependence. Different subsequences could still give different correlations.
 
-## How the level enters
+**In the large-volume limit**, we determine the bulk pressure. Infinite-volume field correlations and a nontrivial vacuum mass gap remain open. The [claims report](../REPORT.md) gives the precise hypotheses.
+
+## Relation to OpenAI’s Wilson constructions
+
+In three dimensions $g_3^2$ has units of mass. We keep it fixed and set $\beta=4/(a g_3^2)$ as the spacing $a$ goes to zero. Blocking by a factor $\ell$ changes $\beta$ to $\beta/\ell$. This lets us remove arbitrarily many fine scales while stopping at fixed physical resolution.
+
+The direct input from the four-dimensional Yang–Mills construction is a locality bound for the free gauge field. It controls the spatial spread of the minimizing interpolation between successive grids. The nonlinear estimates, determinant control and time-cut argument below concern this three-dimensional theory.
+
+The fermions serve a different purpose from the light degrees of freedom in QCD. Their bare mass stays fixed in lattice units, so its physical magnitude grows like $1/a$. The determinant contributes a phase as well as a modulus to the gauge integral. Our observables are built from gauge links.
+
+## Lattice weight and the meaning of the level
 
 Put periodic SU(2) links on the torus. Write $W(U)=\sum_p(1-\frac12\operatorname{Re}\operatorname{tr} U_p)$, use product Haar probability $dU$, and let $d(U)=\det D_W(U)$ for one two-component fundamental Wilson fermion. The [cutoff prescription](../Lean/Regulator/TorusRegulator.lean#L100) is
 
@@ -32,7 +40,7 @@ D_W=2I-\sum_{j=0}^2
 \qquad (\gamma_0,\gamma_1,\gamma_2)=(\sigma_2,-\sigma_1,\sigma_3).
 $$
 
-**Why call this a Chern–Simons level?** The physics motivation comes from the parity-odd response of this heavy Wilson band. For a fixed smooth Hermitian connection with $U_j=I+iaA_j+O(a^2)$, the smooth-background calculation gives the following leading term in the log of the weight, with trace in the fundamental representation,
+The heavy band has a parity-odd response on smooth backgrounds. For a fixed smooth Hermitian connection with $U_j=I+iaA_j+O(a^2)$, the smooth-background calculation gives the following leading term in the log of the weight, with trace in the fundamental representation,
 
 $$
 \log\frac{d_k(U_A)}{d_k(1)}
@@ -42,7 +50,7 @@ $$
 
 for fixed $k$ on the branch near the free links. This explains the sign and the choice of mass. The [short calculation](continuum/LEVEL.md) is a paper argument. The Lean theorem takes the determinant integral itself as the definition. It does not pass this smooth-field expansion through an integral over fluctuating links or identify an infrared topological level.
 
-## Which two-point function?
+## The six local fields and their normalization
 
 Write $B_i=\frac12\epsilon_{ijk}F_{jk}$. The lattice representative of $B_i$ uses the four plaquettes normal to $i$ meeting at $x$, each transported back to $x$ with the same orientation. These four leaves give the [clover](../Lean/Regulator/TorusObservables.lean#L46)
 
@@ -67,9 +75,9 @@ Both expectations use the same $k$ and spacing. The subtraction uses the nearest
 
 [`fixed_torus_limit`](../Lean/Observables/FixedTorusConstruction.lean) and the [uniqueness theorem](../Lean/Observables/FixedTorusFields.lean) say that any lattice sites approaching $x\ne y$ modulo the periods give the same answer. The periods themselves may approach $L$ through arbitrary admissible meshes. The result is continuous and the convergence is uniform on compact separated families. Taking $x=y$ would require additional control of contact terms.
 
-## Where the OpenAI proof enters
+## The free curvature estimate
 
-The direct import is quite specific. [Three modules of OpenAI’s free gauge kernel](../Lean/Kernels/FaceRows4.lean) supply a four-dimensional locality estimate. We need to know how much the fine field that minimizes the blocking action changes when we vary a coarse link. The quantity that enters a clover is the curl of this response.
+[Three modules of OpenAI’s free gauge kernel](../Lean/Kernels/FaceRows4.lean) supply a four-dimensional locality estimate. We need to know how much the fine field that minimizes the blocking action changes when we vary a coarse link. The quantity that enters a clover is the curl of this response.
 
 To use the four-dimensional estimate, lift the linearized spatial links periodically to a common cube, extend them constantly along an extra coordinate and set the extra link component to zero. Average over the copies on return. The [comparison of quadratic minima](../Lean/Kernels/Compare.lean) identifies the minimizing curl. The [resulting three-dimensional estimate](../Lean/Kernels/Descent4G.lean#L67) has the form
 
@@ -96,10 +104,25 @@ Both factors are nonnegative. Using the [same history](../Lean/Regulator/Recorde
 
 **At a time cut**, retain the fermion states. The [Wilson transfer calculation](../Lean/Regulator/LatticeTrace.lean) expresses the determinant using a trace over these states. Temporal gauge integration imposes Gauss’s law. For a reflected pair of half-histories the two amplitudes are adjoints, so gluing gives a squared norm. This is how the [positive finite trace](../Lean/Regulator/CellStrict.lean) and [reflection-positive clover products](../Lean/Continuum/CloverGram.lean) coexist with a complex link density.
 
-## What happens at long distances?
+## Thin Wilson squares
+
+At fixed physical side, a thin square uses more links each time the lattice is refined. Its mean can change with the cutoff. We divide by one mean per square. Write $W_n(t)$ for half the trace around a square in the time slice at fraction $t$ of the period. For a pair at the same spatial position the limiting ratio on the selected subsequence is
+
+$$
+G(t)=\lim_{n\to\infty}
+\frac{\langle W_n(t)W_n(0)\rangle}{\langle W_n\rangle^2}.
+$$
+
+The connected part is $G(t)-1$. The [Wilson theorem](../Lean/Signal/WSignedCubes.lean) gives $G(1/4)>G(1/2)>1$. We first choose a sufficiently small ratio of side to period, then a sufficiently small period. We keep both physical lengths fixed during refinement.
+
+The [proof of nonvanishing](wilson/SIGNAL.md) uses translated square currents to obtain a positive quadratic contribution. Subtracting a translate by half a spatial period isolates odd Fourier modes. At least one member of a finite list detects time dependence in every joint limit. Its physical momentum stays fixed as the lattice spacing goes to zero.
+
+[Reflection positivity](wilson/VISIBILITY.md) gives the connection to the original square. Removing any finite set of modes leaves a positive thermal measure. Thus the sharp pair carries at least as much weight as the selected mode in the [detected energy interval](wilson/SIGNAL-ENERGY.md). These energies are differences between states on a finite torus. The result allows additional weight near zero.
+
+The same subsequence gives [sharp correlations of unequal squares](wilson/SEPARATION.md) when their closed projections on each spatial axis have positive gaps. Here “sharp” means that we fix the spatial positions without averaging. General spatial offsets are available after averaging against continuous functions. Absolute single-loop normalization and uniqueness of the Wilson limits remain open.
+
+## Infinite time and large spatial periods
 
 In the unit normalization $g_3^2=R=1$ at $k\ge0$, we can send the time period to infinity on a [fixed spatial torus](continuum/CYLINDER.md). The decay rate can depend on the spatial periods. We can also send all periods to infinity for the [bulk pressure](continuum/BULK-PRESSURE.md), at every integer level. To see what information this loses, imagine $\log Z=pV+\log d+o(1)$. Dividing by $V$ recovers $p$ and erases $d$, the candidate multiplicity of the low-energy band.
 
-A [sufficient estimate for infinite-volume clovers](continuum/INFINITE-CLOVERS.md) requires $\exp(\log Z-pV)$ to approach a positive integer exponentially fast on growing boxes of bounded aspect ratio. It would give a uniform decay bound off the stationary subspace. We would still need a [nonvanishing test](continuum/ELEMENTARY-SIGNAL.md) to show that any excited state survives. This brings us back to our example. With axis 2 as time, a strictly positive real part of the limiting $Q_{01}$ pair at equal spatial positions and time separation 2 would suffice. Both interacting estimates remain open.
-
-A [thin Wilson square](wilson/WILSON.md) poses a different ultraviolet problem. Its physical side stays fixed as the number of links grows. For sufficiently small cubic tori and a restricted range of sides, dividing a pair by the two single-loop expectations gives a subsequential continuum result for continuous spatial tests. The connected part could vanish. The [claims report](../REPORT.md) gives the exact restrictions, the sharp-position error estimate and the remaining work on both tracks.
+A [sufficient estimate for infinite-volume clovers](continuum/INFINITE-CLOVERS.md) requires $\exp(\log Z-pV)$ to approach a positive integer exponentially fast on growing boxes of bounded aspect ratio. It would give a uniform decay bound off the stationary subspace. We would still need a [nonvanishing test](continuum/ELEMENTARY-SIGNAL.md) to show that any excited state survives. With axis 2 as time, a strictly positive real part of the limiting $Q_{01}$ pair at equal spatial positions and time separation 2 would suffice. Both interacting estimates remain open. The Wilson signal is a finite-volume result for a different observable.

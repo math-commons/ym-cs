@@ -1,3 +1,134 @@
+YM-CS Wilson squares and sharp spatial offsets
+Local checks on 29 December 2026
+
+Inventory: 12267 proof modules, one root, 160 Lean checks, 251 direct library imports
+Lean (version 4.32.0, arm64-apple-darwin24.6.0, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
+SHA-256 of proofs.sha256
+e4707f72b7ee9b25a056fe7948932b138be86b5c07d215b52145a2dcb69db41c
+
+Fresh release check (make refresh)
+Using 11941 cached objects. Building 327 modules.
+Joint named axiom checks: 94
+Matching extension signatures: 1360
+LeanChecker replays: 326
+PASS check: 12268 objects, 327 fresh compilations
+Recompiled all 253 new modules, the 73 previous release targets and the
+root. The 11,941 cached prerequisites are from the earlier assembly.
+All 12,014 inherited proof sources match the original local snapshot.
+The root and Tests/Results.lean were extended. The inherited extension
+signatures are unchanged. No cold rebuild of all prerequisites was run.
+SHA-256 of Signatures.log
+9f094f5c68e9e30e3bf39789b60346a6248dddf27cc5df0c4f2eec59f341696e
+
+Independent rebuild from a clean export of the tracked files
+Proof commit c716bb7
+Using 12014 cached objects. Building 254 modules.
+PASS build: 12268 objects, 254 fresh compilations
+PASS export: all 254 fresh objects match the release build byte for byte.
+The export included no research files or local settings. Only the inherited
+proof objects and their stamps were copied into a fresh build directory.
+The 253 Wilson additions and YMCS.lean were built with the pinned external
+libraries. All resulting object digests were compared with the release.
+The inventory, document links and finite tests also passed in the export.
+
+Source axiom reports for the 253 additions
+44 WOffset modules, 69 reports
+21 WMode modules, 30 reports
+61 WSigned modules, 87 reports
+127 WSignal modules, 291 reports
+Total 477 reports plus 94 joint statement checks, 78 of them new.
+
+Full project axiom audit (make audit)
+PASS 12268 modules, 108113 constant records, 79660 theorem records, 192 unsafe or partial skipped
+Allowed axioms are propext, Classical.choice and Quot.sound.
+All excluded records were generated partial _unsafe_rec helpers.
+Four new helpers were generated for code, ladder, Traceback and Captures.
+
+Kernel replay from external imports (make kernel)
+PASS 12268 modules, 108113 constant records including 55 repeated theorem records, 192 unsafe or partial skipped
+Repeated theorem records were checked under fresh names.
+See BUILD.md for the distinction between batch and isolated replay.
+
+Original continuum tests (make core-tests)
+PASS build: 12268 objects, 0 fresh compilations
+79 axiom scripts with 4255 reports and 79 isolated replay scripts passed.
+
+Finite convention tests (make test)
+All 57 Python tests passed.
+PASS 5192 oriented square words at both reflection parities
+PASS 53517 strip placements including unequal widths and the zero-width time case
+
+Isolated LeanChecker targets in the fresh release check
+BeamEnclosure BellDensity BlockStep BoxGapTest CircuitCriterion CurrentShift
+CutAngle CutGraph CutMoments CylTestPhysical CylinderTheory DegreeCriterion
+EarlyInputs EntropyTwo EvenCube FixedTorusConstruction HaarSharp HeatBath
+InfiniteCloverTheory IntervalCriterion JointCommon LevelShellsMeasure
+LocalJetInsertion LocalJetPricedTail LoopContinuum LoopMarkedProbe LoopStepCornerLaw
+LoopStepFrequencyDynamics LoopStepGasBase LoopStepRectanglePair
+LoopStepSeamNonvanishing LoopStepSpectrumCriterion LoopStepStopCap
+LoopStepSwitchProfile LoopStepWindingSlots LoopTimeAuxCCDrop LoopTimeSquareLinkTest
+LoopTimeTilePackets LoopTimeTowerCountable LoopTimeUniformCutoff MarginalCriterion
+MarkedCylinder NormalDisk OctavePhysical OffsetLattice PureCompose RateThresholds
+RectanglePhysical RefCost RefSignalCost RefereeLag RefereeShell SerialRun ShellLaw
+ShortPass SlicePressure SlopeBox StillUniform TerminalCurl ThinIntegrated TrackRoute
+TwinSaving WModeAverage WModeBand WModeChoose WModeControl WModeDates WModeDensity
+WModeDetect WModeDouble WModeFinite WModeGrid WModeHalf WModeHankel WModeLimits
+WModeOdd WModeReverse WModeSingle WModeSquare WModeTiny WModeTone WModeTrial
+WModeVisible WOffsetAxis WOffsetBalance WOffsetBill WOffsetChart WOffsetClock
+WOffsetCompact WOffsetContinuity WOffsetCorner WOffsetCost WOffsetCubes WOffsetDates
+WOffsetDetect WOffsetEndpoint WOffsetEntry WOffsetFinite WOffsetFlap WOffsetHolder
+WOffsetIntegral WOffsetKernel WOffsetLine WOffsetLipschitz WOffsetMargins
+WOffsetMesh WOffsetMirror WOffsetPair WOffsetPairing WOffsetPhysical WOffsetPower
+WOffsetProjection WOffsetResidual WOffsetRoom WOffsetRotate WOffsetScale
+WOffsetSegment WOffsetSharp WOffsetShift WOffsetSpeed WOffsetStable WOffsetStrip
+WOffsetStrong WOffsetSupport WOffsetTime WOffsetTransverse WOffsetWeights
+WSignalAdjacent WSignalAmount WSignalAngular WSignalAntipode WSignalArc
+WSignalAssess WSignalBand WSignalBands WSignalBase WSignalBeside WSignalBlank
+WSignalBracket WSignalBudget WSignalBump WSignalCapture WSignalCeiling WSignalCells
+WSignalCenter WSignalClash WSignalClearing WSignalCoherent WSignalCollect
+WSignalColor WSignalCombine WSignalConcrete WSignalConditional WSignalConvex
+WSignalCost WSignalCount WSignalCubic WSignalCurrent WSignalDates WSignalDecode
+WSignalDelivery WSignalDepend WSignalDescribe WSignalDirected WSignalDirectedWindows
+WSignalDisparity WSignalDrop WSignalEnergy WSignalEnergyWindow WSignalEnsemble
+WSignalEnvelope WSignalErase WSignalEvenMoments WSignalExPrice WSignalFamily
+WSignalFit WSignalFitted WSignalFlat WSignalFootprint WSignalFour WSignalFrame
+WSignalGauge WSignalGeometry WSignalGridTest WSignalGuarantee WSignalHigh
+WSignalIntegrate WSignalJoint WSignalJump WSignalLag WSignalLaw WSignalLeading
+WSignalLink WSignalLocated WSignalMass WSignalMaster WSignalMatch WSignalMatrix
+WSignalMean WSignalMomentPoint WSignalMotion WSignalNeutral WSignalNorm
+WSignalObserved WSignalOrdered WSignalOrthogonal WSignalPacket WSignalPacketEnergy
+WSignalPairColor WSignalParse WSignalPatch WSignalPath WSignalPlace WSignalPositions
+WSignalPressure WSignalProbe WSignalProfile WSignalPropagate WSignalRamp WSignalRank
+WSignalRead WSignalRecent WSignalRecurring WSignalReflect WSignalReverse
+WSignalRules WSignalSample WSignalScale WSignalSegment WSignalSides WSignalSlope
+WSignalSource WSignalSpin WSignalSquare WSignalStack WSignalStage WSignalStation
+WSignalStock WSignalStrip WSignalStripCost WSignalSupply WSignalTail WSignalTariff
+WSignalThrough WSignalTraceback WSignalTransverse WSignalTrial WSignalTrials
+WSignalUniform WSignalWaveLaw WSignalWhite WSignalWindow WSignalWire WSignalWork
+WSignedActivity WSignedAnchor WSignedAverage WSignedBands WSignedBoth WSignedCap
+WSignedCharacter WSignedComplement WSignedConjugate WSignedCross WSignedCubes
+WSignedData WSignedDecomposition WSignedDifference WSignedDirect WSignedDistances
+WSignedDistinct WSignedDomination WSignedEigen WSignedExcess WSignedExit
+WSignedExpansion WSignedExtract WSignedFour WSignedFourier WSignedGram WSignedInput
+WSignedJoint WSignedLateral WSignedLayout WSignedLevels WSignedLimit WSignedLoss
+WSignedMeasured WSignedMissing WSignedOffset WSignedOrbit WSignedPack WSignedPair
+WSignedParseval WSignedPayable WSignedPhysical WSignedPositions WSignedPrices
+WSignedRatio WSignedRegime WSignedRemainder WSignedResolution WSignedScaled
+WSignedSchedule WSignedSeries WSignedSharp WSignedSides WSignedSpectrum
+WSignedStrength WSignedSum WSignedThermal WSignedTube WSignedUniform WSignedWindows
+WSignedWitness WardBoundary WickThreshold WilsonCubicPeriod WilsonJoint
+WilsonSpaceCompactAttain WilsonSpaceCompactSharp WilsonSpaceLossIdentity
+WilsonSpaceLossPeriod WilsonSpaceTorusPeriod WindowIdentify WindowLimit
+
+The additional make replay target covering every inherited module separately
+was not run. The pinned external libraries were trusted. The checks cover
+the stated formal results and the finite tests. They do not establish
+regulator equivalence or any estimate still listed as open in REPORT.md.
+
+==========================================================================
+Historical record for the inherited baseline 5aabd74
+==========================================================================
+
 YM-CS pre-comparison repository
 Local checks on 29 December 2026
 

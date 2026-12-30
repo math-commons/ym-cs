@@ -45,7 +45,7 @@ YM_DIR := /path/to/OpenAI-YM-20261104/lean
 LEAN := /path/to/lean-4.32.0/bin/lean
 ```
 
-The [driver](../tools/build.py) uses flat module names and compiles each module in a scratch directory. It supplies its own `LEAN_PATH` containing `.build/objects` and the external Lake library directories. The toolchain version, the two Git revisions, the availability of 250 direct library imports and possible module name collisions are checked before compiling. External libraries are trusted dependencies. A matching Git revision alone does not verify locally modified sources or the content of external build products.
+The [driver](../tools/build.py) uses flat module names and compiles each module in a scratch directory. It supplies its own `LEAN_PATH` containing `.build/objects` and the external Lake library directories. The toolchain version, the two Git revisions, the availability of 251 direct library imports and possible module name collisions are checked before compiling. External libraries are trusted dependencies. A matching Git revision alone does not verify locally modified sources or the content of external build products.
 
 ## Choosing a check
 

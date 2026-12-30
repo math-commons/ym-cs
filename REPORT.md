@@ -1,40 +1,126 @@
-# YM–CS construction, claims and remaining work
+# Continuum SU(2) Yang–Mills–Chern–Simons theory in 2+1 dimensions
 
-**Local baseline before the regulator comparison · 29 December 2026**
+We prove continuum results for the SU(2) Wilson gauge action with a heavy Wilson fermion determinant. The integer level $k$ counts determinant powers, with complex conjugation for negative levels. We keep the phase of the determinant in the gauge integral. The results apply to [this regulator](docs/INTRODUCTION.md). A [smooth-background calculation](docs/continuum/LEVEL.md) motivates the Chern–Simons interpretation.
 
-New to this construction? The [introduction](docs/INTRODUCTION.md) explains how the Chern–Simons level enters the lattice weight, which part of OpenAI’s proof we use and why positivity survives the time cut.
+## Main claims
 
-The strongest unconditional field result is the **fixed rectangular torus continuum limit** for all separated products of the six clovers, at every integer level. The **bulk pressure** also has an unrestricted large-volume limit after reference subtraction. We have yet to establish infinite-volume clover correlations or a nontrivial physical mass gap for even one fixed positive interacting level.
+**Local fields have a unique continuum limit on every fixed rectangular three-torus.** At every integer level, the reference-normalized partition function converges to a strictly positive number. The six local fields $Q_{ij}$ are renormalized clover discretizations of $\operatorname{tr}(B_i B_j)$, where $B_i=\tfrac12\epsilon_{ijk}F_{jk}$. Their correlations converge for every finite product at pairwise distinct physical points. The limits are continuous and convergence is uniform on compact sets away from coincidences.
 
-For **Wilson squares** we obtain subsequential, mean-normalized two-point functions on sufficiently small cubic tori. They come from the uncut integrals. No result yet forces a nonzero connected signal.
+**Thin Wilson squares have nonzero, time-dependent correlations on small cubic tori.** This holds at every integer level. Choose a sufficiently small ratio of square side to period, then a sufficiently small fixed period. For a square and its time translate at the same spatial position, divide the pair expectation by the square of the single-loop mean. We construct subsequential limits $G(t)$ of this ratio with $t$ measured in periods. On the refinements of Section 2 each limit satisfies
 
-[Theorem list](Tests/Results.lean) · [Mathematical notes](docs/INDEX.md) · [Build and replay](docs/BUILD.md) · [Verification record](docs/verification.txt)
+$$
+G(1/4)>G(1/2)>1.
+$$
 
-## What the construction covers
+The connected part $G-1$ is positive even at half a period. In each joint limit, at least one fixed nonzero spatial Fourier mode detects time dependence. The same subsequence gives correlations at spatial displacements where the two squares have disjoint projections on both axes. **Uniqueness of the Wilson limits is open.**
 
-The regulator uses SU(2) links and heavy Wilson fermions in three Euclidean dimensions. The complex determinant phase stays in the expectation. A [clover](Lean/Regulator/TorusObservables.lean#L46) combines the four oriented plaquettes around a site in a coordinate plane, taking the difference of each holonomy and its inverse and dividing the sum by $8i$. Traces of pairs of the three curvature components give six local fields. A thin Wilson square follows a contour whose physical side stays positive during refinement.
+**The bulk pressure has a unique infinite-volume limit.** The pressure result holds at every integer level. With fixed spatial periods and nonnegative level, we also construct infinite-time correlations of the local fields. Their spectral bound can depend on the spatial periods.
 
-| Question | Status in Lean | Essential restriction |
-| --- | --- | --- |
-| Does the continuum theory exist on a fixed torus? | [Yes for the partition function and clover products](Lean/Observables/FixedTorusConstruction.lean) | Reference normalization, separated insertions |
-| Can time become infinite? | [Yes on each fixed spatial base](Lean/Observables/MarkedCylinder.lean) | The spectral bound can depend on both spatial periods |
-| Can all three periods grow? | [Yes for the bulk pressure](Lean/Observables/BulkBoxJoint.lean) | A density limit leaves the finite part of the trace undetermined |
-| Do all growing boxes give the same clover correlations? | [Conditional construction](Lean/Observables/InfiniteCloverTheory.lean) | A scalar thermal estimate is missing, with bounded aspect ratio in the general conclusion |
-| Is there a positive physical gap? | [Conditional spectral bound](Lean/Observables/InfiniteCloverGap.lean) and [excitation criterion](Lean/Observables/ElementaryScore.lean) | Need both uniform thermal control and a nonzero excited sector |
-| Do Wilson two-point functions converge? | [Common subsequence for continuous spatial tests](Lean/Wilson/WilsonSpaceTorusPeriod.lean) | Mean-normalized squares, small fixed cubes, restricted sizes, interior time lags |
-| Are individual sharp spatial offsets controlled? | [Quantitative error bound](Lean/Wilson/WilsonSpaceCompactSharp.lean) | Escaping spatial Fourier power can leave a residual error |
+**Infinite-volume field correlations and a nontrivial vacuum mass gap remain open.** On a small torus the Wilson result puts positive weight in a bounded interval of nonzero energy differences. It allows other weight arbitrarily close to zero. Section 3 gives sufficient estimates for a gap in the infinite-volume local-field theory.
+
+[Introduction and conventions](docs/INTRODUCTION.md) · [Named Lean statements](Tests/Results.lean) · [Proof guide](docs/INDEX.md) · [Verification record](docs/verification.txt)
 
 ## 1. Fixed-volume fields, the cylinder and pressure
 
-**Fixed torus.** For every $g_2>0$, every $k\in\mathbb Z$ and every reference length $R>0$, [`fixed_torus_limit`](Lean/Observables/FixedTorusConstruction.lean) proves [`FixedTorusLimit`](Lean/Regulator/TorusLimit.lean#L185). This includes a positive finite trace, a continuous strictly positive real limit of the reference-normalized partition function, and continuous correlations of any finite list of the six labels at distinct physical points. For spacing $a$, the fields subtract the reference-cube mean and scale by $a^{-3}$. The [field theorem](Lean/Observables/FixedTorusFields.lean) gives uniqueness and compact uniformity. Meshes, periods and marked positions may vary, including through periodic seams. Coincident products and arbitrary local operators lie outside the theorem.
+**Fixed torus.** For every $g_3^2>0$ (written `g₂` in Lean), every $k\in\mathbb Z$ and every reference length $R>0$, [`fixed_torus_limit`](Lean/Observables/FixedTorusConstruction.lean) proves [`FixedTorusLimit`](Lean/Regulator/TorusLimit.lean#L185). This includes a positive finite trace, a continuous strictly positive real limit of the reference-normalized partition function, and continuous correlations of any finite list of the six labels at distinct physical points. At spacing $a$ we subtract each field's mean on a reference cube and multiply the difference by $a^{-3}$. We normalize the partition function by subtracting the reference log density times the observed volume from $\log Z$. The [field theorem](Lean/Observables/FixedTorusFields.lean) gives uniqueness and compact uniformity. Meshes, periods and marked positions may vary, including through periodic seams. Coincident products and arbitrary local operators lie outside the theorem.
 
 **Infinite time.** At unit coupling, reference length one and nonnegative integer level, each pair of fixed spatial periods $X,Y>0$ gives an [infinite-cylinder theory](Lean/Observables/CylinderTheory.lean). The clover products generate a common strongly continuous Euclidean time evolution with a positive lower bound on excitation energies. This bound can deteriorate as $X,Y$ grow. The orthogonal complement of the stationary states could also be zero. [The joint refinement result](docs/continuum/SIMULTANEOUS.md) specifies which simultaneous time and mesh limits are covered.
 
 **Bulk pressure.** At every integer level the [pressure theorem](docs/continuum/BULK-PRESSURE.md) gives the same finite log density after reference subtraction in both orders of limits and on every simultaneous path with lattice spacing going to zero and all three physical periods going to infinity. The periods may grow independently. This identifies the coefficient of volume in $\log Z$. A term of order one in $\log Z$ disappears when divided by volume, yet that term can determine the number of low-energy states.
 
-## 2. Infinite-volume clovers and the mass gap
+## 2. Wilson squares on a fixed cube
 
-### What would suffice
+### The observable and the order of limits
+
+Write $W_p(v,u)$ for half the fundamental trace around a thin spatial square of side label $p$ with lower corner $v$ at time $u$. For two squares we study
+
+$$
+K_n^{pq}(v,u)=
+\frac{\langle W_p(v,u) W_q(0,0)\rangle_n}
+{\langle W_p\rangle_n\langle W_q\rangle_n}-1 .
+$$
+
+The [comparison with the original integral](Lean/Signal/WSignedRatio.lean) keeps all configurations. The single-loop means are nonzero on sufficiently fine lattices. The ratio cancels a separate multiplicative normalization for each loop. An absolute continuum normalization of a single trace remains open.
+
+The main result is [`IntegerLevel.wilson_squares`](Lean/Signal/WSignedCubes.lean). Its quantifiers matter.
+
+1. Choose a sufficiently large odd dilation $\ell$ and any integer level $k$. The theorem supplies a side threshold $0<s_*\leq1$ and a lower bound on the integer $h>0$. Fix such an $h$ and an exponent $0<\theta<1$ controlling the estimate near coincident times.
+2. Choose a sufficiently small side fraction $\alpha>0$ with $10\alpha\leq s_*$. Then choose a sufficiently small circumference $z>0$. The bound on $z$ can depend on $\alpha$. These thresholds are existential.
+3. Refine with $N_n=10h\ell^n$ sites per axis and $\beta_n=N_n/z$. The square has $\lfloor\alpha N_n\rfloor$ links per side. In length units of $4/g_3^2$ the period is $z$ and the side tends to $\alpha z$. Both physical lengths stay positive as $n\to\infty$.
+
+Every subsequence admits a [further common subsequence](Lean/Signal/WSignedJoint.lean) for all the limits below. We can include countably many side labels $s_p\in(0,s_*]$ of limiting side $s_p z/10$. The strict inequalities concern the chosen square $s_p=10\alpha$.
+
+### Time dependence at a fixed position and at a fixed momentum
+
+Let $u_n/N_n\to t$ with $0<t<1$. At zero spatial displacement define
+
+$$
+G(t)=1+\lim_n K_n^{pp}(0,u_n).
+$$
+
+The limit on the selected subsequence is independent of the time rounding. It is symmetric under $t\mapsto 1-t$, strictly above one and strictly increasing with $|t-1/2|$. For each fixed pair of lags at different distances from the midpoint, the [ordered difference](Lean/Signal/WSignedUniform.lean) has a strictly positive lower bound on the full fine-mesh tail for any chosen roundings. The same holds for the excess above one at a fixed interior lag. These comparisons do not imply full-sequence convergence.
+
+The [Fourier result](Lean/Signal/WSignedSpectrum.lean) uses a finite list of integer momenta $m$ with odd first component. For each joint limit, some $m$ on that list has a real nonnegative connected correlation
+
+$$
+D_m(t)=\lim_n \frac1{N_n^2}\sum_v e^{2\pi i m\cdot v/N_n}K_n^{pp}(v,u_n).
+$$
+
+For constants $0<c<1/2$ and $\gamma>0$, this mode satisfies $D_m(t)-D_m(1/2)\geq\gamma$ and $D_m'(t)<-2\gamma$ throughout $0<t\leq c$. One list and one set of constants work for every extraction at the chosen scales. The selected index can depend on the limit. Its physical momentum $2\pi m/z$ stays fixed during refinement. The proof does not prescribe a specific low mode.
+
+### Spectral weight in a common interval
+
+For $|s|<1/2$ the two connected responses have unique positive finite measures
+
+$$
+G(1/2+s)-1=\int e^{sE}\,d\mu(E),\qquad
+D_m(1/2+s)=\int e^{sE}\,d\nu_m(E).
+$$
+
+The variable $E$ is a signed energy difference times the period. The [sharp law dominates the sum over fixed spatial modes](Lean/Signal/WSignedDomination.lean), $\sum_m \nu_m\leq\mu$. For the selected mode there are constants $0<r<w$ and $\varepsilon>0$ such that
+
+$$
+\mu((-w,-r))\geq \nu_m((-w,-r))\geq\varepsilon,\qquad
+\mu((r,w))\geq\varepsilon .
+$$
+
+These bounds hold for the [same interval in every joint limit](Lean/Signal/WSignedMeasured.lean) with the parameters above fixed. They need not persist as the volume grows. Uniqueness of each measure for a given correlation leaves open whether different subsequences give the same correlation.
+
+The proof uses three steps.
+
+* [Translated trial fields](docs/wilson/SIGNAL.md) give a positive quadratic contribution from the covariance of the two loop circulations. The signed comparison uses the same sequence of integrations for the pair and the individual means.
+* [Subtracting a half-period spatial translate](Lean/Signal/WModeTrial.lean) selects odd horizontal frequencies. A finite Fourier approximation detects a change from the midpoint. The [energy estimate](docs/wilson/SIGNAL-ENERGY.md) turns this change into a lower bound on a bounded interval.
+* [Reflection positivity survives removal of any finite set of spatial modes](Lean/Signal/WSignedRemainder.lean). Uniqueness of Laplace transforms gives the spectral inequality above. The [proof for the sharp square](docs/wilson/VISIBILITY.md) also explains the level reversal $k\mapsto-k$, which exchanges $m$ and $-m$.
+
+### Spatial displacements
+
+The same subsequence gives all continuous spatial tests. We can also fix the two positions without averaging when the projected closed intervals have positive gaps on **each** spatial circle. Explicitly, let $a$ be the displacement of the lower corner of $p$ from that of $q$, in fractions of a period. With $\alpha_p=s_p/10$ and $\alpha_q=s_q/10$, the [sharp convergence theorem](Lean/Signal/WSignedPositions.lean) applies for
+
+$$
+\alpha_q<a_j\bmod 1<1-\alpha_p,\qquad j=0,1.
+$$
+
+Convergence includes moving lattice approximations and is uniform on compact subsets of this region at interior times. The limit is locally Lipschitz in time and locally Hölder in space with exponent $1/(1+\theta)$.
+
+For displacements in any compact subset with **both** projections separated, [the time integral](Lean/Separation/WOffsetStrong.lean) of the error to power $\rho$ tends uniformly to zero on the whole open time interval, including arbitrarily small lags, for $\rho>0$ and $\theta\rho<1$. With [one separated axis](Lean/Separation/WOffsetTransverse.lean) we may leave that coordinate sharp and integrate the other against a continuous test. The [separation proof](docs/wilson/SEPARATION.md) gives the geometry and estimates.
+
+### The remaining spatial error
+
+For each label $p$, write $G_p$ and $D_{p,m}$ for its ratio at zero displacement and its connected Fourier coefficients. Let $\mu_p$ and $\nu_{p,m}$ be their connected spectral measures. Their difference $\rho_p=\mu_p-\sum_m\nu_{p,m}$ is a [positive finite measure](Lean/Signal/WSignedDifference.lean). Its thermal correlation equals the [power that escapes every fixed spatial frequency range](Lean/Signal/WSignedMissing.lean). The continuous part of each mixed kernel has a [uniformly convergent Fourier series](Lean/Signal/WSignedSeries.lean) at each interior time.
+
+This reduces the missing step for arbitrary displacements to a test at one time. For example, it suffices to show
+
+$$
+G_p(1/2)-1=\sum_{m\in\mathbb Z^2}D_{p,m}(1/2).
+$$
+
+The left side minus the right side is the total mass of $\rho_p$. If it vanishes for one label, [every pair involving that label](Lean/Signal/WSignedResolution.lean) has a sharp limit at all displacements on that subsequence. We have proved the [equivalence with spatial stability](docs/wilson/DECOMPOSITION.md). Vanishing of $\rho_p$ for the interacting squares remains open.
+
+The [larger-square extension](docs/wilson/FLAT.md) and [spatial mean-square test](docs/wilson/MOMENTUM.md) remain paper arguments. General contours and higher loop products are open.
+
+## 3. Infinite-volume clovers and the mass gap
+
+### A sufficient thermal estimate
 
 In the unit normalization write $F(T,X,Y)$ for the continuum log partition function. [`ThermalBound.Scalar`](Lean/Continuum/YMCSVolume.lean#L1013) requires a bulk coefficient $p$, some integer $1\le d\le r$ and an exponent $\alpha>0$ such that, for each fixed aspect bound $K$ and all sufficiently large $L$,
 
@@ -54,7 +140,7 @@ $$
 
 at a common spatial point, with axis 2 as time. Both the diagonal difference and the mixed reading are nonnegative. Either strict inequality suffices. The conclusion concerns states generated by the clover fields. Completeness in other sectors is a separate question.
 
-### Two ways to approach the missing estimate
+### Two approaches to the thermal estimate
 
 **Directly test the uncut partition functions.** On one isotropic schedule let $F_{abc}$ be the logarithm of the integrated partition value on the box with sides $(a,b,c)$ in common units and with a common volume convention. For $k>0$ choose the sufficient ceiling $r=2k$. Define
 
@@ -80,51 +166,20 @@ The [precision analysis](docs/clover/PRECISION.md) widens the previous tolerance
 
 The next analytical task is to bound that one-link change on scales where the finer projected moment is within budget. The [remaining history hypotheses](Lean/Clover/MarginalAfter.lean) also require later chart estimates, the last correction, a count bound and a sufficiently accurate five- or eight-shape comparison at common depths. The direct uncut test would bypass this history analysis. Both routes still need evidence for a surviving excitation.
 
-## 3. Wilson square correlations
+## 4. Remaining work
 
-### What is proved
+1. **Large volume.** At one fixed positive level, prove the scalar thermal estimate in Section 3. The five-box test and the weighted marginal estimate give specific targets.
+2. **Vacuum excitation.** Prove a strictly positive contribution to the infinite-volume clover criterion at the same level. The Wilson result uses different observables and fixed small volumes.
+3. **Wilson correlations.** Establish uniqueness across refinement sequences, prove or quantify the midpoint identity in Section 2 and determine an absolute single-loop normalization. Extending the construction to larger tori will require estimates uniform in the physical period.
+4. **Regulator comparison.** Identify the finite weights, observables and counterterms on both sides and bound the difference. No identification with a different regulator is used here.
 
-At each nonnegative integer level $k$, [the fixed-level result](Lean/Wilson/WilsonCubicPeriod.lean) supplies an odd dilation $\ell\ge32$ and a size threshold $0<t_*\le1$. For each $0<\theta<1$ one can choose an integer $h\ge1$ and a positive upper bound on the physical cubic period $z$. Fix $z$ in that range. The mesh counts are $10h\ell^n$ in each direction and the fine coupling in the Wilson convention is $10h\ell^n/z$. A label $s$ with $0<s\le t_*$ gives a limiting physical side $sz/10$.
+## 5. Verification
 
-For spatial fundamental square traces $W_p,W_q$ the centered quantity at displacement $v$ and time lag $u$ is
+The [Lean 4.32.0 build](docs/BUILD.md) passed with 12,267 proof modules plus the root. All 12,014 inherited proof files match the previous local baseline. The 253 additions comprise 44 modules on spatial separation and 209 on Wilson signals and spectral measures.
 
-$$
-K_n^{pq}(v,u)=
-\frac{\langle W_p(v,u)W_q(0,0)\rangle_n}
-{\langle W_p\rangle_n\langle W_q\rangle_n}-1.
-$$
+* **Source and statements.** We recompiled all 253 additions, 73 earlier targets and the root. The build reused 11,941 prerequisite objects. All [94 named results](Tests/Results.lean) passed their axiom checks, including [the joint Wilson theorem](Lean/Signal/WSignedCubes.lean). All 1,360 inherited extension signatures matched byte for byte.
+* **Independent rebuild of the extension.** A clean export containing only tracked files and the 12,014 inherited proof objects rebuilt all 253 additions and the root. All 254 new Lean objects matched the release build byte for byte.
+* **Replay and audit.** LeanChecker replayed each of the 326 selected proof modules using its own imports. Batch kernel replay covered all 12,268 modules and 108,113 constant records, including 55 repeated theorems checked under fresh names. The axiom audit found only `propext`, `Classical.choice` and `Quot.sound`. Both passes excluded 192 generated partial recursion helpers.
+* **Regression tests.** All 158 original continuum scripts passed, including 79 separate replays and 4,255 axiom reports. All 57 Python tests passed. The geometry checks covered 5,192 oriented square words at both reflection parities and 53,517 strip placements.
 
-The expectations use the original uncut integrals. [The common history](Lean/Wilson/WilsonJoint.lean) accounts for both a rejected transition and an accepted output that misses the chart. For each eligible label the denominator is nonzero at sufficiently fine mesh. This normalization cancels a multiplicative scale for each individual loop.
-
-* [The common extraction](Lean/Wilson/WilsonSpaceTorusPeriod.lean) works for countably many side parameters, all continuous spatial tests and all interior time lags, independently of time rounding. One can [retain the sharp origin](Lean/Wilson/WilsonSpaceLossPeriod.lean) in the same extraction. The [anchor version](Lean/Wilson/WilsonPlaceMatrix.lean) also handles prescribed countable sequences of placements.
-* The [thermal reconstruction](docs/wilson/WILSON.md) gives matrix-valued positive spectral measures and commuting real-time and continuous spatial translations on the corresponding continuous-test space. The thermal spectral variable represents differences of energies. Uniqueness of a measure for a specified limiting profile leaves open whether two subsequences give the same profile.
-* [The loss identity](Lean/Wilson/WilsonSpaceLossIdentity.lean) equates the squared norm orthogonal to the continuous-test space with Fourier power escaping every bounded spatial frequency band in an iterated limit. The [uniform sharp-pair error](Lean/Wilson/WilsonSpaceCompactSharp.lean) is bounded asymptotically by the product of the two remainder norms, uniformly on compact interior time sets. [Identical labels at equal dates and zero displacement](Lean/Wilson/WilsonSpaceCompactAttain.lean) attain the bound.
-
-A zero connected limit is possible under the present estimates. Separate work is required for absolute renormalization, full-sequence convergence, general sharp placements, larger volumes, arbitrary contours and higher joint loop products. Nothing here identifies a positive vacuum mass gap from the thermal generator.
-
-### Where the paper arguments begin
-
-| Argument | Checked input | Remaining work |
-| --- | --- | --- |
-| [Separated spatial projections](docs/wilson/SEPARATION.md) | [Eleven abstract strip modules](Lean/Separation/) including [limit identification](Lean/Separation/WindowIdentify.lean) | Instantiate the strip hypotheses for the normalized square contours. Verify both reflection parities, lower-corner placements and the time-average bound on the reflected diagonal. |
-| [Larger squares](docs/wilson/FLAT.md) | The smaller interval $0<s\le t_*$ above | Review the local minimizing-branch comparison on flat fields and formalize the continuation of the final marked word. The proposed extension through $z/2$, including $z/8$, is outside the checked range. |
-| [Spatial mean square](docs/wilson/MOMENTUM.md) | Exact escaped total Fourier power | Review the criterion involving the largest escaped single-mode power. Prove the relevant tail estimate for the interacting law. |
-
-A concrete test for nontriviality is to bound a change between two interior time lags strictly away from zero for one fixed physical Fourier mode on the selected sequence. General sharp convergence also calls for control of escaping power. The signed circuits in the clover argument involve many correlated transports with increasing degree. Bounds for pairs of spatial squares alone do not supply that estimate.
-
-## 4. Suggested order of work
-
-1. **Clover construction.** Fix one level and one consistent family of meshes. Attempt the one-link marginal inequality or the direct five-box bound. Keep the level fixed through the fine-mesh limit and record which constants depend on the history length.
-2. **Clover gap.** At that same level, target one strictly positive contribution to the three-reading criterion. This can proceed alongside the thermal estimate.
-3. **Wilson pairs.** First formalize the separated-offset application and look for a visible low Fourier mode. Address uniqueness across refinements and absolute normalization as separate questions.
-4. **Any later comparison.** State the two finite weights, observables and normalization conventions explicitly. Transferring a theorem between regulators requires a proved identification or controlled error estimate. This baseline assumes neither.
-
-## 5. Verification of this baseline
-
-The assembled build passed on Lean 4.32.0. The first check compiled 85 modules from source and reused 11,930 objects. A separate check recompiled 54 more modules against retained dependencies. The combined library contains 12,014 proof modules plus the root. A cold rebuild of every source file remains an independent reproducibility check.
-
-* **Kernel and axioms.** Starting from the external libraries, Lean replay accepted 106,456 project constant records across all 12,015 modules, including 55 repeated theorem records checked under fresh names. The axiom audit found only `propext`, `Classical.choice` and `Quot.sound` in the checked records. Both passes excluded 188 generated partial recursion helpers.
-* **Import contexts and statements.** LeanChecker replayed 73 selected modules in their own import contexts. All 158 original continuum test scripts passed, including 79 separate replays and 4,255 axiom reports. The [joint theorem checks](Tests/Results.lean) covered 16 declarations. The [1,360 printed extension signatures](Tests/Signatures.lean) matched the earlier clean builds byte for byte.
-* **Finite checks.** All 57 Python tests passed. The contour geometry checks covered 5,192 oriented square words at both reflection parities and 53,517 strip placements. These tests check finite conventions. They provide no interacting bound.
-
-The [verification record](docs/verification.txt) lists the freshly compiled and individually replayed modules. The [build guide](docs/BUILD.md) explains dependency pins, source integrity and how batch replay differs from isolated replay. The checks certify formal statements with their displayed hypotheses. The three paper applications above remain subject to review.
+The [verification record](docs/verification.txt) lists the freshly compiled and replayed modules. A cold rebuild of all inherited sources and isolated replay of every inherited module remain independent checks. The formal results concern the stated regulator and hypotheses. The smooth-background level calculation, the larger-square extension and the spatial mean-square test remain paper arguments.

@@ -1,6 +1,6 @@
 # Sharp spatial offsets for separated projections
 
-**Status.** The estimate for finite-width observables, the contact sum, the removal of smearing, the geometric split and an abstract limit identification are in [eleven Lean modules](../../Lean/Separation). The application to the actual marked squares below is a paper argument for review. It uses the checked small-square regime of [WILSON.md](WILSON.md) and is independent of the proposed larger-square extension.
+[`separated_windows`](../../Lean/Separation/WOffsetCubes.lean) proves the sharp limit for the actual uncut, mean-normalized Wilson squares on the small cubes of [WILSON.md](WILSON.md). The proof includes the two reflection parities, the positions of the lower corners, the time average on the reflected diagonal and the passage from continuous tests to sharp values. [`IntegerLevel.position`](../../Lean/Signal/WSignedPositions.lean) transfers the result to the actual centered readings at either sign of the level. Reversing the sign conjugates the limiting kernel and preserves the error bounds. The larger-square proposal is independent of this result.
 
 ## Statement and scope
 
@@ -12,13 +12,13 @@ with the [projected sharp vectors](../../Lean/Wilson/WilsonSpaceSourcePoint.lean
 $$
  \mathcal D_{pq}=\{a:\ \alpha_q<a_j<1-\alpha_p\quad(j=0,1)\}.
 $$
-Equivalently the two closed projected intervals have a positive gap on both sides of the circle along **each** spatial axis. In this region the proposed conclusion is
+Equivalently the two closed projected intervals have a positive gap on both sides of the circle along **each** spatial axis. In this region
 $$
  K_n^{pq}(v,u)-G^{pq}(a,t)\ \longrightarrow\ 0 \tag{1}
 $$
 uniformly on compact subsets of $\mathcal D_{pq}\times(0,1)$ on the same subsequence. It includes all rounding choices whose limits lie in that open set. The sharp error in [the general disk bound](../../Lean/Wilson/WilsonSpaceCompactSharp.lean) can therefore be removed here without a momentum-tail hypothesis.
 
-A single separated axis still gives stability under small relative shifts along that axis, uniformly in the transverse displacement. For convergence to the continuous part in that case we smear the transverse displacement. The argument does not treat general sharp pairs with overlapping projections, even if the two loops lie at different times. It makes no assertion of a nonzero connected signal.
+A single separated axis still gives stability under small relative shifts along that axis, uniformly in the transverse displacement. For convergence to the continuous part in that case we [smear the transverse displacement](../../Lean/Separation/WOffsetTransverse.lean). The argument does not treat general sharp pairs with overlapping projections, even if the two loops lie at different times. The [activity theorem](VISIBILITY.md) separately proves time dependence at the sharp spatial origin and in a fixed Fourier channel. Strict nonvanishing at each individual separated offset is open.
 
 ## 1. A finite reflection estimate
 
@@ -50,7 +50,7 @@ By [split_gap](../../Lean/Separation/WindowSplit.lean) there are $x+y=d$ with $[
 
 Place $p$ on $[x,x+a]$ and the positive-side representative of $q$ on $[y,y+b]$, retaining all other coordinates. A site reflection takes the latter to $[-y-b,-y]$. Each directed edge pulls back to the reflected edge, with inversion on a reflected axis link. Thus the boundary word of the square changes by cyclic re-basing and reversal. The fundamental trace is real and invariant under both. See [the link formulas](../../Lean/FiniteLevel/LoopTimeMixedSite.lean) and [the square convention](../../Lean/FiniteLevel/LoopMarkedCoverBoxRun.lean). All link origins of either positive-side square lie in its indicated interval, including the two transverse sides. The normalizing single expectations are [real](../../Lean/Wilson/WilsonRidgeRP.lean), translation invariant and [nonzero](../../Lean/Wilson/WilsonLattice.lean). The positive-side functions are the two traces divided by their respective means.
 
-After reflection and translation back, the displacement of the lower corners is $x+y+b=v_j$. In (2) the entry at $s=h$ increases that component by $h$. Other coordinates, including the physical time lag, are unchanged. The same description for a diagonal entry gives a pair of equal-size squares at a possibly different spatial displacement.
+After [reflection and translation back](../../Lean/Separation/WOffsetDates.lean), the displacement of the lower corners is $x+y+b=v_j$. In (2) the entry at $s=h$ increases that component by $h$. Other coordinates, including the physical time lag, are unchanged. The same description for a diagonal entry gives a pair of equal-size squares at a possibly different spatial displacement.
 
 ## 3. A time average with a mesh-independent cost
 
@@ -58,7 +58,7 @@ For a small fixed $\delta\in(0,1/4)$ take $b_0=\lfloor\delta L\rfloor\ge1$. Befo
 $$
  f(s)=20 e^\theta (L/(s+1))^\theta,\qquad s=|i-j|,\quad 0<\theta<1 .
 $$
-For the two signs of the lag use common time translation and interchange of the identical insertions. For the arbitrary spatial displacement use [mixed_abs](../../Lean/Wilson/WilsonMixedData.lean) at that lag with the two [in-place bounds](../../Lean/Wilson/WilsonLattice.lean), including lag zero. Equivalently the centered spatial kernel is [positive definite](../../Lean/Wilson/WilsonSpacePlaceBlock.lean) and adding $1$ preserves positivity. All estimates use the same uncut normalization.
+[The signed comparison](../../Lean/Separation/WOffsetCost.lean) works for both signs of the lag. Use common time translation and interchange of the identical insertions. For the arbitrary spatial displacement use [mixed_abs](../../Lean/Wilson/WilsonMixedData.lean) at that lag with the two [in-place bounds](../../Lean/Wilson/WilsonLattice.lean), including lag zero. Equivalently the centered spatial kernel is [positive definite](../../Lean/Wilson/WilsonSpacePlaceBlock.lean) and adding $1$ preserves positivity. All estimates use the same uncut normalization.
 
 By [counting the lags](../../Lean/Separation/WindowContact.lean) and [expanding the integrated products](../../Lean/Separation/WindowSum.lean), the averaged diagonal entry is bounded by
 $$
@@ -75,45 +75,40 @@ $$
  |K_n^{pq}(v+h e_j,u)-K_n^{pq}(v,u)|
        \le 2\varepsilon+2 B_\delta/m . \tag{3}
 $$
-Centering cancels in this difference. For $h=o(L)$ any fixed $m$ is eventually allowed. Take $\varepsilon$ small, then fix $\delta$, then $m$ large, then refine. This is [sharp_motion](../../Lean/Separation/WindowLimit.lean). It proves stability in the separated direction, even at moving transverse offsets. With two separated directions telescope the two shifts. The intermediate displacement stays in a slightly larger compact subset of the same open region.
+Centering cancels in this difference. For $h=o(L)$ any fixed $m$ is eventually allowed. Take $\varepsilon$ small, then fix $\delta$, then $m$ large, then refine. This is [sharp_motion](../../Lean/Separation/WindowLimit.lean), applied to the uncut integral in [Setting.axis](../../Lean/Separation/WOffsetAxis.lean). It proves stability in the separated direction, even at moving transverse offsets. With two separated directions telescope the two shifts. The intermediate displacement stays in a slightly larger compact subset of the same open region.
 
 ## 4. Identifying the sharp limit
 
 Work along any sequence with $v/L\to a\in\mathcal D_{pq}$ and $u/L\to t\in(0,1)$. The spatial kernels converge weakly against every continuous test to $G^{pq}(\cdot,t)$. For a fixed character this follows by taking the same character weight on both loops in [the all-tests theorem](../../Lean/Wilson/WilsonSpaceTorusPeriod.lean). The finite [mode identity](../../Lean/Wilson/WilsonSpaceBlendSignals.lean) gives its coefficient. The [projected vector integral](../../Lean/Wilson/WilsonSpaceSourcePoint.lean) and Haar invariance give the coefficient of $G^{pq}$. Uniform approximation by trigonometric polynomials and the interior bound give the general case. This uses only weak convergence, with no tail control.
 
-Subtract the sampled continuous kernel at $t$. For every fixed integer $k\ge1$ take a nonnegative continuous bump supported inside distance $1/k$ of $a$ with positive integral, normalized on the sample grid to sum to one. Its average of the difference tends to zero by weak convergence and Riemann sums. If the difference at the selected sharp points stayed bounded away from zero, take increasingly fine violating meshes where the $k$th average is arbitrarily small. By the triangle inequality some point in its support would have a value differing by a fixed positive amount from the selected sharp value, contradicting (3) and continuity. [WindowIdentify](../../Lean/Separation/WindowIdentify.lean) checks this argument for complex numbers and arbitrary varying finite sets. Compactness gives uniformity in (1).
+Subtract the sampled continuous kernel at $t$. For every fixed integer $k\ge1$ take a nonnegative continuous bump supported inside distance $1/k$ of $a$ with positive integral, normalized on the sample grid to sum to one. Its average of the difference tends to zero by weak convergence and Riemann sums. If the difference at the selected sharp points stayed bounded away from zero, take increasingly fine violating meshes where the $k$th average is arbitrarily small. By the triangle inequality some point in its support would have a value differing by a fixed positive amount from the selected sharp value, contradicting (3) and continuity. [WindowIdentify](../../Lean/Separation/WindowIdentify.lean) checks this argument for complex numbers and arbitrary varying finite sets. [The identification for the actual squares](../../Lean/Separation/WOffsetSharp.lean) and [compactness](../../Lean/Separation/WOffsetCompact.lean) give uniformity in (1).
 
-With just one separated coordinate the same argument works after summing over the other coordinate against a fixed continuous test with normalized counting measure. Estimate (3) survives that sum at cost at most the sup norm of the test. Weak convergence now uses product tests.
+With just one separated coordinate [the projected version](../../Lean/Separation/WOffsetTransverse.lean) works after summing over the other coordinate against a fixed continuous test with normalized counting measure. Estimate (3) survives that sum at cost at most the sup norm of the test. Weak convergence now uses product tests.
 
-For a compact set of spatial offsets in $\mathcal D_{pq}$, (1) also gives convergence for the piecewise constant time profiles in $L^p(0,1)$ for $1\le p<1/\theta$. Indeed near the two endpoints the centered profiles have the uniform integrable majorant in power $p$ obtained from $1+20 e^\theta\min(t,1-t)^{-\theta}$ and the two lag orientations. The continuum bound follows by pointwise passage on the interior. This deduction uses the fixed $\theta$ of the setup.
+For a compact set of spatial offsets in $\mathcal D_{pq}$, (1) also gives convergence for the piecewise constant time profiles in $L^p(0,1)$ for $1\le p<1/\theta$. Indeed near the two endpoints the centered profiles have the uniform integrable majorant in power $p$ obtained from $1+20 e^\theta\min(t,1-t)^{-\theta}$ and the two lag orientations. The continuum bound follows by pointwise passage on the interior. [The uniform integral estimate](../../Lean/Separation/WOffsetStrong.lean) controls the integral of the $p$th power of the error even for $0<p<1$, provided $\theta p<1$.
 
-## 5. A quantitative variant
+## 5. Quantitative regularity
 
-This paper estimate strengthens the continuity used in §3. It reuses (2) in the **original time direction**, before applying it to a spatial gap. Fix $\lambda>0$ and interior lags $\lambda L\le u\le (1-\lambda)L$. Choose $R_t=\lfloor\lambda L/8\rfloor$. Both time supports have width zero, so [the same split](../../Lean/Separation/WindowSplit.lean) with $a=b=0$ and $d=u$ places the two positive representatives at dates $x,y\in[R_t,r-R_t-1]$. Their spatial locations are arbitrary. The site reflection reverses the date alone. At argument $s$, the diagonal time lags are $2x+s$ and $2y+s$, hence lie in $[R_t,L-R_t]$ for $|s|\le R_t$. By the two orientations of the raw bound, their cost is at most
+[The time estimate](../../Lean/Separation/WOffsetTime.lean) applies (2) first in the original time direction. Reserve a common integer margin $R\ge cL>0$ for this argument and for the separated spatial direction. At the two reflected diagonal entries the time differences stay between $R$ and $L-R$. Write
 $$
- B_t=20e^\theta(L/(R_t+1))^\theta\le20e^\theta(8/\lambda)^\theta.
+ M=20e^\theta(1/c)^\theta,\qquad Q(D)=40e^\theta D^\theta/(1-\theta).
 $$
-For $1\le |d'|\le R_t$, take $m=\lfloor R_t/|d'|\rfloor\ge R_t/(2|d'|)$ in [slab_motion](../../Lean/Separation/WindowSlab.lean). We obtain, uniformly in the displacement,
-$$
- |K_n^{pq}(v,u+d')-K_n^{pq}(v,u)|\le 4 B_t |d'|/R_t .
-$$
-The case $d'=0$ is immediate. Thus the time error in (3) can be taken to be $C_{\lambda,\theta}\delta$ when $b_0-1\le R_t$.
+For $|h|\le R$ the time variation is at most $4M|h|/R$, independently of spatial displacement. For $h\ne0$, [the reflection length](../../Lean/Separation/WOffsetMesh.lean) is $\lfloor R/|h|\rfloor$.
 
-In a separated spatial direction with strip margin $R\ge c_0 L$ for fixed $c_0>0$, put $\rho=|h|/L$. For $1\le |h|\le R$ the same floor choice in (3) gives a bound
+For a shift by $h$ in a separated spatial direction, choose any integer $n\ge1$ and average over $\lfloor R/n\rfloor+1$ dates. Equation (3) then gives the [two-parameter bound](../../Lean/Separation/WOffsetFinite.lean)
 $$
- C_{\lambda,\theta,c_0}\big(\delta+\rho\delta^{-\theta}\big).
+ |\Delta_h K|\le 4M/n+2Q(n/c)/m,\qquad m\ge1,\quad m|h|\le R.
 $$
-For sufficiently small $\rho>0$ use $\delta=\rho^{1/(1+\theta)}$. This obeys the time restriction and $\delta L\ge1$, so $\lfloor\delta L\rfloor\ge\delta L/2$ even at a one-link spatial displacement. For larger $\rho$ use the uniform interior bound, increasing the constant. This gives the spatial modulus
+Put $x=|h|/R$, $f=x^{1/(1+\theta)}$, and for $0<x\le1$ choose $n=\lceil1/f\rceil$ and $m=\lfloor1/x\rfloor$. Since $1/f\le n\le2/f$ and $1/m\le2x$, [optimization](../../Lean/Separation/WOffsetBalance.lean) gives
 $$
- |K_n^{pq}(v+he_j,u)-K_n^{pq}(v,u)|
- \le C'_{\lambda,\theta,c_0}(|h|/L)^{1/(1+\theta)}
+ |\Delta_h K|\le [4M+4Q(2/c)]\,x^{1/(1+\theta)} .
 $$
-for fine meshes. The exponent is for the $\theta$ fixed in the small-torus setup. Sending $\theta$ to zero while holding the physical period fixed is not justified. The estimate is local to separated projections and gives no global high-frequency bound.
+[Both estimates](../../Lean/Separation/WOffsetHolder.lean) cover shifts down to one mesh step. The zero shift is immediate. On refinement, [`Response.holder`](../../Lean/Separation/WOffsetContinuity.lean) gives a local Hölder bound in the two spatial fractions on the separated region. [`Response.lipschitz`](../../Lean/Separation/WOffsetLipschitz.lean) gives a local Lipschitz bound in time, uniform over the separated offsets. The constants depend on margins and on the chosen $\theta$. They provide no bound uniform as the gaps close.
 
 ## Convention checks
 
 [The finite check](../../Tests/Finite/geometry.py) explicitly compares directed link words under site and link reflection, including wrapped transverse edges, reversal and the basepoint shift. It also checks the offset formula at every shift in the allowed strip for a finite sample of widths, including the zero-width time case. [Results](../verification.txt) cover 5,192 words and 53,517 placements. These tests concern conventions and do not evaluate any signed integral.
 
-## Review priorities
+## Scope
 
-Check the use of the two reflection parities in the rotated coordinates, the real normalization under reflection, the matching of offsets to **lower corners**, and the use of the time bound on the reflected diagonal with arbitrary spatial translation. The remaining formal work is to instantiate [Witness](../../Lean/Separation/WindowLimit.lean) with these normalized square functions and pass the available all-tests limit to [identify](../../Lean/Separation/WindowIdentify.lean). The paper conclusion does not settle momentum tightness. A high-frequency component supported only where projections overlap is consistent with this argument.
+The argument uses lower-corner displacement and two gaps on each circular projection. The [transverse theorem](../../Lean/Separation/WOffsetTransverse.lean) retains one sharp coordinate if the other is tested. High-frequency power supported on the overlapping region remains possible. The [spectral decomposition](DECOMPOSITION.md) gives an exact test at one interior lag for removal of the remaining error.
