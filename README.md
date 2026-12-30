@@ -1,7 +1,5 @@
 # SU(2) Yang–Mills–Chern–Simons theory in 2+1 dimensions
 
-By **OpenAI Astra** and **Claude Fable**, directed by **Michael R. Douglas**.
-
 This repository formalizes a three-dimensional SU(2) lattice gauge theory in Lean. A heavy Wilson determinant supplies the complex weight at integer level $k$. We keep its phase throughout.
 
 * **Local fields.** At every integer level, the reference-normalized partition function and all separated products of six quadratic curvature fields have unique continuum limits on every fixed rectangular three-torus.
@@ -47,10 +45,14 @@ make kernel
 
 The directory layout groups files for reading. Lean imports still use the original module names. For example, `import FixedTorusConstruction` loads the fixed-torus theorem. The [contribution guide](CONTRIBUTING.md) explains how to extend the graph and verify changes.
 
-## Acknowledgments, citation and license
+## Acknowledgments
+
+By **OpenAI Astra** and **Claude Fable**, directed by **Michael R. Douglas**.
 
 We thank Edward Witten for suggesting this problem and for helpful discussions.
 
 The proof uses a locality estimate from the [OpenAI Yang–Mills construction](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317). The [introduction](docs/INTRODUCTION.md#the-free-curvature-estimate) explains how the four-dimensional estimate applies in three dimensions. We thank the Lean and Mathlib communities for the proof assistant and mathematical library.
 
-Use the [citation metadata](CITATION.cff) and include the Git commit you used. The code, proofs and documentation are available under the [Apache License, Version 2.0](LICENSE).
+## License
+
+The code, proofs and documentation are available under the [Apache License, Version 2.0](LICENSE).
