@@ -1,8 +1,8 @@
 # Scope and source provenance
 
-This is a local snapshot of the YM–CS construction through the clover, Wilson and spatial separation work of 29 December 2026. It is independent of the later comparison with a different regulator. All local proof modules are ordinary files in this tree. The working directories used during research are unnecessary to build it. External Lean libraries are listed in the [build guide](BUILD.md).
+The first release contains 12,267 proof modules, the [root module](../YMCS.lean) and 160 Lean test files. It covers the YM–CS construction, including clover fields and Wilson squares. Comparison with other regulators is outside its scope. All local proof modules are ordinary files in this tree. The working directories used during research are unnecessary to build it. External Lean libraries are listed in the [build guide](BUILD.md).
 
-The [source inventory](../proofs.sha256) identifies the Lean proof and test files by their bytes in this repository. Module names were kept flat. The inherited Lean sources retain their original whitespace to preserve their hashes. There are some historical trailing spaces and extra final blank lines. The new directory structure groups them by subject.
+The [source inventory](../proofs.sha256) identifies the Lean proof and test files by their bytes in this repository. The [library map](../README.md) groups modules by subject. Lean imports use flat module names. We kept the original whitespace of the research sources to preserve their hashes.
 
 | Source group | What was included |
 | --- | --- |
@@ -10,12 +10,14 @@ The [source inventory](../proofs.sha256) identifies the Lean proof and test file
 | Supporting regulator modules | 11 additional sources pinned by the continuum checker |
 | Observable development | 2,093 modules including the fixed-torus construction, cylinder, pressure and conditional plane theory |
 | Finite-level development | All 4,052 proof modules in its frozen proof list |
-| Inherited extensions | 266 clover, 311 Wilson and 11 separation modules |
-| Wilson work in this repository | 44 additional separation modules and 209 signal modules covering sharp offsets, the trial estimate, Fourier modes and the thermal measures |
+| Clover fields | 266 modules on chart bounds, two-copy estimates and the marginal criterion |
+| Wilson squares | 311 modules on square pairs, thermal reconstruction and spatial Fourier analysis |
+| Spatial separation | 55 modules on separated projections, sharp offsets and compact convergence |
+| Wilson signals | 209 modules on the trial estimate, Fourier modes and spectral measures |
 | Auxiliary checks | Two review modules for the lag and shell arguments |
 | Assembly | [Root import](../YMCS.lean), [selected statements](../Tests/Results.lean), [extension signatures](../Tests/Signatures.lean), build drivers and documentation |
 
-The current tree contains 12,267 proof modules, one root and 160 Lean test files. The first local assembly contained 12,014 proof modules. The 253 new Wilson modules are included in [the isolated replay list](../Tests/targets.txt). The check drivers under [tools](../tools/) run separately from the mathematical library.
+The [verification record](verification.txt) lists all 326 modules selected for isolated replay. The check drivers under [tools](../tools/) run separately from the mathematical library.
 
 ## Historical inventory fingerprints
 
@@ -27,6 +29,6 @@ These SHA-256 digests identify the source manifests used during assembly. The hi
 | Finite-level results | `b5dafca988d48bf2d9d41f434a8d04bb2a3383edf45289bbbffdd3cba5edfd9e` |
 | Clover, Wilson and separation results | `8e219e83a6d045333bad85d078c5da745885fc55c070fda89711eb1f23ff293a` |
 
-The original continuum source hashes and support pins were checked. The observable files matched the source copies retained with their objects. All imported finite-level proofs matched the frozen manifest. One later change to the original finite-level README was excluded, and this repository has its own overview. The three inherited extension lists matched their results manifest. Their 1,360 printed signatures also agree byte for byte with the concatenated earlier clean-run signature records.
+The original continuum source hashes and support pins were checked. The observable files matched the source copies retained with their objects. All imported finite-level proofs matched the frozen manifest. The research manifest for clover fields, Wilson squares and spatial separation covers 266, 311 and 11 modules respectively. All listed sources matched. The 1,360 printed signatures from those lists match the [recorded digest](../Tests/signatures.sha256).
 
 The [research notes](INDEX.md) are selected and edited for local navigation. The Python tests and sample data cover finite Wilson conventions and contour geometry. Machine-specific settings, build logs, cached objects, private review exchanges, ongoing work outside the frozen proof lists and the regulator comparison have been excluded from Git. This assembly makes no licensing or publication decision.

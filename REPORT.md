@@ -175,11 +175,11 @@ The next analytical task is to bound that one-link change on scales where the fi
 
 ## 5. Verification
 
-The [Lean 4.32.0 build](docs/BUILD.md) passed with 12,267 proof modules plus the root. All 12,014 inherited proof files match the previous local baseline. The 253 additions comprise 44 modules on spatial separation and 209 on Wilson signals and spectral measures.
+The first release contains **12,267 proof modules** and the root module [YMCS.lean](YMCS.lean). The [Lean 4.32.0 build](docs/BUILD.md), axiom audit and batch kernel replay passed for the full library.
 
-* **Source and statements.** We recompiled all 253 additions, 73 earlier targets and the root. The build reused 11,941 prerequisite objects. All [94 named results](Tests/Results.lean) passed their axiom checks, including [the joint Wilson theorem](Lean/Signal/WSignedCubes.lean). All 1,360 inherited extension signatures matched byte for byte.
-* **Independent rebuild of the extension.** A clean export containing only tracked files and the 12,014 inherited proof objects rebuilt all 253 additions and the root. All 254 new Lean objects matched the release build byte for byte.
-* **Replay and audit.** LeanChecker replayed each of the 326 selected proof modules using its own imports. Batch kernel replay covered all 12,268 modules and 108,113 constant records, including 55 repeated theorems checked under fresh names. The axiom audit found only `propext`, `Classical.choice` and `Quot.sound`. Both passes excluded 192 generated partial recursion helpers.
+* **Proof checks.** The audit and kernel replay covered 108,113 constant records across all 12,268 modules. The audit found only `propext`, `Classical.choice` and `Quot.sound`. Both checks excluded 192 generated partial recursion helpers. The kernel replay checked 55 repeated theorems under fresh names.
+* **Selected statements.** All [94 named results](Tests/Results.lean) passed their axiom checks, including [the joint Wilson theorem](Lean/Signal/WSignedCubes.lean). All [1,360 recorded signatures](Tests/Signatures.lean) matched byte for byte.
+* **Build coverage.** We recompiled 326 proof modules and the root, reusing 11,941 cached prerequisites. LeanChecker also replayed each of those 326 modules using its own imports. A separate [rebuild of selected Wilson modules and the root](docs/verification.txt) reproduced every file it compiled byte for byte.
 * **Regression tests.** All 158 original continuum scripts passed, including 79 separate replays and 4,255 axiom reports. All 57 Python tests passed. The geometry checks covered 5,192 oriented square words at both reflection parities and 53,517 strip placements.
 
-The [verification record](docs/verification.txt) lists the freshly compiled and replayed modules. A cold rebuild of all inherited sources and isolated replay of every inherited module remain independent checks. The formal results concern the stated regulator and hypotheses. The smooth-background level calculation, the larger-square extension and the spatial mean-square test remain paper arguments.
+A full build without cached objects and isolated replay of every module remain unchecked. The formal results concern the stated regulator and hypotheses. The smooth-background level calculation, the larger-square extension and the spatial mean-square test remain paper arguments.
