@@ -49,6 +49,8 @@ The directory layout groups files for reading. Lean imports still use the origin
 
 ## Acknowledgments, citation and license
 
+We thank Edward Witten for suggesting this problem and for helpful discussions.
+
 The proof uses a locality estimate from the [OpenAI Yang–Mills construction](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317). The [introduction](docs/INTRODUCTION.md#the-free-curvature-estimate) explains how the four-dimensional estimate applies in three dimensions. We thank the Lean and Mathlib communities for the proof assistant and mathematical library.
 
 Use the [citation metadata](CITATION.cff) and include the Git commit you used. The code, proofs and documentation are available under the [Apache License, Version 2.0](LICENSE).
