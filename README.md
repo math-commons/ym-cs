@@ -6,7 +6,7 @@ This repository formalizes a three-dimensional SU(2) lattice gauge theory in Lea
 * **Wilson squares.** At every integer level, sufficiently small thin squares on sufficiently small cubic tori have nonzero, time-dependent connected autocorrelations. Each square retains a **fixed positive physical side length** in the continuum limit as the number of links per side grows. The [subsequential limits](Lean/Signal/WSignedCubes.lean) include a fixed nonzero Fourier mode and sharp spatial positions with separated projections. The sharp autocorrelation and the selected mode carry positive spectral weight in a common interval away from zero.
 * **Large volume.** The reference-subtracted bulk pressure has a unique large-volume limit. Infinite-volume field correlations and a nontrivial mass gap at a positive interacting level remain open.
 
-The [claims report](REPORT.md) gives the hypotheses and open problems. The [introduction](docs/INTRODUCTION.md) explains the regulator, the observables and the input from OpenAI’s four-dimensional Yang–Mills construction.
+The renormalization group argument builds on [OpenAI’s four-dimensional Yang–Mills construction](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317). We use its multiscale analysis of the free gauge field to control how changes on a coarse lattice affect the field on finer lattices. The [introduction](docs/INTRODUCTION.md#the-free-curvature-estimate) explains how we transfer these results to three dimensions and use them in the interacting theory. The [claims report](REPORT.md) gives the hypotheses and open problems.
 
 [Mathematical guide](docs/INDEX.md) · [Named results](Tests/Results.lean) · [Source inventory](docs/SOURCES.md) · [Build guide](docs/BUILD.md) · [Verification](docs/verification.txt)
 
@@ -32,7 +32,7 @@ make kernel
 
 | Directory | Modules | Contents |
 | --- | ---: | --- |
-| [Kernels](Lean/Kernels/) | 38 | Adapters for the three external YM kernel imports |
+| [Kernels](Lean/Kernels/) | 38 | Descent of the four-dimensional free gauge kernels to three dimensions and uniform bounds across scales |
 | [Regulator](Lean/Regulator/) | 2,598 | Lattice action, signed observables, reflection and transfer |
 | [Continuum](Lean/Continuum/) | 2,643 | Multiscale analysis, continuum and thermal reductions |
 | [Observables](Lean/Observables/) | 2,093 | Fixed torus, cylinder, pressure, reconstruction and gap criteria |
@@ -51,7 +51,9 @@ By **OpenAI Astra** and **Claude Fable**, directed by **Michael R. Douglas**.
 
 We thank Edward Witten for suggesting this problem and for helpful discussions.
 
-The proof uses a locality estimate from the [OpenAI Yang–Mills construction](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317). The [introduction](docs/INTRODUCTION.md#the-free-curvature-estimate) explains how the four-dimensional estimate applies in three dimensions. We thank the Lean and Mathlib communities for the proof assistant and mathematical library.
+We thank the OpenAI Yang–Mills team for the analysis and Lean proofs of the quadratic blocking recursion, the minimizing interpolation between lattices, and the locality bounds for curvature and its first differences. The [dependency analysis](docs/INTRODUCTION.md#lean-dependencies) details how the proofs for local fields, Wilson squares and bulk pressure use this work.
+
+We thank the Lean and Mathlib communities for the proof assistant and mathematical library.
 
 ## License
 

@@ -8,11 +8,15 @@ We construct continuum correlations in a three-dimensional SU(2) gauge theory at
 
 **In the large-volume limit**, we determine the bulk pressure. Infinite-volume field correlations and a nontrivial vacuum mass gap remain open. The [claims report](../REPORT.md) gives the precise hypotheses.
 
-## Relation to OpenAI’s Wilson constructions
+## The four-dimensional Yang–Mills input
+
+Our renormalization group argument builds on [OpenAI’s four-dimensional Yang–Mills construction](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317). We use its analysis of the free gauge field under repeated blocking. At each step, fix the coarse links and minimize the fine quadratic action with a penalty for disagreement between the block averages and the prescribed coarse links. The [minimum gives the next quadratic action](../Lean/Kernels/FreeValue.lean#L27-L64). The minimizing field interpolates the coarse data back to the fine lattice.
+
+OpenAI’s [finite-torus equations](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YM/Next/FREE_KERNELS/Primal.lean#L63-L74) relate the two actions and the interpolation. Their Fourier analysis and lattice differential calculus yield [bounds on curvature and its lattice differences](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YM/Next/FREE_KERNELS/Current.lean#L56-L63) that hold uniformly over the preceding blocking steps. This uniformity is essential because the number of steps grows without bound in the continuum limit.
 
 In three dimensions $g_3^2$ has units of mass. We keep it fixed and set $\beta=4/(a g_3^2)$ as the spacing $a$ goes to zero. Blocking by a factor $\ell$ changes $\beta$ to $\beta/\ell$. This lets us remove arbitrarily many fine scales while stopping at fixed physical resolution.
 
-The direct input from the four-dimensional Yang–Mills construction is a locality bound for the free gauge field. It controls the spatial spread of the minimizing interpolation between successive grids. The nonlinear estimates, determinant control and time-cut argument below concern this three-dimensional theory.
+In YM–CS we [transfer the quadratic recursion to three dimensions](#the-free-curvature-estimate). We then estimate the nonlinear corrections, control the complex determinant and [prove positivity at a time cut](#two-uses-of-positivity) for this regulator.
 
 The fermions serve a different purpose from the light degrees of freedom in QCD. Their bare mass stays fixed in lattice units, so its physical magnitude grows like $1/a$. The determinant contributes a phase as well as a modulus to the gauge integral. Our observables are built from gauge links.
 
@@ -77,9 +81,9 @@ Both expectations use the same $k$ and spacing. The subtraction uses the nearest
 
 ## The free curvature estimate
 
-[Three modules of OpenAI’s free gauge kernel](../Lean/Kernels/FaceRows4.lean) supply a four-dimensional locality estimate. We need to know how much the fine field that minimizes the blocking action changes when we vary a coarse link. The quantity that enters a clover is the curl of this response.
+How much does the minimizing fine field change when we vary a coarse link? For a clover we need the curl of this response. We start with the [Wilson quadratic form](../Lean/Kernels/FaceRows4.lean#L14-L39) and [match the three-dimensional recursion to the four-dimensional one at every blocking depth](../Lean/Kernels/Descent4G.lean#L27-L61).
 
-To use the four-dimensional estimate, lift the linearized spatial links periodically to a common cube, extend them constantly along an extra coordinate and set the extra link component to zero. Average over the copies on return. The [comparison of quadratic minima](../Lean/Kernels/Compare.lean) identifies the minimizing curl. The [resulting three-dimensional estimate](../Lean/Kernels/Descent4G.lean#L67) has the form
+Lift the three-dimensional linearized links periodically to a common cube, extend them constantly along an extra coordinate and set the extra link component to zero. Average over the copies on return. The [block averages respect these maps](../Lean/Kernels/Means.lean#L75-L110), and the [comparison of quadratic minima](../Lean/Kernels/Compare.lean#L83-L141) identifies the minimizing curl. The [resulting three-dimensional estimate](../Lean/Kernels/Descent4G.lean#L67-L78) has the form
 
 $$
 d_{\mathrm{fine}}S^0=R_\ell d_{\mathrm{coarse}},\qquad
@@ -87,9 +91,23 @@ d_{\mathrm{fine}}S^0=R_\ell d_{\mathrm{coarse}},\qquad
 |R_\ell(x,y)|\le C\ell^{-2}.
 $$
 
-Here $S^0$ is the linearized interpolation and $d$ is lattice curl. A fine face carries the expected area factor $\ell^{-2}$, and distant coarse faces have exponentially little influence. The constants work across blocking depths and rectangular periods. This step uses an auxiliary coordinate in a quadratic problem. The interacting gauge fields and fermions live in three dimensions throughout.
+Here $S^0$ is the linearized interpolation and $d$ is lattice curl. A fine face carries the expected area factor $\ell^{-2}$, and distant coarse faces have exponentially little influence.
+
+The [four-dimensional first-difference estimate](../Lean/Observables/FirstSheet.lean#L22-L44) gains another factor of $\ell^{-1}$. In three dimensions we [express a first difference of fine curvature in terms of first differences of coarse curvature](../Lean/Observables/FirstPhysical.lean#L23-L30). The exponentially weighted sum of the absolute coefficients is at most $C\ell^{-3}$. Both estimates hold uniformly across blocking depths and rectangular periods. The extra coordinate enters only in the quadratic comparison. The interacting gauge fields and fermions live in three dimensions throughout.
 
 The [nonlinear argument](continuum/FIXED-TORUS.md) then controls the corrections to this interpolation in a common gauge. For the two clovers at $x$ and $y$, positive physical separation leaves room to compare their local representatives on successive grids. The proof obtains summable differences and [compares two coprime refinement factors](continuum/GRIDS.md). The latter step rules out a residual dependence on where the cutoff lies within a geometric sequence of scales.
+
+### Lean dependencies
+
+YM–CS imports [three modules](../Lean/Kernels/FaceRows4.lean#L1-L3) directly from OpenAI’s free gauge field library. To see how much of the library each proof uses, we followed references through the types and bodies of compiled Lean declarations in the first release with the [pinned dependencies](BUILD.md#pinned-dependencies). Each row counts distinct OpenAI modules and theorem records reached from that result, including indirect dependencies and generated lemmas. The counts exclude Lean and Mathlib.
+
+| YM–CS result | OpenAI modules | OpenAI theorem records |
+| --- | ---: | ---: |
+| [Fixed-torus continuum limit](../Lean/Observables/FixedTorusConstruction.lean#L10) | 71 | 1,072 |
+| [Wilson squares](../Lean/Signal/WSignedCubes.lean#L23) | 71 | 1,072 |
+| [Bulk pressure](../Lean/Observables/BulkBoxJoint.lean#L52) | 70 | 984 |
+
+All three proofs use the [curvature bound](../Lean/Kernels/Descent4G.lean#L69). The fixed-torus and Wilson-square proofs also use the [first-difference bound](../Lean/Observables/FirstPhysical.lean#L55). They reach the same set of OpenAI declarations, of which the pressure proof uses a subset.
 
 ## Two uses of positivity
 
