@@ -16,6 +16,7 @@ core-tests:
 test:
 	$(PYTHON) -I -B -m unittest discover -s Tests/Finite -p 'check_loop_step*.py'
 	$(PYTHON) -I -B Tests/Finite/geometry.py
+	$(PYTHON) -I -B Tests/Finite/check_gaussian_tail.py
 
 .PHONY: audit kernel
 audit kernel:
@@ -24,3 +25,13 @@ audit kernel:
 .PHONY: docs
 docs:
 	$(PYTHON) -I tools/doclinks.py
+
+.PHONY: matching-example
+matching-example: build
+	$(PYTHON) -I -B tools/matching.py
+
+.PHONY: parity-coefficient
+parity-coefficient:
+	@mkdir -p .build
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -Werror Tests/Finite/check_parity_coefficient.cpp -o .build/parity-coefficient
+	.build/parity-coefficient

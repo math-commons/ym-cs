@@ -19,7 +19,7 @@ The [source inventory](../proofs.sha256) identifies the Lean proof and test file
 | Auxiliary checks | Two review modules for the lag and shell arguments |
 | Assembly | [Root import](../YMCS.lean), [selected statements](../Tests/Results.lean), [extension signatures](../Tests/Signatures.lean), build drivers and documentation |
 
-The [verification record](verification.txt) lists all 326 modules selected for isolated replay. The check drivers under [tools](../tools/) run separately from the mathematical library.
+The [verification record](verification.txt) distinguishes the first release and the subsequent parity work. The latter adds 399 proof modules to the first release, comprising 132 in Observables and 267 in FiniteLevel. See the [two-clover test](continuum/PARITY.md), [multiscale estimates](continuum/CLUSTER-REMAINDER.md) and [propagation through the interacting integral](continuum/PROPAGATION.md). The check drivers under [tools](../tools/) run separately from the mathematical library.
 
 ## Historical inventory fingerprints
 
@@ -33,4 +33,8 @@ These SHA-256 digests identify the source manifests used during assembly. The hi
 
 The original continuum source hashes and support pins were checked. The observable files matched the source copies retained with their objects. All imported finite-level proofs matched the frozen manifest. The research manifest for clover fields, Wilson squares and spatial separation covers 266, 311 and 11 modules respectively. All listed sources matched. The 1,360 printed signatures from those lists match the [recorded digest](../Tests/signatures.sha256).
 
-The [research notes](INDEX.md) are selected and edited for local navigation. The Python tests and sample data cover finite Wilson conventions and contour geometry.
+The matching proof adds another 491 proof modules after the initial parity work at `41a4061`, comprising 332 in Observables and 159 in FiniteLevel. Including [the fixed-torus reflection positivity theorem](../Lean/Observables/FixedTorusOS.lean), the current total is 13,158 proof modules plus the root. See [perturbative matching](continuum/MATCHING.md) and the [interacting estimate](continuum/FIELD-MATCHING.md).
+
+The 85 [standalone matching modules](../tools/matching.py) at `adfd493` include the [numerical continuum coefficient](continuum/PhysicalParity.lean). These files live under `docs/continuum`, outside the root import and `proofs.sha256`. Their [build and replay](continuum/MATCHING-VERIFICATION.md) use the same pinned Lean environment.
+
+The [research notes](INDEX.md) are selected and edited for local navigation. The Python tests and sample data cover finite Wilson conventions, contour geometry and the Gaussian remainder identity.

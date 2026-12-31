@@ -135,3 +135,126 @@ We did not run make replay, which checks every module separately.
 The pinned external libraries were trusted. The checks cover
 the stated formal results and the finite tests. They do not establish
 regulator equivalence or any estimate still listed as open in REPORT.md.
+
+Parity extension verification
+Local checks on 30 December 2026 at proof commit c7f0dcc
+Same pinned Lean toolchain and external revisions as above.
+Inventory of 12,435 proof modules, one root, 160 Lean checks and
+252 direct external imports. The 168 proof modules added to the first
+release comprise 53 in Observables and 115 in FiniteLevel.
+SHA-256 of proofs.sha256
+225f8769c7733892fbd1ee265e79354420da94343da0962d26305fa321a2d28c
+
+Incremental compilation
+First refresh including 47 parity modules and all 326 historical targets
+PASS check: 12315 objects, 374 fresh compilations
+The next two builds added 94 and 16 modules respectively.
+Each also rebuilt the root. The last stage added 11 matrix modules
+and rebuilt the root against 12,424 cached objects.
+
+PASS check: 12436 objects, 12 fresh compilations
+Joint named axiom checks: 243
+Matching extension signatures: 1360
+LeanChecker replays: 494
+The selected modules are the direct root imports together with the
+modules in Tests/targets.txt. This covers all 168 parity additions
+and the same 326 modules selected in the first release.
+SHA-256 of Signatures.log
+9f094f5c68e9e30e3bf39789b60346a6248dddf27cc5df0c4f2eec59f341696e
+
+Independent re-elaboration of the parity modules and root
+The separate object directory initially contained only 12,267 original
+prerequisites and their cache records. With a single worker we built the
+first 157 parity modules and root, then the remaining 11 and the root.
+All 169 final objects matched the main build byte for byte. The parity
+sources produced 273 axiom reports. No cold build was run.
+
+Full project axiom audit (make audit)
+PASS 12436 modules, 110068 constant records, 81052 theorem records, 192 unsafe or partial skipped
+The allowed axiom list is unchanged.
+
+Kernel replay from external imports (make kernel)
+PASS 12436 modules, 110068 constant records including 58 repeated theorem records, 192 unsafe or partial skipped
+The only exclusions in the audit were generated partial _unsafe_rec
+helpers. Repeated theorem records were checked under fresh names.
+
+Original continuum tests (make core-tests)
+All 79 audit scripts (4,255 axiom reports) and 79 replay scripts
+passed on the independent final build. The original continuum test
+files and the original proof modules are unchanged.
+
+Finite convention tests (make test)
+All 57 Python tests passed.
+PASS 5192 oriented square words at both reflection parities
+PASS 53517 strip placements including unequal widths and the zero-width time case
+
+The Lean example in docs/continuum/CLUSTER-REMAINDER.md was checked
+separately with import YMCS and warnings treated as errors. The theorem
+measured_start uses only the three permitted axioms. The example is
+outside the proof inventory.
+
+The full library was checked by batch replay. The isolated checks cover
+selected modules only. External dependencies remain trusted. The sign
+of the interacting level-one continuum correlation remains open.
+
+Propagation of the level-one clovers
+Local checks on 30 December 2026 at proof commit 6cdec3b
+Same pinned toolchain, external revisions and allowed axioms as above.
+The propagation work adds 231 proof modules to 7f58ebf. Of these, 152
+are in FiniteLevel and 79 in Observables. All older proof modules were
+unchanged. The full parity extension now has 399 proof modules.
+Inventory of 12,666 proof modules, one root, 160 Lean checks and
+252 direct external imports.
+SHA-256 of proofs.sha256
+63020a4df369734595f9934c9285826738c0d53a52fb69ddcbd592110b140163
+
+Incremental build and checks
+The first stage added 195 modules through 62d3741. The next two stages
+added 25 modules through d9ed70a and 11 through 6cdec3b. Each stage
+checked a complete source inventory. The final check reused 12,655
+prerequisite objects and compiled the last 11 modules and YMCS.
+PASS check: 12667 objects, 12 fresh compilations
+Joint named axiom checks: 391
+Matching extension signatures: 1360
+LeanChecker replays: 725
+The direct root imports and Tests/targets.txt cover all 231 new
+modules, all 168 earlier parity additions and 326 original modules.
+SHA-256 of Signatures.log
+9f094f5c68e9e30e3bf39789b60346a6248dddf27cc5df0c4f2eec59f341696e
+
+Independent re-elaboration of the propagation modules
+A separate object directory initially contained the 12,435 prior
+prerequisites. One worker compiled the first 195 new modules and
+the root, then the final 36 and the root. All 232 final objects
+matched the main build byte for byte. The new sources produced 477
+axiom reports. No cold build was run.
+
+Full project axiom audit (make audit)
+PASS 12667 modules, 112477 constant records, 82703 theorem records, 195 unsafe or partial skipped
+All exclusions were generated partial _unsafe_rec helpers. The three
+new ones belong to refAt, bondAt and past.
+
+Kernel replay from external imports (make kernel)
+PASS 12667 modules, 112477 constant records including 61 repeated theorem records, 195 unsafe or partial skipped
+Repeated theorem records were checked under fresh names.
+
+Finite convention tests (make test)
+All 57 Python tests passed.
+PASS 5192 oriented square words at both reflection parities
+PASS 53517 strip placements including unequal widths and the zero-width time case
+
+Documentation checks (make docs)
+PASS 61 documents, 2051 local links
+All 142 formulas in the two new notes converted to MathML locally.
+The examples in docs/continuum/CLUSTER-REMAINDER.md, PROPAGATION.md
+and FIRST-COARSE-LIMIT.md were checked separately with import YMCS,
+warnings treated as errors and LeanChecker replay from imports.
+Their sources match the Lean blocks in the notes. These examples are
+outside the proof inventory and the 725 library replays. They include
+the uniform estimate for moving separations, joint existence and
+convergence on one subsequence, and the conditional row comparison.
+
+The original 158 continuum scripts and all their original proof
+modules are unchanged. The preceding entry records their last run.
+External dependencies remain trusted. The comparison with the signed
+Gaussian reference on the retained scales remains open.

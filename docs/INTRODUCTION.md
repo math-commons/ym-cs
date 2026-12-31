@@ -4,6 +4,12 @@ We construct continuum correlations in a three-dimensional SU(2) gauge theory at
 
 **On a fixed rectangular three-torus**, the normalized partition function converges to a strictly positive number. The six renormalized fields corresponding to $\mathrm{tr}(B_i B_j)$, with $B_i=\tfrac12\epsilon_{ijk}F_{jk}$, have unique continuum correlations for every finite product at distinct physical points.
 
+**Why believe this is Yang–Mills–Chern–Simons theory?** The determinant produces a Chern–Simons phase on [smooth background fields](#lattice-weight-and-the-meaning-of-the-level). Convergence alone leaves a physical question open. Can we still detect the effect of that phase once we integrate over fluctuating gauge fields and remove the lattice cutoff?
+
+We chose a [parity-odd correlation of two local fields](#a-parity-odd-continuum-observable) because reflection symmetry forces it to vanish in pure Yang–Mills at every positive coupling. On sufficiently small cubic tori, we prove that the full normalized gauge integral gives a nonzero continuum correlation at levels $k=1$ and $k=-1$ for the short separations specified below. Its imaginary part has opposite signs at the two levels, and its leading short-distance coefficient agrees exactly with the [perturbative prediction for YM–CS](continuum/MATCHING.md).
+
+The agreement gives strong quantitative evidence that the Chern–Simons term survives removal of the regulator with the predicted level-one normalization. The leading coefficient tests the quadratic part of the Chern–Simons term. To probe the non-Abelian interaction independently, we need a further observable or a controlled correction beyond tree level.
+
 **On sufficiently small cubic tori**, we also obtain subsequential limits for correlations of thin Wilson squares. Each square has a **fixed positive physical side length** in the continuum limit. For a sufficiently small square and its time translate at the same position, the connected correlation is strictly positive and decreases strictly up to half a period. A fixed nonzero spatial momentum also detects time dependence. Different subsequences could still give different correlations.
 
 **In the large-volume limit**, we determine the bulk pressure. Infinite-volume field correlations and a nontrivial vacuum mass gap remain open. The [claims report](../REPORT.md) gives the precise hypotheses.
@@ -82,6 +88,22 @@ $$
 Both expectations use the same $k$ and spacing. The subtraction uses the nearest lattice realization of the **reference cube** even when the measured torus is much larger. This keeps one convention across volumes and preserves the volume dependence of the one-point functions. For the partition function one likewise subtracts the reference log density times the observed volume from $\log Z_k$. In the [Lean definitions](../Lean/Regulator/TorusLimit.lean#L33), `g₂` denotes $g_3^2$.
 
 [`fixed_torus_limit`](../Lean/Observables/FixedTorusConstruction.lean) and the [uniqueness theorem](../Lean/Observables/FixedTorusFields.lean) say that any lattice sites approaching $x\ne y$ modulo the periods give the same answer. The periods themselves may approach $L$ through arbitrary admissible meshes. The result is continuous and the convergence is uniform on compact separated families. Taking $x=y$ would require additional control of contact terms.
+
+## A parity-odd continuum observable
+
+Take the cube of side $L$ for both measurement and reference subtraction. Put the $00$ field at time $d/2$ and the $01$ field at time $-d/2$ modulo $L$, at the same spatial position. The shear $01$ has zero mean. The resulting connected correlation is purely imaginary and changes sign under $k\mapsto-k$. For $k=0$ this forces zero at every positive coupling. For $k=\pm1$ the [continuum theorem](continuum/PhysicalParity.lean) gives
+$$
+ \lim_{u\to\infty}d_u^5\langle Q_{00}(d_u/2)Q_{01}(-d_u/2)\rangle_k
+   =-\frac{3i k g_3^2}{32\pi^3},
+ \qquad d_u=\frac{L}{8v\ell^u}.
+$$
+Fix $g_3^2>0$. The proof chooses an odd block size $\ell\ge32$. Take $L$ sufficiently small, then take the integer $v$ sufficiently large, and hold both fixed. The mesh has already been removed at each $d_u>0$. The [bare integral check](continuum/BareRatioCheck.lean) spells out this order of limits.
+
+The [proof](continuum/PARITY-PROOF.md) keeps the determinant phase and the partition function in the multiscale comparison. Three Gaussian covariances connect the quadratic phase to the two clovers. Each covariance has a zero sum in microscopic curl coordinates. Subtracting a constant using that identity makes the error summable over all three scale indices. The centered calculation then gives the [Wilson slope and two Fourier integrals](continuum/ODD-COEFFICIENT.md). The result agrees with the tree-level prediction.
+
+**What does this test measure?** Linearizing the continuum theory gives three free Maxwell–Chern–Simons fields, one for each color. Their gauge transformations are Abelian. Replacing the curvature in each clover by its linear part gives the same leading coefficient. The factor of three counts colors, and the calculation at this order does not probe the SU(2) structure constants.
+
+The lattice density has [exact local SU(2) gauge invariance](../Lean/Regulator/GaugeLattice.lean#L164-L173). In a local SU(2) Chern–Simons term, this symmetry fixes the coefficient of the cubic term relative to the quadratic one. In our Hermitian convention the relative factor is $2i/3$, as the [smooth-background calculation](continuum/LEVEL.md#the-two-terms-that-survive) explains. Lean proves the value of the correlation in the full gauge integral. Inferring the cubic term assumes that the continuum response comes from a local SU(2) Chern–Simons term in the effective action. Establishing that effective action remains open.
 
 ## The free curvature estimate
 

@@ -9,6 +9,22 @@ The library keeps the original flat module names. For example, use `import Fixed
 ## Continuum fields and limits
 
 * [Why one heavy Wilson fermion counts as one level](continuum/LEVEL.md) (smooth-background paper argument)
+* [A parity-odd continuum pair on small fixed cubes](continuum/PARITY-PROOF.md) (paper proof and guide to the formalization)
+* [Audit of signed inputs and a second Gaussian derivation](continuum/PARITY-AUDIT.md) and [direct check against the bare level-one integral](continuum/BareRatioCheck.lean)
+* [The complex coefficient for the normalized continuum correlation](continuum/PhysicalParity.lean) and [strict signs](continuum/ContinuumParity.lean)
+* [Detecting the signed level with two clovers](continuum/PARITY.md)
+* [Perturbative matching of the Gaussian Wilson response](continuum/MATCHING.md)
+* [Reduction of the interacting comparison to one Gaussian remainder](continuum/FIELD-MATCHING.md)
+* [The fixed-cube matching criterion](../Lean/Observables/ParityScalarTarget.lean) (library theorem)
+* [Wilson slope and centered line integrals](continuum/ODD-COEFFICIENT.md) with separate numerical checks
+* [Joint limit of the centered model](continuum/CenteredValue.lean) and [full coefficient at levels 0 and ±1](continuum/ContinuumSignature.lean)
+* [Curl covariance estimates and the Gaussian remainder](continuum/GAUSSIAN-TAIL.md)
+* [Partition of the actual remainder given four Wick identities](continuum/WickPartition.lean) (checked Lean example)
+* [Summing the three scale labels under geometric bounds](../Lean/Observables/ParityScalarSum.lean) (library theorem)
+* [Master plan for the level-one parity test](continuum/PARITY-MASTER-PLAN.md) (historical plan)
+* [The interacting remainder and the Wilson phase in the clover test](continuum/CLUSTER-REMAINDER.md)
+* [Propagating the connected clover field through the interacting integral](continuum/PROPAGATION.md)
+* [The first coarse integral when the separation also shrinks](continuum/FIRST-COARSE-LIMIT.md) (checked Lean example)
 * [The fixed-torus continuum construction](continuum/FIXED-TORUS.md)
 * [Osterwalder–Schrader axioms and the scope of reconstruction](OS-AXIOMS.md)
 * [Removing the time period at fixed spatial size](continuum/CYLINDER.md)

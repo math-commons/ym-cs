@@ -12,7 +12,7 @@ make docs
 
 The inventory checks [source hashes](../proofs.sha256), case-insensitive module uniqueness, local import closure, acyclicity and reachability from [YMCS.lean](../YMCS.lean). It also screens the proof sources for placeholders and unexpected commands. The screen is a preliminary check. The Lean checks below examine the compiled declarations.
 
-The Python tests exercise finite path, transfer, scaling and reflection conventions. They give no estimate of the interacting partition function. The documentation check resolves local links, including Lean line references.
+The Python tests exercise finite path, transfer, scaling and reflection conventions. They also compare Gaussian matrix traces with exact conditional integration through a sequence of rectangular maps and test the geometric bounds for omitted labels, including equality at a band endpoint. They give no estimate of the interacting partition function. The documentation check resolves local links, including Lean line references.
 
 ## Pinned dependencies
 
@@ -51,7 +51,7 @@ YM_DIR := /path/to/OpenAI-YM-20261104/lean
 LEAN := /path/to/lean-4.32.0/bin/lean
 ```
 
-The [driver](../tools/build.py) uses flat module names and compiles each module in a scratch directory. It supplies its own `LEAN_PATH` containing `.build/objects` and the external Lake library directories. The toolchain version, the two Git revisions, the availability of 251 direct library imports and possible module name collisions are checked before compiling. External libraries are trusted dependencies. A matching Git revision alone does not verify locally modified sources or the content of external build products.
+The [driver](../tools/build.py) uses flat module names and compiles each module in a scratch directory. It supplies its own `LEAN_PATH` containing `.build/objects` and the external Lake library directories. The toolchain version, the two Git revisions, the availability of all direct library imports and possible module name collisions are checked before compiling. External libraries are trusted dependencies. A matching Git revision alone does not verify locally modified sources or the content of external build products.
 
 ## Choosing a check
 
@@ -74,6 +74,12 @@ The [axiom audit](../tools/AuditLibrary.lean) permits only `propext`, `Classical
 The [kernel driver](../tools/ReplayLibrary.lean) uses `Lean.Environment.replay` on batches of up to 128 modules. Some sibling modules independently generate the same equation theorem. The driver compares name, type, universe parameters and mutual block metadata using Lean's replay compatibility rules. It replays the additional proof under a fresh name. Incompatible duplicates and duplicate non-theorems fail. The driver follows Lean replay's exclusion of unsafe and partial code.
 
 A batch has access to earlier project declarations, including ones outside a given module's own import closure. The separate `LeanChecker.replayFromImports` tests check a module in its own import context. Neither form of replay reruns the source elaborator or verifies the physical interpretation of the statement.
+
+## Fixed-cube comparison example
+
+`make matching-example` builds the library, then uses the [matching driver](../tools/matching.py) to compile all 85 standalone Lean files in `docs/continuum` in a fresh temporary directory under `.build`. The driver checks the file list, rejects library name collisions, treats warnings as errors, verifies all 196 named axiom reports and runs LeanChecker separately on each module. The temporary object files are discarded. Logs remain in `.build/logs`. For the final statements see [PhysicalParity](continuum/PhysicalParity.lean) and [BareRatioCheck](continuum/BareRatioCheck.lean). The [proof guide](continuum/PARITY-PROOF.md#verification-boundary) and [verification record](continuum/MATCHING-VERIFICATION.md) distinguish these checks from the library checks.
+
+`make parity-coefficient` compiles the [Gaussian numerical check](../Tests/Finite/check_parity_coefficient.cpp) with a C++17 compiler and runs the finite Fourier sums and [mesh-limit comparison](continuum/ODD-COEFFICIENT.md). This optional target is separate from `make test`.
 
 ## Reproduction and troubleshooting
 
