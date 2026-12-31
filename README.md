@@ -35,7 +35,7 @@ make kernel
 make matching-example
 ```
 
-The last target compiles and replays the 85 standalone modules for the [continuum parity theorem](docs/continuum/PhysicalParity.lean). These are separate from the library counts below. See [matching verification](docs/continuum/MATCHING-VERIFICATION.md).
+The first three targets check the library. The last compiles and individually replays the 85 standalone modules for the [continuum parity theorem](docs/continuum/PhysicalParity.lean), which are separate from the library counts below. [All four checks passed on the combined tree](docs/continuum/MATCHING-VERIFICATION.md#combined-tree) with partial cache reuse. An independent cold build would be welcome.
 
 ## Library map
 

@@ -1,16 +1,46 @@
-# Verification of the matching branch
+# Verification of the continuum parity theorem
 
-## How the verification records apply to this tree
+## Combined tree
 
-The revision IDs below identify development snapshots. The published tree combines the parity snapshot `feffb65` with the [fixed-torus reflection positivity theorem](../../Lean/Observables/FixedTorusOS.lean) from [PR #2](https://github.com/math-commons/ym-cs/pull/2). The combined library has 13,158 proof modules plus the root. The root imports `FixedTorusOS` and [the result checks](../../Tests/Results.lean) include `correlation_os`. The individual parity proofs and [standalone source manifest](matching.sha256) are unchanged.
+**All four Lean checks passed on 31 December 2026** at [`1fe2be4`](https://github.com/mrdouglasny/ym-cs/tree/1fe2be4294d99a9ed2d5ab06462ba667cb727e4c). This revision combines the parity work with the [fixed-torus reflection positivity theorem](../../Lean/Observables/FixedTorusOS.lean) from [PR #2](https://github.com/math-commons/ym-cs/pull/2). The [root](../../YMCS.lean) imports `FixedTorusOS`, and [the result checks](../../Tests/Results.lean) include `correlation_os`.
 
-The audit and replay counts below apply to the parity snapshot. [The earlier verification record](../verification.txt) covers the separate reflection positivity change. To check the combined tree, use the [build guide](../BUILD.md) and include `make matching-example` for the standalone theorems.
+| Target | Coverage of the combined tree |
+| --- | --- |
+| `make check` | 13,158 proof modules plus the root. All 887 named axiom reports passed, all 1,360 extension signatures matched and LeanChecker replayed 1,217 selected modules from their imports. |
+| `make audit` | The audit checked 117,867 constant records, including 86,288 theorem records. Only `propext`, `Classical.choice` and `Quot.sound` were permitted. |
+| `make kernel` | The kernel replayed 13,159 modules in batches, starting from the external imports. The 117,867 records include 74 repeated theorem records replayed under fresh names. |
+| `make matching-example` | The [driver](../../tools/matching.py) compiled all 85 standalone modules from source in a fresh temporary directory, verified 196 named axiom reports and replayed each module from its own imports. |
 
-## Parity snapshot
+**Scope.** Both library checks excluded 204 generated `_unsafe_rec` helpers. The audit identified every one as partial with `unsafe=false`. The 85 standalone modules in this directory are outside the root, library audit and batch kernel replay. The fourth target covers them separately. In particular, [`fixed_cube_coefficient`](ContinuumSignature.lean#L47), [`physical_signature`](PhysicalParity.lean#L27) and [`bare_ratio_check`](BareRatioCheck.lean#L18) each replayed successfully and reported only the three axioms above.
+
+### Reproducing the combined run
+
+The run used Lean 4.32.0 on arm64 macOS with the [pinned dependencies](../BUILD.md#pinned-dependencies). It took about 86 minutes with six build jobs. The build driver validated and reused 12,413 objects from an earlier local checkout and compiled 746 modules, including the root. **Independent reproduction from a clean checkout on a second machine remains outstanding.**
+
+After following the [build guide](../BUILD.md), run these commands from the project root. For a cold project build start with no YM–CS objects. Adjust `JOBS` to the available memory.
+
+```sh
+make inventory
+shasum -a 256 -c docs/continuum/matching.sha256
+make JOBS=6 check audit kernel matching-example
+```
+
+The [library manifest](../../proofs.sha256) covers all 13,319 Lean sources in the library, root and tests. The [matching manifest](matching.sha256) covers all 85 standalone sources, both drivers and the toolchain pin. All entries matched. Their SHA-256 digests at the tested revision are
+
+```text
+6fa837127ab12fc36eaeae8f4b482dbbd0df53531a3149b7fa391c1af3f73078  proofs.sha256
+a56ff263c15f54bd9abd41ed740ba92291d39cdae98ef2aac1e437daa3138c0c  docs/continuum/matching.sha256
+```
+
+For individual replay of **every** library proof module in a single run, use `make replay`. The combined run used the selection in `make check` and the full batch replay in `make kernel`.
+
+## Earlier development snapshots
+
+The remaining sections describe the parity work before integration with PR #2. The short revision IDs identify development snapshots. Their counts are historical and overlap with the combined run above. The [earlier verification record](../verification.txt) also covers the separate reflection positivity change.
 
 Local checks on 31 December 2026 for `proof/parity-common-source`. Library revision `90da1e2` descends from `41a4061`. The [build guide](../BUILD.md) pins Lean 4.32.0, OpenAI-YM and Mathlib. The [first release and handoff records](../verification.txt) have their own counts.
 
-## Library
+### Library
 
 The SHA-256 digest of [proofs.sha256](../../proofs.sha256) is `f6848170b30943c7fa5e2b160d320ca525e5a544248a3930ac8b8c97a556a8d3`.
 
@@ -25,7 +55,7 @@ The SHA-256 digest of [proofs.sha256](../../proofs.sha256) is `f6848170b30943c7f
 
 The incremental build reused the prior library objects. All 13,145 previous proof modules retained their complete fingerprints and object digests. The only changed existing object was the root. For the parity proof we verified all 13,158 cached objects and repeated `make audit kernel` with the same audit and kernel counts. The library sources and manifest are unchanged from `90da1e2` to `adfd493`. No cold rebuild of the library was performed.
 
-## Individual LeanChecker coverage
+### Individual LeanChecker coverage
 
 For each local proof module, we checked for a successful replay from its imports with identical final source and dependency fingerprints and identical compiled object digests. The comparison also required every transitive local import to match. Only the first qualifying replay for each module contributes to the last column.
 
@@ -40,7 +70,7 @@ For each local proof module, we checked for a successful replay from its imports
 
 The last run used a temporary copy of the check driver with its replay selection limited to the new modules. It ran the full named and signature checks. No single individual replay run covered the entire final tree. Use `make replay` to reproduce that coverage in one run. The root was built and included in batch kernel replay.
 
-## Standalone matching modules
+### Standalone matching modules
 
 The [continuum theorem](PhysicalParity.lean) and the [level-one integral](BareRatioCheck.lean) are at proof revision `adfd493747b7aece5553ca3f7f14d73156d8313c`. The 85 files are checked separately from the library inventory, root and batch audit. The earlier run at `6b60627` covered only seven modules and 39 named reports. The [paper proof](PARITY-PROOF.md#verification-boundary) and [source audit](PARITY-AUDIT.md) identify the later results that discharge the hypotheses of that reduction.
 
@@ -55,7 +85,7 @@ The [continuum theorem](PhysicalParity.lean) and the [level-one integral](BareRa
 | Level-one determinant ratio | [BareRatioCheck](BareRatioCheck.lean) | 1 | 1 |
 | **Total** | | **85** | **196** |
 
-### Reproducing the proof checks
+#### Reproducing the proof checks
 
 The [source manifest](matching.sha256) includes all 85 standalone modules, both Python drivers and the pinned toolchain. Its SHA-256 digest is `a56ff263c15f54bd9abd41ed740ba92291d39cdae98ef2aac1e437daa3138c0c`. From the project root, in the [build environment](../BUILD.md), run
 
@@ -66,7 +96,7 @@ make matching-example
 
 The driver checks that its module list equals the set of standalone files and that no name shadows a library object. It compiles the files from source in an empty temporary object directory with warnings treated as errors. [The axiom checker](../../tools/build.py) matches every printed name to its source request in order, rejects unexpected axioms and requires at least one report per file. Each standalone module is then replayed separately with `LeanChecker.replayFromImports`. The driver checks that all source hashes are unchanged when it finishes.
 
-### Recorded compilation and replay results
+#### Recorded compilation and replay results
 
 Both runs finished with exit status zero. In each case the names and order of all replay records matched the source list, and every individual replay log contained its expected success line.
 
@@ -86,7 +116,7 @@ The `adfd493` run compiled all 85 files from an isolated copy of the committed s
 
 During development, a temporary file named `InverseEntries` collided with a library module. That trial was stopped and excluded. The implementation is now [DiracEntryDecay](DiracEntryDecay.lean). The final runs check the names before compiling and use no scratch objects.
 
-## Finite checks
+### Finite checks
 
 At `34089e2`, `make test` passed all 57 earlier Python tests, geometry checks for 5,192 oriented words and 53,517 strip placements, and all five [Gaussian tests](../../Tests/Finite/check_gaussian_tail.py). This revision adds one regression to the tests at `adfd493`. All Lean files and their build drivers are unchanged.
 

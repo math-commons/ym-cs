@@ -190,13 +190,11 @@ The next analytical task is to bound that one-link change on scales where the fi
 
 ## 5. Verification
 
-### Matching branch checked on 31 December 2026
+### Combined tree checked on 31 December 2026
 
-The [verification records](docs/continuum/MATCHING-VERIFICATION.md) refer to the development snapshots tested before integration with the separate fixed-torus OS result. The combined library contains 13,158 proof modules plus the root.
+The [combined verification run](docs/continuum/MATCHING-VERIFICATION.md#combined-tree) at [`1fe2be4`](https://github.com/mrdouglasny/ym-cs/tree/1fe2be4294d99a9ed2d5ab06462ba667cb727e4c) passed `make check`, `make audit`, `make kernel` and `make matching-example` with Lean 4.32.0. The incremental build reused 12,413 objects and compiled 746 modules. The audit and batch kernel replay covered 13,158 proof modules and the root, excluding 204 generated partial recursion helpers. All 887 named reports and 1,360 extension signatures passed. LeanChecker replayed 1,217 selected library modules individually.
 
-The parity library at `90da1e2` contains **13,157 proof modules and the root**. The incremental Lean 4.32.0 build, whole-library axiom audit and batch kernel replay passed. The audit found only `propext`, `Classical.choice` and `Quot.sound`. All 886 named axiom checks passed and all 1,360 signature outputs matched. The [verification record](docs/continuum/MATCHING-VERIFICATION.md) details the 204 generated helpers excluded from both library checks and individual replay coverage.
-
-The exact parity coefficient is proved in **85 standalone modules** at `adfd493`. The `make matching-example` driver compiled them from an isolated copy of the committed sources against the same library. LeanChecker replayed every one of the 85 modules from its imports. All **196 named axiom reports** list only the three standard axioms. [PhysicalParity](docs/continuum/PhysicalParity.lean) gives the continuum correlation and [ContinuumSignature](docs/continuum/ContinuumSignature.lean) includes both signs. [BareRatioCheck](docs/continuum/BareRatioCheck.lean) proves the corresponding statement for the lattice determinant integral with its actual normalization. The [proof guide](docs/continuum/PARITY-PROOF.md#verification-boundary) identifies the proofs of their inputs.
+The **85 standalone modules** proving the coefficient are separate from the library. The matching driver compiled and replayed each from its imports. All 196 reports listed only `propext`, `Classical.choice` and `Quot.sound`. For review, start with the [normalized lattice integral](docs/continuum/BareRatioCheck.lean#L18), the [continuum observable](docs/continuum/PhysicalParity.lean#L27) and the [joint sign and coefficient theorem](docs/continuum/ContinuumSignature.lean#L47). The [proof guide](docs/continuum/PARITY-PROOF.md#verification-boundary) traces their inputs. An independent cold build of the combined tree remains open.
 
 ### Earlier verification
 
