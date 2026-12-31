@@ -16,6 +16,16 @@ The connected part $G-1$ is positive even at half a period. In each joint limit,
 
 **The bulk pressure has a unique infinite-volume limit.** The pressure result holds at every integer level. With fixed spatial periods and nonnegative level, we also construct infinite-time correlations of the local fields. Their spectral bound can depend on the spatial periods.
 
+**The full normalized theory has a nonzero parity-odd continuum correlation.** Write $g=g_3^2>0$ and let $P_k(d)$ be the imaginary part of $\langle Q_{00}(d/2)Q_{01}(-d/2)\rangle_k$ at one spatial position, with time in direction 2. The shear mean vanishes, so the pair is connected. Use the measured cube for the reference subtraction. There is an odd block size $\ell\ge32$ such that for each sufficiently small fixed side $L>0$ and each sufficiently large fixed integer $v$, the [Lean theorem](docs/continuum/PhysicalParity.lean) gives
+
+$$
+ d_u=\frac{L}{8v\ell^u},\qquad
+ \lim_{u\to\infty} d_u^5 P_k(d_u)=-\frac{3kg}{32\pi^3},
+ \qquad k=-1,0,1 .
+$$
+
+Take the mesh limit at each positive separation first. The [strict-sign theorem](docs/continuum/ContinuumParity.lean) already distinguishes level one from pure YM3 at **every** positive coupling of the comparison theory. The distinction holds at a fixed physical separation once $u$ is large enough. The proof controls the complex determinant and the normalization of the gauge integral. A quadratic parity-odd model can produce the same leading coefficient. Testing interaction beyond this quadratic prediction requires a different observable or a controlled correction.
+
 **Infinite-volume field correlations and a nontrivial vacuum mass gap remain open.** On a small torus the Wilson result puts positive weight in a bounded interval of nonzero energy differences. It allows other weight arbitrarily close to zero. Section 3 gives sufficient estimates for a gap in the infinite-volume local-field theory.
 
 [Introduction and conventions](docs/INTRODUCTION.md) · [Named Lean statements](Tests/Results.lean) · [Proof guide](docs/INDEX.md) · [Verification record](docs/verification.txt)
@@ -25,6 +35,8 @@ The connected part $G-1$ is positive even at half a period. In each joint limit,
 **Fixed torus.** For every $g_3^2>0$ (written `g₂` in Lean), every $k\in\mathbb Z$ and every reference length $R>0$, [`fixed_torus_limit`](Lean/Observables/FixedTorusConstruction.lean) proves [`FixedTorusLimit`](Lean/Regulator/TorusLimit.lean#L185). This includes a positive finite trace, a continuous strictly positive real limit of the reference-normalized partition function, and continuous correlations of any finite list of the six labels at distinct physical points. At spacing $a$ we subtract each field's mean on a reference cube and multiply the difference by $a^{-3}$. We normalize the partition function by subtracting the reference log density times the observed volume from $\log Z$. The [field theorem](Lean/Observables/FixedTorusFields.lean) gives uniqueness and compact uniformity. Meshes, periods and marked positions may vary, including through periodic seams. Coincident products and arbitrary local operators lie outside the theorem.
 
 **Reflection positivity.** At every integer level, [`correlation_os`](Lean/Observables/FixedTorusOS.lean#L10-L12) proves reflection positivity for these continuum correlations on separated products in the open positive half-period. The [axiom guide](docs/OS-AXIOMS.md) explains the time-reflection signs and what remains open on $\mathbb R^3$.
+
+**Leading parity-odd response.** The [mixed pair](docs/continuum/PARITY.md) is purely imaginary and odd under level reversal. Its nonzero value forces positive $00$ and $01$ autocorrelations. [Grid.fixed_cube_target](Lean/Observables/ParityScalarTarget.lean) chooses the cube and comparison controls before any tolerance. It bounds the difference between the continuum pair scaled by $d^5$ and the centered model up to a specified Gaussian remainder. The [proof](docs/continuum/PARITY-PROOF.md) expresses this remainder as a sum of triangles with three scale labels. A cancellation for each curl covariance makes the absolute sum tend to zero, uniformly in the allowed histories. The [strict Gaussian margin](Lean/Observables/ParitySurvival.lean) then gives the sign. The [evaluation](docs/continuum/ODD-COEFFICIENT.md) uses a [scale argument for the Wilson determinant](docs/continuum/WilsonSlopeValue.lean) and [two limiting Fourier sums](docs/continuum/CenteredSums.lean). The [source audit](docs/continuum/PARITY-AUDIT.md) traces the signed estimate and the Gaussian integrals to their definitions.
 
 **Infinite time.** At unit coupling, reference length one and nonnegative integer level, each pair of fixed spatial periods $X,Y>0$ gives an [infinite-cylinder theory](Lean/Observables/CylinderTheory.lean). The clover products generate a common strongly continuous Euclidean time evolution with a positive lower bound on excitation energies. This bound can deteriorate as $X,Y$ grow. The orthogonal complement of the stationary states could also be zero. [The joint refinement result](docs/continuum/SIMULTANEOUS.md) specifies which simultaneous time and mesh limits are covered.
 
@@ -174,8 +186,21 @@ The next analytical task is to bound that one-link change on scales where the fi
 2. **Vacuum excitation.** Prove a strictly positive contribution to the infinite-volume clover criterion at the same level. The Wilson result uses different observables and fixed small volumes.
 3. **Wilson correlations.** Establish uniqueness across refinement sequences, prove or quantify the midpoint identity in Section 2 and determine an absolute single-loop normalization. Extending the construction to larger tori will require estimates uniform in the physical period.
 4. **Regulator comparison.** Identify the finite weights, observables and counterterms on both sides and bound the difference. No identification with a different regulator is used here.
+5. **Beyond leading order.** Determine a correction or a correlation that distinguishes the theory from the quadratic model. Extension to arbitrary short-distance sequences, larger periods or higher levels would require additional estimates. The [proved coefficient](docs/continuum/ContinuumSignature.lean) uses one family of separations on small fixed cubes at $k=0,\pm1$.
 
 ## 5. Verification
+
+### Matching branch checked on 31 December 2026
+
+The [verification records](docs/continuum/MATCHING-VERIFICATION.md) refer to the development snapshots tested before integration with the separate fixed-torus OS result. The combined library contains 13,158 proof modules plus the root.
+
+The parity library at `90da1e2` contains **13,157 proof modules and the root**. The incremental Lean 4.32.0 build, whole-library axiom audit and batch kernel replay passed. The audit found only `propext`, `Classical.choice` and `Quot.sound`. All 886 named axiom checks passed and all 1,360 signature outputs matched. The [verification record](docs/continuum/MATCHING-VERIFICATION.md) details the 204 generated helpers excluded from both library checks and individual replay coverage.
+
+The exact parity coefficient is proved in **85 standalone modules** at `adfd493`. The `make matching-example` driver compiled them from an isolated copy of the committed sources against the same library. LeanChecker replayed every one of the 85 modules from its imports. All **196 named axiom reports** list only the three standard axioms. [PhysicalParity](docs/continuum/PhysicalParity.lean) gives the continuum correlation and [ContinuumSignature](docs/continuum/ContinuumSignature.lean) includes both signs. [BareRatioCheck](docs/continuum/BareRatioCheck.lean) proves the corresponding statement for the lattice determinant integral with its actual normalization. The [proof guide](docs/continuum/PARITY-PROOF.md#verification-boundary) identifies the proofs of their inputs.
+
+### Earlier verification
+
+The [parity extension](docs/continuum/PARITY.md#verification) at the handoff commit `41a4061` added 399 proof modules. The axiom audit and batch kernel replay passed on all 12,667 modules including the root. The [verification record](docs/verification.txt) lists the independent rebuild and 725 isolated replays. The counts below refer to the first release.
 
 The first release contains **12,267 proof modules** and the root module [YMCS.lean](YMCS.lean). The [Lean 4.32.0 build](docs/BUILD.md), axiom audit and batch kernel replay passed for the full library.
 
@@ -184,4 +209,4 @@ The first release contains **12,267 proof modules** and the root module [YMCS.le
 * **Build coverage.** We recompiled 326 proof modules and the root, reusing 11,941 cached prerequisites. LeanChecker also replayed each of those 326 modules using its own imports. A separate [rebuild of selected Wilson modules and the root](docs/verification.txt) reproduced every file it compiled byte for byte.
 * **Regression tests.** All 158 original continuum scripts passed, including 79 separate replays and 4,255 axiom reports. All 57 Python tests passed. The geometry checks covered 5,192 oriented square words at both reflection parities and 53,517 strip placements.
 
-A full build without cached objects and isolated replay of every module remain unchecked. The formal results concern the stated regulator and hypotheses. The smooth-background level calculation, the larger-square extension and the spatial mean-square test remain paper arguments.
+The first release checks used cached prerequisites and selected isolated replays. The formal results concern the stated regulator and hypotheses. The smooth-background level calculation, the larger-square extension and the spatial mean-square test remain paper arguments.

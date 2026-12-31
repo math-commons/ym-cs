@@ -4,6 +4,8 @@ We construct continuum correlations in a three-dimensional SU(2) gauge theory at
 
 **On a fixed rectangular three-torus**, the normalized partition function converges to a strictly positive number. The six renormalized fields corresponding to $\mathrm{tr}(B_i B_j)$, with $B_i=\tfrac12\epsilon_{ijk}F_{jk}$, have unique continuum correlations for every finite product at distinct physical points.
 
+**The sign of the level survives the continuum limit.** At a fixed small volume we can distinguish $k=1$ from $k=-1$ and from pure Yang–Mills by a separated pair of local fields. We [compute the coefficient](#a-parity-odd-continuum-observable) in the normalized gauge integral.
+
 **On sufficiently small cubic tori**, we also obtain subsequential limits for correlations of thin Wilson squares. Each square has a **fixed positive physical side length** in the continuum limit. For a sufficiently small square and its time translate at the same position, the connected correlation is strictly positive and decreases strictly up to half a period. A fixed nonzero spatial momentum also detects time dependence. Different subsequences could still give different correlations.
 
 **In the large-volume limit**, we determine the bulk pressure. Infinite-volume field correlations and a nontrivial vacuum mass gap remain open. The [claims report](../REPORT.md) gives the precise hypotheses.
@@ -82,6 +84,18 @@ $$
 Both expectations use the same $k$ and spacing. The subtraction uses the nearest lattice realization of the **reference cube** even when the measured torus is much larger. This keeps one convention across volumes and preserves the volume dependence of the one-point functions. For the partition function one likewise subtracts the reference log density times the observed volume from $\log Z_k$. In the [Lean definitions](../Lean/Regulator/TorusLimit.lean#L33), `g₂` denotes $g_3^2$.
 
 [`fixed_torus_limit`](../Lean/Observables/FixedTorusConstruction.lean) and the [uniqueness theorem](../Lean/Observables/FixedTorusFields.lean) say that any lattice sites approaching $x\ne y$ modulo the periods give the same answer. The periods themselves may approach $L$ through arbitrary admissible meshes. The result is continuous and the convergence is uniform on compact separated families. Taking $x=y$ would require additional control of contact terms.
+
+## A parity-odd continuum observable
+
+Take the cube of side $L$ for both measurement and reference subtraction. Put the $00$ field at time $d/2$ and the $01$ field at time $-d/2$ modulo $L$, at the same spatial position. The shear $01$ has zero mean. The resulting connected correlation is purely imaginary and changes sign under $k\mapsto-k$. For $k=0$ this forces zero at every positive coupling. For $k=\pm1$ the [continuum theorem](continuum/PhysicalParity.lean) gives
+$$
+ \lim_{u\to\infty}d_u^5\langle Q_{00}(d_u/2)Q_{01}(-d_u/2)\rangle_k
+   =-\frac{3i k g_3^2}{32\pi^3},
+ \qquad d_u=\frac{L}{8v\ell^u}.
+$$
+Fix $g_3^2>0$. The proof chooses an odd block size $\ell\ge32$. Take $L$ sufficiently small, then take the integer $v$ sufficiently large, and hold both fixed. The mesh has already been removed at each $d_u>0$. The [bare integral check](continuum/BareRatioCheck.lean) spells out this order of limits.
+
+The [proof](continuum/PARITY-PROOF.md) keeps the determinant phase and the partition function in the multiscale comparison. Three Gaussian covariances connect the quadratic phase to the two clovers. Each covariance has a zero sum in microscopic curl coordinates. Subtracting a constant using that identity makes the error summable over all three scale indices. The centered calculation then gives the [Wilson slope and two Fourier integrals](continuum/ODD-COEFFICIENT.md). This coefficient tests the leading parity-odd response. The same leading term is possible in a quadratic gauge theory, so it leaves the size of further interaction effects undetermined.
 
 ## The free curvature estimate
 
