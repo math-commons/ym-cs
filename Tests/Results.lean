@@ -4,6 +4,8 @@ import YMCS
 
 #check YMCS.Torus.fixed_torus_limit
 #print axioms YMCS.Torus.fixed_torus_limit
+#check YMCS.Torus.Continuum.correlation_os
+#print axioms YMCS.Torus.Continuum.correlation_os
 #check YMCS.Marked.InfiniteBox.Cylinder.cylinder_full
 #print axioms YMCS.Marked.InfiniteBox.Cylinder.cylinder_full
 #check YMCS.Marked.InfiniteBox.Cylinder.construct

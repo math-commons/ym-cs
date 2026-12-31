@@ -9,6 +9,7 @@ import CylTestPhysical
 import EarlyInputs
 import EntropyTwo
 import EvenCube
+import FixedTorusOS
 import HeatBath
 import IntervalCriterion
 import JointCommon
