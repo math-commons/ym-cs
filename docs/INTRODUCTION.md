@@ -4,7 +4,11 @@ We construct continuum correlations in a three-dimensional SU(2) gauge theory at
 
 **On a fixed rectangular three-torus**, the normalized partition function converges to a strictly positive number. The six renormalized fields corresponding to $\mathrm{tr}(B_i B_j)$, with $B_i=\tfrac12\epsilon_{ijk}F_{jk}$, have unique continuum correlations for every finite product at distinct physical points.
 
-**The sign of the level survives the continuum limit.** At a fixed small volume we can distinguish $k=1$ from $k=-1$ and from pure Yang–Mills by a separated pair of local fields. We [compute the coefficient](#a-parity-odd-continuum-observable) in the normalized gauge integral.
+**Why believe this is Yang–Mills–Chern–Simons theory?** The determinant produces a Chern–Simons phase on [smooth background fields](#lattice-weight-and-the-meaning-of-the-level). Convergence alone leaves a physical question open. Can we still detect the effect of that phase once we integrate over fluctuating gauge fields and remove the lattice cutoff?
+
+We chose a [parity-odd correlation of two local fields](#a-parity-odd-continuum-observable) because reflection symmetry forces it to vanish in pure Yang–Mills at every positive coupling. On sufficiently small cubic tori, we prove that the full normalized gauge integral gives a nonzero continuum correlation at levels $k=1$ and $k=-1$ for the short separations specified below. Its imaginary part has opposite signs at the two levels, and its leading short-distance coefficient agrees exactly with the [perturbative prediction for YM–CS](continuum/MATCHING.md).
+
+This quantitative agreement provides strong evidence that the construction realizes the intended continuum theory. A quadratic gauge theory can reproduce the same leading coefficient, so this test alone cannot establish non-Gaussianity.
 
 **On sufficiently small cubic tori**, we also obtain subsequential limits for correlations of thin Wilson squares. Each square has a **fixed positive physical side length** in the continuum limit. For a sufficiently small square and its time translate at the same position, the connected correlation is strictly positive and decreases strictly up to half a period. A fixed nonzero spatial momentum also detects time dependence. Different subsequences could still give different correlations.
 
