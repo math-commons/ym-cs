@@ -126,6 +126,8 @@ Both factors are nonnegative. Using the [same history](../Lean/Regulator/Recorde
 
 **At a time cut**, retain the fermion states. The [Wilson transfer calculation](../Lean/Regulator/LatticeTrace.lean) expresses the determinant using a trace over these states. Temporal gauge integration imposes Gauss’s law. For a reflected pair of half-histories the two amplitudes are adjoints, so gluing gives a squared norm. This is how the [positive finite trace](../Lean/Regulator/CellStrict.lean) and [reflection-positive clover products](../Lean/Continuum/CloverGram.lean) coexist with a complex link density.
 
+For the six curvature fields, this gives **Osterwalder–Schrader reflection positivity** at every integer level in the fixed-torus continuum limit. The reflection conjugates coefficients and changes the sign of each field with exactly one time index. For $g_3^2=R=1$ and $k\ge 0$, sending the time period to infinity at fixed spatial periods gives a Hilbert space and a strongly continuous contraction semigroup. The [axiom-by-axiom guide](OS-AXIOMS.md) explains what remains for reconstruction on $\mathbb R^3$, including the infinite-volume limit of field correlations, distributional bounds, covariance under all proper rotations and vacuum clustering.
+
 ## Thin Wilson squares
 
 First choose a sufficiently small side fraction $\alpha>0$, then a sufficiently small physical torus period $L>0$. Hold both fixed as the lattice is refined. With $N_n$ sites per direction, the lattice spacing is $a_n=L/N_n$ and each side of the square uses $\lfloor\alpha N_n\rfloor$ links. As $N_n$ grows, the physical side length satisfies

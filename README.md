@@ -3,6 +3,7 @@
 This repository formalizes a three-dimensional SU(2) lattice gauge theory in Lean. A heavy Wilson determinant supplies the complex weight at integer level $k$. We keep its phase throughout.
 
 * **Local fields.** At every integer level, the reference-normalized partition function and all separated products of six quadratic curvature fields have unique continuum limits on every fixed rectangular three-torus.
+* **[Osterwalder–Schrader axioms](docs/OS-AXIOMS.md).** Separated field products satisfy reflection positivity at every integer level on a fixed torus. For $g_3^2=R=1$ and $k\ge 0$, we reconstruct a Hilbert space and Euclidean time evolution at fixed spatial volume. The full axioms on $\mathbb R^3$ remain open.
 * **Wilson squares.** At every integer level, sufficiently small thin squares on sufficiently small cubic tori have nonzero, time-dependent connected autocorrelations. Each square retains a **fixed positive physical side length** in the continuum limit as the number of links per side grows. The [subsequential limits](Lean/Signal/WSignedCubes.lean) include a fixed nonzero Fourier mode and sharp spatial positions with separated projections. The sharp autocorrelation and the selected mode carry positive spectral weight in a common interval away from zero.
 * **Large volume.** The reference-subtracted bulk pressure has a unique large-volume limit. Infinite-volume field correlations and a nontrivial mass gap at a positive interacting level remain open.
 
