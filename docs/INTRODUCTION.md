@@ -8,7 +8,7 @@ We construct continuum correlations in a three-dimensional SU(2) gauge theory at
 
 We chose a [parity-odd correlation of two local fields](#a-parity-odd-continuum-observable) because reflection symmetry forces it to vanish in pure Yang–Mills at every positive coupling. On sufficiently small cubic tori, we prove that the full normalized gauge integral gives a nonzero continuum correlation at levels $k=1$ and $k=-1$ for the short separations specified below. Its imaginary part has opposite signs at the two levels, and its leading short-distance coefficient agrees exactly with the [perturbative prediction for YM–CS](continuum/MATCHING.md).
 
-This quantitative agreement provides strong evidence that the construction realizes the intended continuum theory. A quadratic gauge theory can reproduce the same leading coefficient, so this test alone cannot establish non-Gaussianity.
+The agreement gives strong quantitative evidence that the Chern–Simons term survives removal of the regulator with the predicted level-one normalization. The leading coefficient tests the quadratic part of the Chern–Simons term. To probe the non-Abelian interaction independently, we need a further observable or a controlled correction beyond tree level.
 
 **On sufficiently small cubic tori**, we also obtain subsequential limits for correlations of thin Wilson squares. Each square has a **fixed positive physical side length** in the continuum limit. For a sufficiently small square and its time translate at the same position, the connected correlation is strictly positive and decreases strictly up to half a period. A fixed nonzero spatial momentum also detects time dependence. Different subsequences could still give different correlations.
 
@@ -99,7 +99,11 @@ $$
 $$
 Fix $g_3^2>0$. The proof chooses an odd block size $\ell\ge32$. Take $L$ sufficiently small, then take the integer $v$ sufficiently large, and hold both fixed. The mesh has already been removed at each $d_u>0$. The [bare integral check](continuum/BareRatioCheck.lean) spells out this order of limits.
 
-The [proof](continuum/PARITY-PROOF.md) keeps the determinant phase and the partition function in the multiscale comparison. Three Gaussian covariances connect the quadratic phase to the two clovers. Each covariance has a zero sum in microscopic curl coordinates. Subtracting a constant using that identity makes the error summable over all three scale indices. The centered calculation then gives the [Wilson slope and two Fourier integrals](continuum/ODD-COEFFICIENT.md). This coefficient tests the leading parity-odd response. The same leading term is possible in a quadratic gauge theory, so it leaves the size of further interaction effects undetermined.
+The [proof](continuum/PARITY-PROOF.md) keeps the determinant phase and the partition function in the multiscale comparison. Three Gaussian covariances connect the quadratic phase to the two clovers. Each covariance has a zero sum in microscopic curl coordinates. Subtracting a constant using that identity makes the error summable over all three scale indices. The centered calculation then gives the [Wilson slope and two Fourier integrals](continuum/ODD-COEFFICIENT.md). The result agrees with the tree-level prediction.
+
+**What does this test measure?** Linearizing the continuum theory gives three free Maxwell–Chern–Simons fields, one for each color. Their gauge transformations are Abelian. Replacing the curvature in each clover by its linear part gives the same leading coefficient. The factor of three counts colors, and the calculation at this order does not probe the SU(2) structure constants.
+
+The lattice density has [exact local SU(2) gauge invariance](../Lean/Regulator/GaugeLattice.lean#L164-L173). In a local SU(2) Chern–Simons term, this symmetry fixes the coefficient of the cubic term relative to the quadratic one. In our Hermitian convention the relative factor is $2i/3$, as the [smooth-background calculation](continuum/LEVEL.md#the-two-terms-that-survive) explains. Lean proves the value of the correlation in the full gauge integral. Inferring the cubic term assumes that the continuum response comes from a local SU(2) Chern–Simons term in the effective action. Establishing that effective action remains open.
 
 ## The free curvature estimate
 

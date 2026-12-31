@@ -20,7 +20,7 @@ $$
 
 The mesh limit defining $C_k(d_u)$ is taken at each fixed $u$ before sending $u$ to infinity. In particular the level-one imaginary part is strictly negative at all sufficiently large $u$. The level-zero pair vanishes at every coupling, so even one of these fixed physical separations distinguishes the theories in this family of observables. The sign also implies strictly positive diagonal and shear autocorrelations by [reflection positivity](../../Lean/Observables/ParityClover.lean).
 
-A quadratic gauge theory with a parity-odd term can give the same coefficient. The assertion concerns the continuum limit of the **full normalized gauge integral**. It uses short distances in a fixed volume. It does not cover unrestricted approach to coincidence, arbitrary levels, removal of the spatial periods, a mass gap, or a distinct non-Gaussian correction beyond the leading parity-odd term.
+The theorem concerns the continuum limit of the **full normalized gauge integral**. Its leading coefficient agrees with the [tree-level prediction from three linearized Maxwell–Chern–Simons fields](../INTRODUCTION.md#a-parity-odd-continuum-observable). The coefficient does not test the cubic interaction independently. The proof applies at short distances along the stated sequences in a fixed volume. General sequences approaching coincidence, arbitrary levels, removal of the spatial periods and a mass gap remain open.
 
 ### Regulator and normalization
 

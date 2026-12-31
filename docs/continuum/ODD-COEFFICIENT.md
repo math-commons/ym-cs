@@ -17,7 +17,7 @@ $$
 
 **Verification.** The [continuum theorem](PhysicalParity.lean) proves this value for the normalized gauge integral. Its inputs include [signed matching](ContinuumParity.lean), [the degree integral](WilsonSlopeValue.lean) and the [centered calculation](CenteredValue.lean), all proved on the same branch. The [paper proof](PARITY-PROOF.md) connects these steps. This note gives the geometric and direct proofs of the degree integral, followed by the ordered and joint limits of the centered sums. The last section is an independent numerical check of Gaussian quantities only.
 
-This test measures the parity-odd part of the regulator at leading order. A quadratic parity-odd action can itself give a nonzero response. Distinguishing a genuinely interacting gauge field from its quadratic approximation requires further information, for instance a controlled correction beyond the quadratic prediction. Even a free gauge field can have nonzero connected correlations of composite clovers.
+At tree level the three color components contribute as three independent Maxwell–Chern–Simons fields with linearized gauge transformations. The coefficient counts the colors but does not probe the SU(2) structure constants. An [independent test of the non-Abelian interaction](../INTRODUCTION.md#a-parity-odd-continuum-observable) would require more information, such as a controlled correction beyond tree level. Even a free gauge field can have nonzero connected correlations of composite clovers.
 
 ## Normalization of the Wilson slope
 

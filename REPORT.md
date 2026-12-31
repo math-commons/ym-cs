@@ -24,7 +24,7 @@ $$
  \qquad k=-1,0,1 .
 $$
 
-Take the mesh limit at each positive separation first. The [strict-sign theorem](docs/continuum/ContinuumParity.lean) already distinguishes level one from pure YM3 at **every** positive coupling of the comparison theory. The distinction holds at a fixed physical separation once $u$ is large enough. The proof controls the complex determinant and the normalization of the gauge integral. A quadratic parity-odd model can produce the same leading coefficient. Testing interaction beyond this quadratic prediction requires a different observable or a controlled correction.
+Take the mesh limit at each positive separation first. The [strict-sign theorem](docs/continuum/ContinuumParity.lean) already distinguishes level one from pure YM3 at **every** positive coupling of the comparison theory. The distinction holds at a fixed physical separation once $u$ is large enough. The proof controls the complex determinant and the normalization of the gauge integral. This coefficient agrees with the tree-level prediction from three linearized Maxwell–Chern–Simons fields. [Local SU(2) gauge invariance](docs/INTRODUCTION.md#a-parity-odd-continuum-observable) ties the quadratic and cubic terms in a Chern–Simons action. The leading correlation does not test the cubic term independently.
 
 **Infinite-volume field correlations and a nontrivial vacuum mass gap remain open.** On a small torus the Wilson result puts positive weight in a bounded interval of nonzero energy differences. It allows other weight arbitrarily close to zero. Section 3 gives sufficient estimates for a gap in the infinite-volume local-field theory.
 
@@ -186,7 +186,7 @@ The next analytical task is to bound that one-link change on scales where the fi
 2. **Vacuum excitation.** Prove a strictly positive contribution to the infinite-volume clover criterion at the same level. The Wilson result uses different observables and fixed small volumes.
 3. **Wilson correlations.** Establish uniqueness across refinement sequences, prove or quantify the midpoint identity in Section 2 and determine an absolute single-loop normalization. Extending the construction to larger tori will require estimates uniform in the physical period.
 4. **Regulator comparison.** Identify the finite weights, observables and counterterms on both sides and bound the difference. No identification with a different regulator is used here.
-5. **Beyond leading order.** Determine a correction or a correlation that distinguishes the theory from the quadratic model. Extension to arbitrary short-distance sequences, larger periods or higher levels would require additional estimates. The [proved coefficient](docs/continuum/ContinuumSignature.lean) uses one family of separations on small fixed cubes at $k=0,\pm1$.
+5. **Beyond leading order.** Determine a correction or a correlation that probes the non-Abelian interaction independently of the tree-level prediction. Extension to arbitrary short-distance sequences, larger periods or higher levels would require additional estimates. The [proved coefficient](docs/continuum/ContinuumSignature.lean) uses one family of separations on small fixed cubes at $k=0,\pm1$.
 
 ## 5. Verification
 
