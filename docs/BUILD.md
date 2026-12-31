@@ -53,6 +53,10 @@ LEAN := /path/to/lean-4.32.0/bin/lean
 
 The [driver](../tools/build.py) uses flat module names and compiles each module in a scratch directory. It supplies its own `LEAN_PATH` containing `.build/objects` and the external Lake library directories. The toolchain version, the two Git revisions, the availability of all direct library imports and possible module name collisions are checked before compiling. External libraries are trusted dependencies. A matching Git revision alone does not verify locally modified sources or the content of external build products.
 
+## Planning a build
+
+The library contains 13,243 proof modules plus the root. See the [verification record](continuum/MATCHING-VERIFICATION.md) for the measured run. Install the pinned dependencies first. They require their own disk space.
+
 ## Choosing a check
 
 | Target | Coverage |
@@ -75,15 +79,15 @@ The [kernel driver](../tools/ReplayLibrary.lean) uses `Lean.Environment.replay` 
 
 A batch has access to earlier project declarations, including ones outside a given module's own import closure. The separate `LeanChecker.replayFromImports` tests check a module in its own import context. Neither form of replay reruns the source elaborator or verifies the physical interpretation of the statement.
 
-## Fixed-cube comparison example
+## Fixed-cube comparison
 
-`make matching-example` builds the library, then uses the [matching driver](../tools/matching.py) to compile all 85 standalone Lean files in `docs/continuum` in a fresh temporary directory under `.build`. The driver checks the file list, rejects library name collisions, treats warnings as errors, verifies all 196 named axiom reports and runs LeanChecker separately on each module. The temporary object files are discarded. Logs remain in `.build/logs`. For the final statements see [PhysicalParity](continuum/PhysicalParity.lean) and [BareRatioCheck](continuum/BareRatioCheck.lean). The [proof guide](continuum/PARITY-PROOF.md#verification-boundary) and [verification record](continuum/MATCHING-VERIFICATION.md) distinguish these checks from the library checks.
+The [85 matching modules](../Lean/Matching/) belong to the [library manifest](../proofs.sha256). The [root](../YMCS.lean) imports [BareRatioCheck](../Lean/Matching/BareRatioCheck.lean), which imports [PhysicalParity](../Lean/Matching/PhysicalParity.lean). All 85 receive individual LeanChecker replay in `make check` and participate in `make audit` and `make kernel`. The older `make matching-example` command remains an alias for `make check`. See the [proof guide](continuum/PARITY-PROOF.md#verification-boundary) and [verification record](continuum/MATCHING-VERIFICATION.md).
 
 `make parity-coefficient` compiles the [Gaussian numerical check](../Tests/Finite/check_parity_coefficient.cpp) with a C++17 compiler and runs the finite Fourier sums and [mesh-limit comparison](continuum/ODD-COEFFICIENT.md). This optional target is separate from `make test`.
 
 ## Reproduction and troubleshooting
 
-Logs are in `.build/logs`, including `Results.log`, `Signatures.log`, `AuditLibrary.log` and `ReplayLibrary.log` after the relevant checks. The [snapshot record](verification.txt) specifies what ran here. The signature baseline compares Lean's printed output byte for byte, so a formatting change can also trigger review.
+Logs are in `.build/logs`, including `Results.log`, `Signatures.log`, `AuditLibrary.log` and `ReplayLibrary.log` after the relevant checks. See the [current verification record](continuum/MATCHING-VERIFICATION.md) and the [earlier snapshots](verification.txt). The signature baseline compares Lean's printed output byte for byte, so a formatting change can also trigger review.
 
 The driver keys each local object by its source hash, transitive local dependency keys, toolchain version, library revisions and compiler flags. It checks the object digest before reuse. Retain the stamps with their objects. A build can resume after a failed module. Use a new checkout or a fresh output directory for a full source rebuild. From a shell with `YM_DIR` exported and the correct `lean` on `PATH`, the following uses an independent directory.
 

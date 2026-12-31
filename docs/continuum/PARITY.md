@@ -1,6 +1,6 @@
 # Detecting the signed level with two clovers
 
-**Status.** [The continuum theorem](PhysicalParity.lean) proves the leading parity-odd coefficient at levels $0,\pm1$ for the full normalized integral on small fixed cubes. [The strict signs](ContinuumParity.lean) already follow before evaluating the numerical coefficient. The [paper proof](PARITY-PROOF.md) and [check record](MATCHING-VERIFICATION.md) describe the completed argument. The criteria below record the earlier route.
+**Status.** [The continuum theorem](../../Lean/Matching/PhysicalParity.lean) proves the leading parity-odd coefficient at levels $0,\pm1$ for the full normalized integral on small fixed cubes. [The strict signs](../../Lean/Matching/ContinuumParity.lean) already follow before evaluating the numerical coefficient. The [paper proof](PARITY-PROOF.md) and [check record](MATCHING-VERIFICATION.md) describe the completed argument. The criteria below record the earlier route.
 
 The [matching report](MATCHING.md) distinguishes the actual Wilson Hessian, the centered model and the interacting response.
 
@@ -72,7 +72,7 @@ s=-\frac{4}{(2\pi)^3}\int_{[-\pi,\pi]^3}\frac{N}{D^2}\,d^3q >0 .
 
 To see why, take $F_0=\sin(q_0)(3+y+z-yz)/D$ and cyclically permute the axes for $F_1,F_2$. Each normal component vanishes on the corresponding faces. Adding the divergence to $16N/D^2$ leaves its integral unchanged. After multiplication by $D^2$, the sum is at most $-1$. The [polynomial identity](../../Lean/FiniteLevel/SlopeSign.lean#L26-L68) proves this by expanding the difference from the upper bound in products of nonnegative factors $1\pm x$, $1\pm y$, $1\pm z$. The divergence theorem then gives the strict integral sign.
 
-The equality of $s$ with the normalized alternating bubble derivative is unconditional. The [generic criterion for a specified Hessian](../../Lean/FiniteLevel/SlopeSign.lean#L219) assumes transversality and equality with the bubble on distinct axes. The axis calculation below bypasses that assumption. The [direct integral argument](ODD-COEFFICIENT.md#a-direct-integral-proof-of-the-slope) proves $s=1/\pi$ in [Lean](WilsonSlopeValue.lean).
+The equality of $s$ with the normalized alternating bubble derivative is unconditional. The [generic criterion for a specified Hessian](../../Lean/FiniteLevel/SlopeSign.lean#L219) assumes transversality and equality with the bubble on distinct axes. The axis calculation below bypasses that assumption. The [direct integral argument](ODD-COEFFICIENT.md#a-direct-integral-proof-of-the-slope) proves $s=1/\pi$ in [Lean](../../Lean/Matching/WilsonSlopeValue.lean).
 
 ## Opposite momenta for the specified axes
 
@@ -196,7 +196,7 @@ The factor six represents two cross pairings and three colors. The line arrays, 
 \lim_{j\to\infty}d_j^5P_1(d_j)=-\frac{3g_3^2s}{32\pi^2}<0.
 ```
 
-This criterion was an earlier route to the coefficient. On small fixed cubes the [full proof](PARITY-PROOF.md) obtains the signed error estimate by controlling the Gaussian remainder and evaluating the two centered lines. With $s=1/\pi$ the [result for the continuum pair](PhysicalParity.lean) has exactly the value above. The mass gap and infrared topological level remain open.
+This criterion was an earlier route to the coefficient. On small fixed cubes the [full proof](PARITY-PROOF.md) obtains the signed error estimate by controlling the Gaussian remainder and evaluating the two centered lines. With $s=1/\pi$ the [result for the continuum pair](../../Lean/Matching/PhysicalParity.lean) has exactly the value above. The mass gap and infrared topological level remain open.
 
 ## Verification
 

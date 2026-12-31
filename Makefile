@@ -27,8 +27,8 @@ docs:
 	$(PYTHON) -I tools/doclinks.py
 
 .PHONY: matching-example
-matching-example: build
-	$(PYTHON) -I -B tools/matching.py
+# Compatibility with the original standalone verification command.
+matching-example: check
 
 .PHONY: parity-coefficient
 parity-coefficient:
