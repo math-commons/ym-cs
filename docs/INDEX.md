@@ -10,6 +10,7 @@ The library keeps the original flat module names. For example, use `import Fixed
 
 * [Why one heavy Wilson fermion counts as one level](continuum/LEVEL.md) (smooth-background paper argument)
 * [The fixed-torus continuum construction](continuum/FIXED-TORUS.md)
+* [Osterwalder–Schrader axioms and the scope of reconstruction](OS-AXIOMS.md)
 * [Removing the time period at fixed spatial size](continuum/CYLINDER.md)
 * [Infinite volume and common time evolution for the six clovers](continuum/INFINITE-CLOVERS.md)
 * [Three two-point values detect the entire excited clover sector](continuum/ELEMENTARY-SIGNAL.md)

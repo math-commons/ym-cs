@@ -1,3 +1,18 @@
+Fixed-torus reflection positivity corollary
+Local checks on 30 December 2026, Lean 4.32.0
+SHA-256 of proofs.sha256
+8f6736beff1d9e51abdd5c198bc1b1034919f14df413db8900cca0e9f88708db
+
+Incremental build of FixedTorusOS and YMCS with 12,267 cached objects.
+95 named axiom checks including YMCS.Torus.Continuum.correlation_os.
+1,360 extension signatures matched. LeanChecker replayed 327 selected modules.
+Axiom audit and batch kernel replay passed for all 12,269 modules including
+the root, covering 108,114 constant records. The audit found 79,661 theorem
+records. The kernel replay checked 55 repeated theorems under fresh names.
+Both excluded 192 generated partial recursion helpers.
+The guide records the open infinite-volume and distributional hypotheses.
+The first release results below describe the preceding baseline.
+
 YM-CS first release verification
 Local checks on 29 December 2026
 
