@@ -9,6 +9,7 @@ import CutMoments
 import CylTestPhysical
 import EarlyInputs
 import EntropyTwo
+import EntropyWeight
 import EvenCube
 import FixedTorusOS
 import HeatBath
