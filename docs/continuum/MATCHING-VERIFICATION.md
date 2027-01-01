@@ -6,6 +6,8 @@ The [Matching directory](../../Lean/Matching/) contains all 85 modules of the fi
 
 **All five Lean targets passed on 1 January 2027.** The run used the proof sources in `41168595ce11081dcba3e02c24a2f7ba5d25f30c`. It began with zero cached YM–CS objects. The [pinned Lean 4.32.0 toolchain and external libraries](../BUILD.md#pinned-dependencies), including OpenAI-YM and Mathlib, were already installed and built. This was a cold project build on one machine. Independent reproduction on a second machine remains open.
 
+The log runs from **31 December 2026 at 22:34:16 UTC** to **1 January 2027 at 10:32:30 UTC** (11 h 58 m 14 s). At startup, Git still pointed to `2e74fe1` with the migration in the working tree. We committed it as `4116859` at 22:40:33 UTC, 6 m 17 s after the build started. The startup digest of `proofs.sha256` matches that commit and the digest below.
+
 | Command in run order | Wall time | What passed |
 | --- | ---: | --- |
 | `make check JOBS=8` | 9 h 05 m 14 s | 13,244 fresh compilations including the root, 892 named axiom reports, 1,360 matching signatures and 1,302 selected LeanChecker replays, including all 85 matching modules |
