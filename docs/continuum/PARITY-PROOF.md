@@ -1,6 +1,6 @@
 # A parity-odd two-point function on small fixed cubes
 
-**31 December 2026.** We compute the leading parity-odd term of a separated continuum correlation in the normalized SU(2) gauge integral. The proof first matches the full integral to an explicit centered Gaussian calculation. The strict signs already follow at this stage. We then [evaluate the coefficient](ODD-COEFFICIENT.md). The [Lean theorem](PhysicalParity.lean) states the limit directly for the continuum correlation. The [verification table](#verification-boundary) maps the argument to source.
+**31 December 2026.** We compute the leading parity-odd term of a separated continuum correlation in the normalized SU(2) gauge integral. The proof first matches the full integral to an explicit centered Gaussian calculation. The strict signs already follow at this stage. We then [evaluate the coefficient](ODD-COEFFICIENT.md). The [Lean theorem](../../Lean/Matching/PhysicalParity.lean) states the limit directly for the continuum correlation. The [verification table](#verification-boundary) maps the argument to source.
 
 ## Statement and scope
 
@@ -35,7 +35,7 @@ $$
  B_i^{\mathrm{clover}}(x)=\frac{1}{8\mathrm i}\sum_{P}(P-P^{-1}),\qquad
  Y_{ij}(x)=\frac{\beta}{2}\mathrm{tr}(B_i^{\mathrm{clover}}(x) B_j^{\mathrm{clover}}(x)).
 $$
-At fixed separated points take the continuum limit of products of $a^{-3}(Y_{ij}(x)-\langle Y_{ij}(0)\rangle_{L^3,a})$. Existence and uniqueness come from [the fixed-torus construction](../../Lean/Observables/FixedTorusFields.lean). Both reference terms drop out of the mixed pair because the shear mean vanishes. In particular the [level-one check](BareRatioCheck.lean) can be stated directly with the imaginary determinant, both unsubtracted lattice quadratics and the full partition function.
+At fixed separated points take the continuum limit of products of $a^{-3}(Y_{ij}(x)-\langle Y_{ij}(0)\rangle_{L^3,a})$. Existence and uniqueness come from [the fixed-torus construction](../../Lean/Observables/FixedTorusFields.lean). Both reference terms drop out of the mixed pair because the shear mean vanishes. In particular the [level-one check](../../Lean/Matching/BareRatioCheck.lean) can be stated directly with the imaginary determinant, both unsubtracted lattice quadratics and the full partition function.
 
 ## 1. Input from the signed integral
 
@@ -91,7 +91,7 @@ $$
  |H_N(z)|\le C e^{-c|z|},\qquad \sum_z H_N(z)=0. \tag{3}
 $$
 
-All matrix bounds below are entrywise. Internal dimensions are fixed. For the formal proof, [DiracEntryDecay](DiracEntryDecay.lean) specializes the library free propagator to the actual inverse by uniqueness. Each differentiated link has at most eight possible endpoint states including spin and color. In the [trace estimate](BubbleTrace.lean) each inverse leg joins states whose separation is at least the separation of the links minus two. Summing the exponentially decaying bound against $(1+|z|)^4$ gives a uniform fourth absolute moment.
+All matrix bounds below are entrywise. Internal dimensions are fixed. For the formal proof, [DiracEntryDecay](../../Lean/Matching/DiracEntryDecay.lean) specializes the library free propagator to the actual inverse by uniqueness. Each differentiated link has at most eight possible endpoint states including spin and color. In the [trace estimate](../../Lean/Matching/BubbleTrace.lean) each inverse leg joins states whose separation is at least the separation of the links minus two. Summing the exponentially decaying bound against $(1+|z|)^4$ gives a uniform fourth absolute moment.
 
 ### Curl coordinates and orientation
 
@@ -127,7 +127,7 @@ $$
  \sum_{j\ge0} w_j=1\quad (x>0).
 $$
 
-These assertions are [checked in Lean](LaplacianShell.lean). In brief, $y_j=4^j x a_j$ obeys $y_{j+1}=4y_j(1-y_j)$ and stays in $[0,1]$. Hence $a_j$ decreases from one, and tends to zero for $x>0$. The identity $xb_j=1-a_j$ gives $xB_j=1-a_j^4$. Telescope its square and use $w_j\le2a_j^4$.
+These assertions are [checked in Lean](../../Lean/Matching/LaplacianShell.lean). In brief, $y_j=4^j x a_j$ obeys $y_{j+1}=4y_j(1-y_j)$ and stays in $[0,1]$. Hence $a_j$ decreases from one, and tends to zero for $x>0$. The identity $xb_j=1-a_j$ gives $xB_j=1-a_j^4$. Telescope its square and use $w_j\le2a_j^4$.
 
 Replace $\lambda^{-2}$ in each term by $p_j(\lambda/12)/144$ and sum in $j$. At zero the numerator kills each polynomial term separately. Elsewhere this is the exact expansion. Since $\lambda/12$ has lattice range one, the $j$th piece after $q$ additional differences has support in $|z|\le16s+2+q\le20s$. Its multiplier at nonzero $k$ has modulus at most
 $$
@@ -138,7 +138,7 @@ Here $\lambda\asymp\rho^2$ by the elementary sine bounds.
 
 On a dyadic shell $h\le\rho<2h$ there are at most $C(Nh)^3$ nonzero modes whenever the shell is nonempty, since then $2h>2\pi/N$. After division by $N^3$ the absolute inverse sum on this shell is bounded by $C h^{q+1}\min(1,(sh)^{-8})$. Summing over dyadic $h$ below and above $1/s$ gives $Cs^{-q-1}$, also for $s>N$. This bound is summable in $j$ and only $20s\ge |z|$ can contribute. This proves (4) uniformly even for the smallest nonzero mode.
 
-One can also sum by the exact folded integer $\ell^1$ radius $a$. The [formal estimate](BandVolume.lean) uses at most $8(a+1)^2$ modes per shell. For $a\ge1$, $\lambda\asymp(a/N)^2$. Put $u_0=s/N$. The shell bound is
+One can also sum by the exact folded integer $\ell^1$ radius $a$. The [formal estimate](../../Lean/Matching/BandVolume.lean) uses at most $8(a+1)^2$ modes per shell. For $a\ge1$, $\lambda\asymp(a/N)^2$. Put $u_0=s/N$. The shell bound is
 $$
  C N^{-q-1} a^q \min(1,(u_0a)^{-8})
  \le C' s^{-q-1}\frac{u_0}{(1+u_0a)^2}.
@@ -151,7 +151,7 @@ $$
  |K(z)|\le C(1+|z|)^{-2},\qquad |\nabla K(z)|\le C(1+|z|)^{-3}. \tag{5}
 $$
 
-The [formal cancellation](HessianConvolution.lean) uses a single weighted bound for both ranges. Along the path from $z$ to $z-y$, each point $z'$ satisfies $1+|z|\le(1+|z'|)(1+|y|)$. After multiplying by $(1+|z|)^{2+q}$ the telescoped difference is at most $C|y|(1+|y|)^{2+q}$. The fourth moment suffices for $q=0,1$. This argument controls the full link Hessian before the inverse curl, including off-axis entries.
+The [formal cancellation](../../Lean/Matching/HessianConvolution.lean) uses a single weighted bound for both ranges. Along the path from $z$ to $z-y$, each point $z'$ satisfies $1+|z|\le(1+|z'|)(1+|y|)$. After multiplying by $(1+|z|)^{2+q}$ the telescoped difference is at most $C|y|(1+|y|)^{2+q}$. The fourth moment suffices for $q=0,1$. This argument controls the full link Hessian before the inverse curl, including off-axis entries.
 
 ## 3. The common Gaussian space for a path
 
@@ -159,12 +159,12 @@ Take a member of `omittedValues` in (1), with its path and readings fixed. The [
 
 * For $0\le j<m$, let $P_j$ send a tangent input of stage $j$ back to the original links by `back 0 j`. Let $L_j$ be the minimizing lift, including the equality of frames at the adjoining steps. Let $B_j$ be the high map and $Z_j$ a standard Gaussian in the free-coordinate space. Use independent $Z_j$ across steps. The [actual stage law](../../Lean/Observables/ParitySchurEdge.lean) is the law of $L_j A+B_j Z_j$.
 * At the last output, $P_m$ is [fromLast](../../Lean/Observables/ParityTailHistory.lean) with the final frame identification, so also $P_m=P_{m-1}L_{m-1}$. $B_m$ is the [terminal section](../../Lean/FiniteLevel/SchurTerminal.lean) on the range of the feature map and $Z_m$ is an independent standard Gaussian there. The [terminal route](../../Lean/Observables/ParitySchurList.lean) uses exactly this pushforward.
-* The [common curl lemmas](CommonCurl.lean) prove composition of the lifts, equality of the high maps and the microscopic field identity. In particular, writing $p_j=\sqrt\beta D P_j$ and $\xi_j=p_j B_j Z_j$,
+* The [common curl lemmas](../../Lean/Matching/CommonCurl.lean) prove composition of the lifts, equality of the high maps and the microscopic field identity. In particular, writing $p_j=\sqrt\beta D P_j$ and $\xi_j=p_j B_j Z_j$,
 $$
  p_j(L_j A+B_j Z_j)=p_{j+1}A+\xi_j .
 $$
 At the final high step this is the definition of `fromLast` and linearity. Deterministic passage across any interval by `back` therefore leaves the microscopic mean curl unchanged. The intervening frame maps [transfer](../../Lean/Observables/ParitySchurRead.lean) and [pullLinear](../../Lean/Observables/ParityEarlyLift.lean) are transports along equalities. After identifying the equal spaces they are the identity.
-* Write $C_j=\mathbb E\,\xi_j\xi_j^\mathsf T$. The last two theorems in [CommonCurl](CommonCurl.lean) identify precisely the high and terminal Gram matrices, including the factor $\beta$ from [scale_eq](../../Lean/Observables/ParitySchurSite.lean). For high indices the real-space noise law in [physicalFree](../../Lean/Observables/ParityJointSteps.lean) is the same Gaussian by [eval_origin](../../Lean/Observables/ParitySchurRead.lean). The proof works for singular $C_j$ and does not require translation invariance of any individual $C_j$.
+* Write $C_j=\mathbb E\,\xi_j\xi_j^\mathsf T$. The last two theorems in [CommonCurl](../../Lean/Matching/CommonCurl.lean) identify precisely the high and terminal Gram matrices, including the factor $\beta$ from [scale_eq](../../Lean/Observables/ParitySchurSite.lean). For high indices the real-space noise law in [physicalFree](../../Lean/Observables/ParityJointSteps.lean) is the same Gaussian by [eval_origin](../../Lean/Observables/ParitySchurRead.lean). The proof works for singular $C_j$ and does not require translation invariance of any individual $C_j$.
 
 By [CurlBounds](../../Lean/Observables/ParityTailGrid.lean) and the [high](../../Lean/Observables/ParityTailCancel.lean) and [terminal](../../Lean/Observables/ParityTailTerminal.lean) zero sums, with $s_j=\ell^j$,
 
@@ -178,7 +178,7 @@ The sum is for each separate face orientation and color, with the other indices 
 
 ## 4. Identification of the four Wick integrals
 
-Let $X,Y$ be the real symmetric matrices of the bare $00,01$ clovers on curl variables. They are the forms [tensor](../../Lean/Observables/ParityCloverFlux.lean) at the two sites of Section 1. Each is supported in a fixed neighborhood of its own center, with uniformly bounded entries and a bounded number of nonzero entries. The off-diagonal product is represented by the symmetric half-sum. First replace every reversed component by minus the representative component at its lower corner. To use the full ordered index set of [WickClosure](WickClosure.lean), extend the resulting $K,X,Y$ by zero on unused rows and columns. Every covariance in a cyclic trace is flanked by two such forms, so summing over the ordered indices gives the same trace as with the restricted covariances. Set
+Let $X,Y$ be the real symmetric matrices of the bare $00,01$ clovers on curl variables. They are the forms [tensor](../../Lean/Observables/ParityCloverFlux.lean) at the two sites of Section 1. Each is supported in a fixed neighborhood of its own center, with uniformly bounded entries and a bounded number of nonzero entries. The off-diagonal product is represented by the symmetric half-sum. First replace every reversed component by minus the representative component at its lower corner. To use the full ordered index set of [WickClosure](../../Lean/Matching/WickClosure.lean), extend the resulting $K,X,Y$ by zero on unused rows and columns. Every covariance in a cyclic trace is flanked by two such forms, so summing over the ordered indices gives the same trace as with the restricted covariances. Set
 
 $$
  S_j=\sum_{i<j} C_i,\quad
@@ -186,7 +186,7 @@ $$
  F_j=T(S_j,S_j,S_j).
 $$
 
-The arguments of $T$ are respectively the $XY,HX,HY$ edges. We verify the four fields of [Grid.WickIdentities](WickPartition.lean), keeping their distinct centering conventions.
+The arguments of $T$ are respectively the $XY,HX,HY$ edges. We verify the four fields of [Grid.WickIdentities](../../Lean/Matching/WickPartition.lean), keeping their distinct centering conventions.
 
 ### The induction invariant
 
@@ -249,13 +249,13 @@ $$
  4\mathrm{tr}(X B D_Y(V) A)
  =8\mathrm{tr}(X B K V Y A)+8\mathrm{tr}(X B Y V K A).
 $$
-By rotation and transpose, applying (8) gives $T(A,B,V)+T(B,A,V)$. Here the $HY$ edge has covariance $V$ in both terms. Swapping the clovers puts $V$ on $HX$, giving $T(A,V,B)+T(B,V,A)$. See also `attach` in [WickMatrices](WickMatrices.lean). The two factors $\alpha$ come from `priorGaussian` and [oldPair](../../Lean/Observables/ParityFieldHalf.lean).
+By rotation and transpose, applying (8) gives $T(A,B,V)+T(B,A,V)$. Here the $HY$ edge has covariance $V$ in both terms. Swapping the clovers puts $V$ on $HX$, giving $T(A,V,B)+T(B,V,A)$. See also `attach` in [WickMatrices](../../Lean/Matching/WickMatrices.lean). The two factors $\alpha$ come from `priorGaussian` and [oldPair](../../Lean/Observables/ParityFieldHalf.lean).
 
 The [through recursion](../../Lean/Observables/ParityFieldRoll.lean) starts at zero. Each backward step adds this covariance difference once and pulls the other terms by the deterministic low lift. `common_input` keeps the final mean curl equal to $\xi_j$ in every term. Summation over $i$ therefore gives exactly [extraValue](../../Lean/Observables/ParityFieldTrace.lean), including the plus sign in [freeRemainder](../../Lean/Observables/ParityFieldBand.lean). This proves the fourth identity.
 
 ### Correspondence with the checked matrix statements
 
-Write $P(B,D;U)=2(BUD+DUB)$ and $Z(U)=4\sum_{\sigma\in S_3}M_{\sigma(1)}U M_{\sigma(2)}U M_{\sigma(3)}$, with $(M_1,M_2,M_3)=(K,X,Y)$. These are `pair` and `tree` in [WickMatrices](WickMatrices.lean), the quadratic matrices of the pairs and triple from (7). More explicitly, after removing the common factor (8), the raw triple evaluated on a fresh Gaussian of covariance $A$ with prior $U$ is
+Write $P(B,D;U)=2(BUD+DUB)$ and $Z(U)=4\sum_{\sigma\in S_3}M_{\sigma(1)}U M_{\sigma(2)}U M_{\sigma(3)}$, with $(M_1,M_2,M_3)=(K,X,Y)$. These are `pair` and `tree` in [WickMatrices](../../Lean/Matching/WickMatrices.lean), the quadratic matrices of the pairs and triple from (7). More explicitly, after removing the common factor (8), the raw triple evaluated on a fresh Gaussian of covariance $A$ with prior $U$ is
 $$
  8\mathrm{tr}(K A X A Y A)+
  2\sum_{(B,D,E)}\mathrm{tr}(B A P(D,E;U) A)+
@@ -267,11 +267,11 @@ $$
  \mathrm{tr}(P(Y,P(K,X;V);B) A),
  \qquad B=C_i .
 $$
-This last equality uses the symmetry of the outer trace against $A$. Thus the calculation gives the four fields of [`Integrated`](WickClosure.lean) for the same matrices and path, as well as its three symmetry conditions. The passage from these traces to the stated triangle expressions is checked by `increment`, `memory` and `correction`. The sums up to $S_j$ come from conditional Gaussian integration alone. An independent identification of $\sum_j C_j$ with the Maxwell covariance is unnecessary here.
+This last equality uses the symmetry of the outer trace against $A$. Thus the calculation gives the four fields of [`Integrated`](../../Lean/Matching/WickClosure.lean) for the same matrices and path, as well as its three symmetry conditions. The passage from these traces to the stated triangle expressions is checked by `increment`, `memory` and `correction`. The sums up to $S_j$ come from conditional Gaussian integration alone. An independent identification of $\sum_j C_j$ with the Maxwell covariance is unnecessary here.
 
 ## 5. Estimate of a single labeled contraction
 
-By [wick_remainder and partition](WickPartition.lean) the actual $R_G$ is the sum of
+By [wick_remainder and partition](../../Lean/Matching/WickPartition.lean) the actual $R_G$ is the sum of
 $$
  W(a,c,e)=T(C_a,C_c,C_e),\qquad 0\le a,c,e\le m
 $$
@@ -289,7 +289,7 @@ $$
 $$
 For $|h|\le(1+\min(|v|,|v+h|))/2$, telescope using (5), then bound the remaining $|h|^{1-\theta}$ by the smaller endpoint scale to that power. Otherwise use the size bound at both endpoints, dominated by the smaller distance.
 
-Here is a weighted proof of (9) using [Convolution.convolution](CurlConvolution.lean). For a fixed choice of internal labels put $F(z)=C_c(x,z)$ and $G(z')=C_e(z',y)$ after ordering the two legs so that $s_c=s\le t=s_e$. Set
+Here is a weighted proof of (9) using [Convolution.convolution](../../Lean/Matching/CurlConvolution.lean). For a fixed choice of internal labels put $F(z)=C_c(x,z)$ and $G(z')=C_e(z',y)$ after ordering the two legs so that $s_c=s\le t=s_e$. Set
 $$
  W_t(a)=(1+a/t)^p,\qquad
  B_t(a)=\mathbf1_{a<t}\left(1+\frac{t}{1+a}\right)^p .
@@ -350,9 +350,9 @@ $$
 $$
 In the second it equals $t_0+d_a+(d_a+d_h)+|\delta-t_0|$. For fixed nonnegative integers $y,s$, $\sum_{x=0}^m q^{||x-y|-s|}\le4/(1-q)$ since each nonnegative exponent has at most four preimages. Fix the order of $c,e$ and sum over the smaller label, then $h$, then $a$. Each sum costs at most $4/(1-q)$, even though $s_0$ depends on $a$. Two orders and two alternatives give the stated factor since $q^{t_0}\le q^b+q^n+q^r$. For terminal terms, fixing $a=m$ or $h=m$ leaves only two geometric sums in each order. This proves (2).
 
-There is no condition requiring the two earlier lengths to grow relative to each other or to the band. For the [library triangle criterion](../../Lean/Observables/ParityScalarTriangle.lean) use $\ell^{-2u}\le q^u$. In the notation of [WickClosure](WickClosure.lean), set $\rho=q$, $D=Cg$ and $F=C_vg$ with the constants from the single-term bounds. We have proved `pointwise` on all labels, before masking, for the very same $K,X,Y$ as in `Integrated`. Thus `pathEstimates` holds.
+There is no condition requiring the two earlier lengths to grow relative to each other or to the band. For the [library triangle criterion](../../Lean/Observables/ParityScalarTriangle.lean) use $\ell^{-2u}\le q^u$. In the notation of [WickClosure](../../Lean/Matching/WickClosure.lean), set $\rho=q$, $D=Cg$ and $F=C_vg$ with the constants from the single-term bounds. We have proved `pointwise` on all labels, before masking, for the very same $K,X,Y$ as in `Integrated`. Thus `pathEstimates` holds.
 
-**The choice in Lean.** Take $\theta=1/2$. For every fixed $v$, absorb the terminal exponential in a common constant using $|x-y|/s_m\le 3\cdot16v$. Apply the same estimate with exponent $2d_a+d_h+|c-e|$ to every label. For $a=m$ this exponent includes $2u$ and for $h=m$ it includes $u$. In either case it is at least $u$ plus the required terminal exponent. The resulting bound $C_v g(q^b+q^n+q^r+q^u)$ suffices. The sharper $\ell^{-2u}$ in (2) is unnecessary for the formal argument. The [path estimate](WilsonSpatial.lean) uses the very same curl section in the initial matrices and in the spatial estimate.
+**The choice in Lean.** Take $\theta=1/2$. For every fixed $v$, absorb the terminal exponential in a common constant using $|x-y|/s_m\le 3\cdot16v$. Apply the same estimate with exponent $2d_a+d_h+|c-e|$ to every label. For $a=m$ this exponent includes $2u$ and for $h=m$ it includes $u$. In either case it is at least $u$ plus the required terminal exponent. The resulting bound $C_v g(q^b+q^n+q^r+q^u)$ suffices. The sharper $\ell^{-2u}$ in (2) is unnecessary for the formal argument. The [path estimate](../../Lean/Matching/WilsonSpatial.lean) uses the very same curl section in the initial matrices and in the spatial estimate.
 
 Given $\varepsilon>0$, use (1) with $\varepsilon/2$. Increase the successive lower thresholds for $b,n,r,u$ so (2) is below $\varepsilon/2$. At each sufficiently large $u$, for every sufficiently large $w$ there is at least one allowed history by (1), and (2) holds on all of them. Thus for successively sufficiently large $u,w$,
 
@@ -367,25 +367,25 @@ $$
  6\left(-\frac1{4\pi}\right)\frac{g}{4\pi}
        \left(\frac1{4\pi}\right)=-\frac{3g}{32\pi^3}.
 $$
-For each tolerance first choose $u$ large enough to approximate the limiting number after mesh refinement. For that $u$, take $w$ large enough for both finite-mesh approximations. The continuum term is independent of $w$, so the triangle inequality gives its limit. This is also the implication checked in [opposite_limits](FixedCubeMatching.lean). The [exact reversal and pure-zero identities](../../Lean/Observables/ParityClover.lean) give the other two levels. $\square$
+For each tolerance first choose $u$ large enough to approximate the limiting number after mesh refinement. For that $u$, take $w$ large enough for both finite-mesh approximations. The continuum term is independent of $w$, so the triangle inequality gives its limit. This is also the implication checked in [opposite_limits](../../Lean/Matching/FixedCubeMatching.lean). The [exact reversal and pure-zero identities](../../Lean/Observables/ParityClover.lean) give the other two levels. $\square$
 
 ## Verification boundary
 
-[PhysicalParity.lean](PhysicalParity.lean) proves the complex limit directly for `Continuum.correlation`. The only input is $g>0$. The block size, cube range and lower bound on $v$ occur **in the conclusion**. [ContinuumSignature.lean](ContinuumSignature.lean) also includes the matching estimate and the strict sign statement. The proof uses the actual paths throughout. The following guide identifies intermediate results that discharge the hypotheses of earlier reductions.
+[PhysicalParity.lean](../../Lean/Matching/PhysicalParity.lean) proves the complex limit directly for `Continuum.correlation`. The only input is $g>0$. The block size, cube range and lower bound on $v$ occur **in the conclusion**. [ContinuumSignature.lean](../../Lean/Matching/ContinuumSignature.lean) also includes the matching estimate and the strict sign statement. The proof uses the actual paths throughout. The following guide identifies intermediate results that discharge the hypotheses of earlier reductions.
 
 | Step | Lean proof |
 | --- | --- |
-| Signed comparison (1) and covariance bounds for one choice of scheme | [fixed_cube_gaussian](../../Lean/Observables/ParityScalarCompare.lean), [expanded inputs](PathInputs.lean) |
-| Formula (3), including the seam and the fourth moment | [DiracEntryDecay](DiracEntryDecay.lean), [VertexBounds](VertexBounds.lean), [BubbleTrace](BubbleTrace.lean), [WilsonColumns](WilsonColumns.lean) |
-| Curl section, ordered columns and the four convolutions | [CurlSection](CurlSection.lean), [WilsonConvolution](WilsonConvolution.lean) |
-| Polynomial expansion, range and Fourier sum for (4) | [LaplacianShell](LaplacianShell.lean), [GreenRange](GreenRange.lean), [BandVolume](BandVolume.lean), [GreenDecay](GreenDecay.lean) |
-| Formula (5) and the weighted half-Hölder inequality | [HessianConvolution](HessianConvolution.lean), [PhaseDecay](PhaseDecay.lean), [PhaseHolder](PhaseHolder.lean), [WilsonRegularity](WilsonRegularity.lean) |
-| Realization of (6) and Gaussian moments along a path | [CommonCurl](CommonCurl.lean), [PathCovariance](PathCovariance.lean), [WickShift](WickShift.lean), [WickHistory](WickHistory.lean) |
-| The four integrals and their actual matrices | [WickMemory](WickMemory.lean), [WickRoll](WickRoll.lean), [IntegratedHistory](IntegratedHistory.lean), [BareHistory](BareHistory.lean) |
-| Trace recursion, partition including ties and terminal indexing | [WickMatrices](WickMatrices.lean), [WickClosure](WickClosure.lean), [WickPartition](WickPartition.lean) |
-| The four estimates (10), cancellation and (9) | [PeriodicBump](PeriodicBump.lean), [CovarianceSum](CovarianceSum.lean), [CurlConvolution](CurlConvolution.lean), [PeriodicContraction](PeriodicContraction.lean) |
-| Labeled bound, terminal treatment and summation | [TrianglePrice](TrianglePrice.lean), [WilsonSpatial](WilsonSpatial.lean), [scale_sum](../../Lean/Observables/ParityScalarSum.lean) |
-| Matching and strict signs independent of the coefficient calculation | [fixed_cube_parity](ContinuumParity.lean) |
-| $s=1/\pi$ and the two centered lines | [WilsonSlopeValue](WilsonSlopeValue.lean), [CenteredSums](CenteredSums.lean), [CenteredValue](CenteredValue.lean) |
+| Signed comparison (1) and covariance bounds for one choice of scheme | [fixed_cube_gaussian](../../Lean/Observables/ParityScalarCompare.lean), [expanded inputs](../../Lean/Matching/PathInputs.lean) |
+| Formula (3), including the seam and the fourth moment | [DiracEntryDecay](../../Lean/Matching/DiracEntryDecay.lean), [VertexBounds](../../Lean/Matching/VertexBounds.lean), [BubbleTrace](../../Lean/Matching/BubbleTrace.lean), [WilsonColumns](../../Lean/Matching/WilsonColumns.lean) |
+| Curl section, ordered columns and the four convolutions | [CurlSection](../../Lean/Matching/CurlSection.lean), [WilsonConvolution](../../Lean/Matching/WilsonConvolution.lean) |
+| Polynomial expansion, range and Fourier sum for (4) | [LaplacianShell](../../Lean/Matching/LaplacianShell.lean), [GreenRange](../../Lean/Matching/GreenRange.lean), [BandVolume](../../Lean/Matching/BandVolume.lean), [GreenDecay](../../Lean/Matching/GreenDecay.lean) |
+| Formula (5) and the weighted half-Hölder inequality | [HessianConvolution](../../Lean/Matching/HessianConvolution.lean), [PhaseDecay](../../Lean/Matching/PhaseDecay.lean), [PhaseHolder](../../Lean/Matching/PhaseHolder.lean), [WilsonRegularity](../../Lean/Matching/WilsonRegularity.lean) |
+| Realization of (6) and Gaussian moments along a path | [CommonCurl](../../Lean/Matching/CommonCurl.lean), [PathCovariance](../../Lean/Matching/PathCovariance.lean), [WickShift](../../Lean/Matching/WickShift.lean), [WickHistory](../../Lean/Matching/WickHistory.lean) |
+| The four integrals and their actual matrices | [WickMemory](../../Lean/Matching/WickMemory.lean), [WickRoll](../../Lean/Matching/WickRoll.lean), [IntegratedHistory](../../Lean/Matching/IntegratedHistory.lean), [BareHistory](../../Lean/Matching/BareHistory.lean) |
+| Trace recursion, partition including ties and terminal indexing | [WickMatrices](../../Lean/Matching/WickMatrices.lean), [WickClosure](../../Lean/Matching/WickClosure.lean), [WickPartition](../../Lean/Matching/WickPartition.lean) |
+| The four estimates (10), cancellation and (9) | [PeriodicBump](../../Lean/Matching/PeriodicBump.lean), [CovarianceSum](../../Lean/Matching/CovarianceSum.lean), [CurlConvolution](../../Lean/Matching/CurlConvolution.lean), [PeriodicContraction](../../Lean/Matching/PeriodicContraction.lean) |
+| Labeled bound, terminal treatment and summation | [TrianglePrice](../../Lean/Matching/TrianglePrice.lean), [WilsonSpatial](../../Lean/Matching/WilsonSpatial.lean), [scale_sum](../../Lean/Observables/ParityScalarSum.lean) |
+| Matching and strict signs independent of the coefficient calculation | [fixed_cube_parity](../../Lean/Matching/ContinuumParity.lean) |
+| $s=1/\pi$ and the two centered lines | [WilsonSlopeValue](../../Lean/Matching/WilsonSlopeValue.lean), [CenteredSums](../../Lean/Matching/CenteredSums.lean), [CenteredValue](../../Lean/Matching/CenteredValue.lean) |
 
 The [verification record](MATCHING-VERIFICATION.md) describes how to compile and replay the proof. The [source audit](PARITY-AUDIT.md) explains the convention and indexing checks raised during the independent paper review. The finite numerical tests supply no hypotheses.

@@ -90,11 +90,11 @@ The difference has zero curl. [Zero energy](../../Lean/Observables/ParityTailNul
 
 ## 3. Four integrals in the same microscopic variables
 
-We give a second way to audit the generating function calculation. It keeps the powers of the physical scale outside the Gaussian identities. At a high input $i$ let $Z_i$ be the centered noise in its original coordinates and $L_i$ the deterministic minimizing lift. The law at output $a$ integrates $L_i a+Z_i$. Put $p_i=\sqrt\beta D P_i$ as in the paper, $\xi_i=p_i Z_i$, $C_i=\mathbb E \xi_i\xi_i^{\mathsf T}$, $S_i=\sum_{h<i}C_h$. At the terminal input use the terminal section. All real spaces are finite-dimensional. The [expanded statement and physical scale conversion](PathInputs.lean) are checked separately in Lean.
+We give a second way to audit the generating function calculation. It keeps the powers of the physical scale outside the Gaussian identities. At a high input $i$ let $Z_i$ be the centered noise in its original coordinates and $L_i$ the deterministic minimizing lift. The law at output $a$ integrates $L_i a+Z_i$. Put $p_i=\sqrt\beta D P_i$ as in the paper, $\xi_i=p_i Z_i$, $C_i=\mathbb E \xi_i\xi_i^{\mathsf T}$, $S_i=\sum_{h<i}C_h$. At the terminal input use the terminal section. All real spaces are finite-dimensional. The [expanded statement and physical scale conversion](../../Lean/Matching/PathInputs.lean) are checked separately in Lean.
 
 * [`localState`](../../Lean/Observables/ParityJointSteps.lean#L42) transfers the state carried **before** $i$. [`carried_next`](../../Lean/Observables/ParitySchurList.lean#L41) produces the next input by a single `advance`. Frame equalities in [`transfer`](../../Lean/Observables/ParitySchurRead.lean#L29) and [`pullLinear`](../../Lean/Observables/ParityEarlyLift.lean#L33) do not change units.
-* [`common_input` and `common_stage`](CommonCurl.lean#L63) give $p_i\,{\mathrm{back}}_{ij}=p_j$ and $p_i(L_i a+Z_i)=p_{i+1}a+\xi_i$. The [high](CommonCurl.lean#L120) and [terminal](CommonCurl.lean#L161) identities apply the **same** $\beta$ to raw second moments. This is [the initial scale](../../Lean/Observables/ParitySchurSite.lean#L71). It is independent of the stage index.
-* For a symmetric matrix $B$ write $Q_B(z)=z^{\mathsf T}Bz$. Let $P(B,D;C)=2(BCD+DCB)$ and $Z(K,X,Y;C)=4\sum_{\sigma}M_{\sigma(1)}C M_{\sigma(2)}C M_{\sigma(3)}$ for the six permutations of $K,X,Y$. These are `pair` and `tree` in [WickMatrices](WickMatrices.lean).
+* [`common_input` and `common_stage`](../../Lean/Matching/CommonCurl.lean#L63) give $p_i\,{\mathrm{back}}_{ij}=p_j$ and $p_i(L_i a+Z_i)=p_{i+1}a+\xi_i$. The [high](../../Lean/Matching/CommonCurl.lean#L120) and [terminal](../../Lean/Matching/CommonCurl.lean#L161) identities apply the **same** $\beta$ to raw second moments. This is [the initial scale](../../Lean/Observables/ParitySchurSite.lean#L71). It is independent of the stage index.
+* For a symmetric matrix $B$ write $Q_B(z)=z^{\mathsf T}Bz$. Let $P(B,D;C)=2(BCD+DCB)$ and $Z(K,X,Y;C)=4\sum_{\sigma}M_{\sigma(1)}C M_{\sigma(2)}C M_{\sigma(3)}$ for the six permutations of $K,X,Y$. These are `pair` and `tree` in [WickMatrices](../../Lean/Matching/WickMatrices.lean).
 
 ### A direct induction on the quadratic parts
 
@@ -120,7 +120,7 @@ In addition $XY(0)=HXY(0)=0$. This holds at the bare input. [`advance`](../../Le
 
 ### Where each physical factor enters
 
-Write $\alpha=\beta R^3$ for [`markScale`](../../Lean/Observables/ParityReferenceGrid.lean#L27). Let $A=C_j$. Each row below reduces to the named raw trace in [`Integrated`](WickClosure.lean#L85) multiplied by the same $\alpha^2/(d\beta^3)=gR^5/4$.
+Write $\alpha=\beta R^3$ for [`markScale`](../../Lean/Observables/ParityReferenceGrid.lean#L27). Let $A=C_j$. Each row below reduces to the named raw trace in [`Integrated`](../../Lean/Matching/WickClosure.lean#L85) multiplied by the same $\alpha^2/(d\beta^3)=gR^5/4$.
 
 | Term | Input and operation | Raw trace |
 | --- | --- | --- |
@@ -133,22 +133,22 @@ For $M$, one clover is centered under the current law and the other factor uses 
 
 ## 4. Resolution of the review points
 
-The mathematical conclusion now has two short entry points. [physical_signature](PhysicalParity.lean) specifies the complex continuum correlation itself. [fixed_cube_coefficient](ContinuumSignature.lean) gives the imaginary part, signs and comparison with the centered model on the same sequence. Each takes $g>0$ as its only hypothesis.
+The mathematical conclusion now has two short entry points. [physical_signature](../../Lean/Matching/PhysicalParity.lean) specifies the complex continuum correlation itself. [fixed_cube_coefficient](../../Lean/Matching/ContinuumSignature.lean) gives the imaginary part, signs and comparison with the centered model on the same sequence. Each takes $g>0$ as its only hypothesis.
 
 | Review question | Where the proof answers it |
 | --- | --- |
-| Are the signed estimate and high and terminal curl bounds available together? | [signed_inputs](PathInputs.lean) expands both on the same choice of scheme and rule. [fixed_cube_spatial](SpatialSignature.lean) takes them from a single application of [fixed_cube_gaussian](../../Lean/Observables/ParityScalarCompare.lean). |
-| Does the Gaussian algebra apply to the actual conditional integrals? | [WickHistory](WickHistory.lean) identifies the input and terminal laws. [WickMemory](WickMemory.lean) and [WickRoll](WickRoll.lean) handle the older terms. [actual_integrals](BareHistory.lean) gives all four with the same microscopic matrices. |
-| Does restricting to one orientation lose a factor of two? | [OrderedCurl](OrderedCurl.lean) reads only $i<j$, inserting the signed reversal as needed. [CloverMatrix](CloverMatrix.lean) fixes the orientation of the shear. [CurlSection](CurlSection.lean) reconstructs links modulo flat fields. [WilsonMatrix](WilsonMatrix.lean) shows that unused face columns vanish. |
-| Are the spatial bounds proved for that particular representation? | [WilsonRegularity](WilsonRegularity.lean) chooses the Green section, and [WilsonSpatial](WilsonSpatial.lean) applies the bounds on exactly the same history and section. The subtractions preceding (9) use a separate zero sum at each scale and internal index. |
-| Is the numerical result conditional on a degree or a Fourier limit? | [WilsonSlopeValue](WilsonSlopeValue.lean) evaluates the integral and [CenteredValue](CenteredValue.lean) proves the joint centered limit. The strict signs in [ContinuumParity](ContinuumParity.lean) need neither calculation. |
-| Which parts have been replayed? | See the [verification record](MATCHING-VERIFICATION.md) for separate library and standalone checks and their exclusions. |
+| Are the signed estimate and high and terminal curl bounds available together? | [signed_inputs](../../Lean/Matching/PathInputs.lean) expands both on the same choice of scheme and rule. [fixed_cube_spatial](../../Lean/Matching/SpatialSignature.lean) takes them from a single application of [fixed_cube_gaussian](../../Lean/Observables/ParityScalarCompare.lean). |
+| Does the Gaussian algebra apply to the actual conditional integrals? | [WickHistory](../../Lean/Matching/WickHistory.lean) identifies the input and terminal laws. [WickMemory](../../Lean/Matching/WickMemory.lean) and [WickRoll](../../Lean/Matching/WickRoll.lean) handle the older terms. [actual_integrals](../../Lean/Matching/BareHistory.lean) gives all four with the same microscopic matrices. |
+| Does restricting to one orientation lose a factor of two? | [OrderedCurl](../../Lean/Matching/OrderedCurl.lean) reads only $i<j$, inserting the signed reversal as needed. [CloverMatrix](../../Lean/Matching/CloverMatrix.lean) fixes the orientation of the shear. [CurlSection](../../Lean/Matching/CurlSection.lean) reconstructs links modulo flat fields. [WilsonMatrix](../../Lean/Matching/WilsonMatrix.lean) shows that unused face columns vanish. |
+| Are the spatial bounds proved for that particular representation? | [WilsonRegularity](../../Lean/Matching/WilsonRegularity.lean) chooses the Green section, and [WilsonSpatial](../../Lean/Matching/WilsonSpatial.lean) applies the bounds on exactly the same history and section. The subtractions preceding (9) use a separate zero sum at each scale and internal index. |
+| Is the numerical result conditional on a degree or a Fourier limit? | [WilsonSlopeValue](../../Lean/Matching/WilsonSlopeValue.lean) evaluates the integral and [CenteredValue](../../Lean/Matching/CenteredValue.lean) proves the joint centered limit. The strict signs in [ContinuumParity](../../Lean/Matching/ContinuumParity.lean) need neither calculation. |
+| Which parts have been replayed? | See the [verification record](MATCHING-VERIFICATION.md) for the integrated library checks, their exclusions and the earlier standalone runs. |
 
 The geometric exponent is **at least** $\min(b,n,r)$. Equality occurs, for example, when $b=n=r=1$, $u=2$, $w=4$ and $(a,c,e)=(4,5,5)$. The [sum over shifted distances](PARITY-PROOF.md#which-triples-occur-and-how-to-sum-them) proves that the weak inequality suffices. In fact, with $h=\max(c,e)$ and these labels we have $2|a-w|+|h-w|+|c-e|=1$. The [finite regression](../../Tests/Finite/check_gaussian_tail.py) includes this boundary, and [scale_sum](../../Lean/Observables/ParityScalarSum.lean#L194) gives the general bound.
 
 ## 5. Direct check on the bare determinant integral
 
-The [additional Lean test](BareRatioCheck.lean) states the result without `Continuum.correlation`, `mixed`, `leadingMatch` or any Gaussian hypothesis in its conclusion. At level one put $m=v\ell^u$, $N=16m(j+1)$, $a=L/N$ and $\beta=4/(ag)$. The two sites have time coordinates $j+1$ and $N-(j+1)$ on the mesh and zero spatial coordinates. Their separation is exactly $d_u=L/(8m)$. Let
+The [additional Lean test](../../Lean/Matching/BareRatioCheck.lean) states the result without `Continuum.correlation`, `mixed`, `leadingMatch` or any Gaussian hypothesis in its conclusion. At level one put $m=v\ell^u$, $N=16m(j+1)$, $a=L/N$ and $\beta=4/(ag)$. The two sites have time coordinates $j+1$ and $N-(j+1)$ on the mesh and zero spatial coordinates. Their separation is exactly $d_u=L/(8m)$. Let
 $$
  I_{u,j}=\int e^{-S_W(U)}\,\mathrm{Im}\det D(U)\,
            Y_{00}(U,x)\,Y_{01}(U,y)\,dU .
@@ -159,4 +159,4 @@ $$
  \left| d_u^5\frac{I_{u,j}}{(\mathrm{Re} Z_{u,j})a^6}
        +\frac{3g}{32\pi^3}\right|<\varepsilon .
 $$
-The denominator is the actual signed partition function, real and strictly positive, times the two normalization powers of the lattice fields. The shear one-point function vanishes, so the two [reference subtractions cancel](../../Lean/Observables/ParityIntegral.lean#L33). The [exact finite identity](../../Lean/Observables/ParityIntegral.lean#L73) uses the imaginary part of the determinant directly. [scaled_limit](../../Lean/Observables/ParityGrid.lean#L118) takes $j\to\infty$ at each fixed $u$. Combining that limit with [fixed_cube_coefficient](ContinuumSignature.lean) costs two errors of at most $\varepsilon/2$. In particular the mesh index $j$ need not follow a block-power sequence. Its threshold can depend on $u$.
+The denominator is the actual signed partition function, real and strictly positive, times the two normalization powers of the lattice fields. The shear one-point function vanishes, so the two [reference subtractions cancel](../../Lean/Observables/ParityIntegral.lean#L33). The [exact finite identity](../../Lean/Observables/ParityIntegral.lean#L73) uses the imaginary part of the determinant directly. [scaled_limit](../../Lean/Observables/ParityGrid.lean#L118) takes $j\to\infty$ at each fixed $u$. Combining that limit with [fixed_cube_coefficient](../../Lean/Matching/ContinuumSignature.lean) costs two errors of at most $\varepsilon/2$. In particular the mesh index $j$ need not follow a block-power sequence. Its threshold can depend on $u$.

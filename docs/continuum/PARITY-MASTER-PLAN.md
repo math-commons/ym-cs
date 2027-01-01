@@ -4,9 +4,9 @@
 
 **Original Lean target.** Prove in Lean that one separated two-point function in the constructed SU(2) theory has a strictly negative imaginary part at $k=1$. Pure Yang–Mills gives zero at every positive coupling. The [sign criterion](../../Lean/Observables/ParityLagSign.lean#L42) is proved. Its essential input, `Grid.lagComparison` on arbitrarily fine meshes, is open.
 
-**Current result.** The [paper proof](PARITY-PROOF.md) and [Lean theorem](PhysicalParity.lean) establish the sign and leading coefficient on short-distance sequences of small cubes. The proof uses the [fixed-cube comparison](FIELD-MATCHING.md). It bypasses the original `lagComparison` route. The tasks and estimates below describe the original strategy as of 30 December.
+**Current result.** The [paper proof](PARITY-PROOF.md) and [Lean theorem](../../Lean/Matching/PhysicalParity.lean) establish the sign and leading coefficient on short-distance sequences of small cubes. The proof uses the [fixed-cube comparison](FIELD-MATCHING.md). It bypasses the original `lagComparison` route. The tasks and estimates below describe the original strategy as of 30 December.
 
-**Start here.** Read [the verification table](PARITY-PROOF.md#verification-boundary) and [fixed_cube_coefficient](ContinuumSignature.lean). The [proof of the strict signs](ContinuumParity.lean) is independent of the [numerical calculation](CenteredValue.lean).
+**Start here.** Read [the verification table](PARITY-PROOF.md#verification-boundary) and [fixed_cube_coefficient](../../Lean/Matching/ContinuumSignature.lean). The [proof of the strict signs](../../Lean/Matching/ContinuumParity.lean) is independent of the [numerical calculation](../../Lean/Matching/CenteredValue.lean).
 
 [Exact target](#the-exact-target) · [Power count](#error-budget) · [Free calculation](#2-match-the-actual-wilson-quadratic-form-to-the-finite-model) · [Interacting estimate](#3-bound-the-interacting-correction-on-the-same-history) · [External results](#which-external-results-to-use)
 

@@ -1,3 +1,4 @@
+import BareRatioCheck
 import BeamEnclosure
 import BellDensity
 import BlockStep

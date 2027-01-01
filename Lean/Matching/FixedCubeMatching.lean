@@ -1,4 +1,4 @@
-import YMCS
+import ParityScalarTarget
 /-!
 # Conditional comparison on one fixed cube, with controls independent of accuracy
 -/

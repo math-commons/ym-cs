@@ -1802,3 +1802,15 @@ import YMCS
 #print axioms YMCS.Torus.ParityClover.Grid.leadingMatch.signal
 #check YMCS.Torus.ParityClover.Grid.gaussianComparison.signal
 #print axioms YMCS.Torus.ParityClover.Grid.gaussianComparison.signal
+
+/-! Continuum parity at fixed physical volume. -/
+#check YMCS.Torus.ParityClover.Grid.fixed_cube_matching
+#print axioms YMCS.Torus.ParityClover.Grid.fixed_cube_matching
+#check YMCS.Torus.ParityClover.Grid.fixed_cube_parity
+#print axioms YMCS.Torus.ParityClover.Grid.fixed_cube_parity
+#check YMCS.Torus.ParityClover.Grid.fixed_cube_coefficient
+#print axioms YMCS.Torus.ParityClover.Grid.fixed_cube_coefficient
+#check YMCS.Torus.ParityClover.physical_signature
+#print axioms YMCS.Torus.ParityClover.physical_signature
+#check YMCS.Torus.ParityClover.bare_ratio_check
+#print axioms YMCS.Torus.ParityClover.bare_ratio_check

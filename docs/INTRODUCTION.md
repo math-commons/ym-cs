@@ -91,13 +91,13 @@ Both expectations use the same $k$ and spacing. The subtraction uses the nearest
 
 ## A parity-odd continuum observable
 
-Take the cube of side $L$ for both measurement and reference subtraction. Put the $00$ field at time $d/2$ and the $01$ field at time $-d/2$ modulo $L$, at the same spatial position. The shear $01$ has zero mean. The resulting connected correlation is purely imaginary and changes sign under $k\mapsto-k$. For $k=0$ this forces zero at every positive coupling. For $k=\pm1$ the [continuum theorem](continuum/PhysicalParity.lean) gives
+Take the cube of side $L$ for both measurement and reference subtraction. Put the $00$ field at time $d/2$ and the $01$ field at time $-d/2$ modulo $L$, at the same spatial position. The shear $01$ has zero mean. The resulting connected correlation is purely imaginary and changes sign under $k\mapsto-k$. For $k=0$ this forces zero at every positive coupling. For $k=\pm1$ the [continuum theorem](../Lean/Matching/PhysicalParity.lean) gives
 $$
  \lim_{u\to\infty}d_u^5\langle Q_{00}(d_u/2)Q_{01}(-d_u/2)\rangle_k
    =-\frac{3i k g_3^2}{32\pi^3},
  \qquad d_u=\frac{L}{8v\ell^u}.
 $$
-Fix $g_3^2>0$. The proof chooses an odd block size $\ell\ge32$. Take $L$ sufficiently small, then take the integer $v$ sufficiently large, and hold both fixed. The mesh has already been removed at each $d_u>0$. The [bare integral check](continuum/BareRatioCheck.lean) spells out this order of limits.
+Fix $g_3^2>0$. The proof chooses an odd block size $\ell\ge32$. Take $L$ sufficiently small, then take the integer $v$ sufficiently large, and hold both fixed. The mesh has already been removed at each $d_u>0$. The [bare integral check](../Lean/Matching/BareRatioCheck.lean) spells out this order of limits.
 
 The [proof](continuum/PARITY-PROOF.md) keeps the determinant phase and the partition function in the multiscale comparison. Three Gaussian covariances connect the quadratic phase to the two clovers. Each covariance has a zero sum in microscopic curl coordinates. Subtracting a constant using that identity makes the error summable over all three scale indices. The centered calculation then gives the [Wilson slope and two Fourier integrals](continuum/ODD-COEFFICIENT.md). The result agrees with the tree-level prediction.
 
