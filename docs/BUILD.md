@@ -57,6 +57,8 @@ The [driver](../tools/build.py) uses flat module names and compiles each module 
 
 Allow about **9 hours for a cold `make check`** or **12 hours for all five Lean checks** on a comparable machine. The [measured run](continuum/MATCHING-VERIFICATION.md#integrated-library) used eight jobs on a 16-core Apple silicon Mac with 128 GiB of RAM. The 13,243 proof modules and the root compiled from source. Long chains of imports limit how many jobs can run at once.
 
+The largest sampled sum of resident memory across build processes was **33.9 GiB** during the exhaustive replay. This figure can count shared pages more than once. Start with fewer jobs on a smaller machine.
+
 The completed `.build` directory occupied **2.5 GiB**. Budget at least 13 GiB free after installing the toolchain and external dependencies, since the driver requires more than 10 GiB free before it starts each compilation. External packages and their build products need additional space and are excluded from these measurements.
 
 ## Choosing a check

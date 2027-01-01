@@ -16,13 +16,21 @@ The [Matching directory](../../Lean/Matching/) contains all 85 modules of the fi
 
 The [audit](../../tools/AuditLibrary.lean) permitted only `propext`, `Classical.choice` and `Quot.sound`. The audit and batch replay excluded 208 generated `_unsafe_rec` helpers, all reported as `partial=true` and `unsafe=false`. The [five new named checks](../../Tests/Results.lean), including [`physical_signature`](../../Lean/Matching/PhysicalParity.lean#L27) and [`bare_ratio_check`](../../Lean/Matching/BareRatioCheck.lean#L18), each reported exactly the three permitted axioms.
 
-To reproduce the run, prepare the [build environment](../BUILD.md#pinned-dependencies), start with an empty project object directory and run the commands in the table in order. The last four commands reuse the objects from the first. On a 16-core arm64 Mac with 128 GiB of RAM the sequence took 11 h 58 m, with 2.5 GiB in `.build` at completion. The SHA-256 digest of `proofs.sha256` was `7f0c29dd424efa42f1ea62198cf9e9e13d22b017ef026adc9738ab3544b33b72`.
+The full sequence took **11 h 58 m** with eight jobs on a 16-core arm64 Mac with 128 GiB of RAM. The largest sampled sum of resident memory across build processes was **33.9 GiB**, during `make replay`. Shared pages can be counted in several processes. The completed `.build` directory occupied **2.5 GiB**, excluding the toolchain and external dependencies.
+
+To reproduce the cold run, prepare the [build environment](../BUILD.md#pinned-dependencies) and use a fresh YM–CS checkout. Verify the integrated manifest from the project root.
+
+```sh
+shasum -a 256 -c proofs.sha256
+```
+
+The SHA-256 digest of `proofs.sha256` was `7f0c29dd424efa42f1ea62198cf9e9e13d22b017ef026adc9738ab3544b33b72`. Run the five commands in the table in order. For a cold build at this revision, `make check` should print `Using 0 cached objects. Building 13244 modules.` The last four commands reuse the objects built by the first.
 
 The inventory, local documentation links, 57 finite regression tests, both geometry checks, five Gaussian-tail tests and [numerical coefficient check](ODD-COEFFICIENT.md) also passed.
 
 ## Combined tree
 
-This section records the earlier run **before** moving the matching modules into the library. Its commands and manifest digests refer to that revision.
+This section records the run **before library integration**. For the current checkout, use the [integrated library instructions](#integrated-library).
 
 **All four Lean checks passed on 31 December 2026** at [`1fe2be4`](https://github.com/math-commons/ym-cs/tree/1fe2be4294d99a9ed2d5ab06462ba667cb727e4c). This revision combines the parity work with the [fixed-torus reflection positivity theorem](../../Lean/Observables/FixedTorusOS.lean) from [PR #2](https://github.com/math-commons/ym-cs/pull/2). The [root](../../YMCS.lean) imports `FixedTorusOS`, and [the result checks](../../Tests/Results.lean) include `correlation_os`.
 
@@ -35,26 +43,7 @@ This section records the earlier run **before** moving the matching modules into
 
 **Scope.** Both library checks excluded 204 generated `_unsafe_rec` helpers. The audit identified every one as partial with `unsafe=false`. At that revision the 85 standalone modules were outside the root, library audit and batch kernel replay. The fourth target covered them separately. In particular, [`fixed_cube_coefficient`](../../Lean/Matching/ContinuumSignature.lean#L47), [`physical_signature`](../../Lean/Matching/PhysicalParity.lean#L27) and [`bare_ratio_check`](../../Lean/Matching/BareRatioCheck.lean#L18) each replayed successfully and reported only the three axioms above.
 
-### Reproducing the combined run at `1fe2be4`
-
-The run used Lean 4.32.0 on arm64 macOS with the [pinned dependencies](../BUILD.md#pinned-dependencies). It took about 86 minutes with six build jobs. The build driver validated and reused 12,413 objects from an earlier local checkout and compiled 746 modules, including the root. **Independent reproduction from a clean checkout on a second machine remains outstanding.**
-
-On [that revision](https://github.com/math-commons/ym-cs/tree/1fe2be4294d99a9ed2d5ab06462ba667cb727e4c), follow its [build guide](https://github.com/math-commons/ym-cs/blob/1fe2be4294d99a9ed2d5ab06462ba667cb727e4c/docs/BUILD.md) and run these commands from the project root. For a cold project build start with no YM–CS objects. Adjust `JOBS` to the available memory.
-
-```sh
-make inventory
-shasum -a 256 -c docs/continuum/matching.sha256
-make JOBS=6 check audit kernel matching-example
-```
-
-The [library manifest](https://github.com/math-commons/ym-cs/blob/1fe2be4294d99a9ed2d5ab06462ba667cb727e4c/proofs.sha256) covered all 13,319 Lean sources in the library, root and tests. The [matching manifest](https://github.com/math-commons/ym-cs/blob/1fe2be4294d99a9ed2d5ab06462ba667cb727e4c/docs/continuum/matching.sha256) covers all 85 standalone sources, both drivers and the toolchain pin. All entries matched. Their SHA-256 digests at the tested revision are
-
-```text
-6fa837127ab12fc36eaeae8f4b482dbbd0df53531a3149b7fa391c1af3f73078  proofs.sha256
-a56ff263c15f54bd9abd41ed740ba92291d39cdae98ef2aac1e437daa3138c0c  docs/continuum/matching.sha256
-```
-
-For individual replay of **every** library proof module in a single run, use `make replay`. The combined run used the selection in `make check` and the full batch replay in `make kernel`.
+The earlier run took about 86 minutes with six jobs on arm64 macOS. Lean 4.32.0 reused 12,413 validated objects and compiled 746 modules including the root. The [archived instructions and checksums](https://github.com/math-commons/ym-cs/blob/2e74fe14fc847022ed16a16c05cbb316276f453d/docs/continuum/MATCHING-VERIFICATION.md#reproducing-the-combined-run) describe the two manifests used at the time. Both matched.
 
 ## Earlier development snapshots
 
@@ -107,16 +96,7 @@ The [continuum theorem](../../Lean/Matching/PhysicalParity.lean) and the [level-
 | Level-one determinant ratio | [BareRatioCheck](../../Lean/Matching/BareRatioCheck.lean) | 1 | 1 |
 | **Total** | | **85** | **196** |
 
-#### Reproducing the proof checks
-
-On the pre-integration revision, the [source manifest](https://github.com/math-commons/ym-cs/blob/1fe2be4294d99a9ed2d5ab06462ba667cb727e4c/docs/continuum/matching.sha256) includes all 85 standalone modules, both Python drivers and the pinned toolchain. Its SHA-256 digest is `a56ff263c15f54bd9abd41ed740ba92291d39cdae98ef2aac1e437daa3138c0c`. From the project root, in the [build environment](../BUILD.md), run
-
-```sh
-shasum -a 256 -c docs/continuum/matching.sha256
-make matching-example
-```
-
-At that revision the driver checks that its module list equals the set of standalone files and that no name shadows a library object. It compiles the files from source in an empty temporary object directory with warnings treated as errors. [The axiom checker](../../tools/build.py) matches every printed name to its source request in order, rejects unexpected axioms and requires at least one report per file. Each standalone module is then replayed separately with `LeanChecker.replayFromImports`. The driver checks that all source hashes are unchanged when it finishes.
+The [archived standalone check](https://github.com/math-commons/ym-cs/blob/2e74fe14fc847022ed16a16c05cbb316276f453d/docs/continuum/MATCHING-VERIFICATION.md#reproducing-the-proof-checks) used a separate manifest for 85 modules, two Python drivers and the toolchain pin. It checked names for collisions, compiled each source in a fresh object directory with warnings treated as errors, verified the named axiom reports and replayed each module from its imports. The [integrated library](#integrated-library) now covers these modules in the main manifest and checks.
 
 #### Recorded compilation and replay results
 

@@ -1,0 +1,18 @@
+YM–CS
+
+This project draws on the mathematical methods and Lean formalization of
+the OpenAI Yang–Mills team, including the organization of the multiscale
+analysis and the four-dimensional free gauge field estimates.
+
+OpenAI-YM-20261104
+https://github.com/yang-mills-group/OpenAI-YM-20261104
+Revision c1bb5a5566b2bad9d593980d470439f815895317
+Original project code released under the Apache License, Version 2.0.
+
+YM–CS uses the Current, Traffic and Primal modules of YM.Next.FREE_KERNELS
+from a separately installed OpenAI-YM checkout. Its upstream NOTICE credits
+the Mathlib authors whose work it adapts and lists the relevant sources.
+https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/NOTICE
+
+See docs/INTRODUCTION.md for the mathematical inputs and docs/SOURCES.md
+for the Lean dependencies and their licenses.

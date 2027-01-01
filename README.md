@@ -79,4 +79,4 @@ We thank the Lean and Mathlib communities for the proof assistant and mathematic
 
 ## License
 
-The code, proofs and documentation are available under the [Apache License, Version 2.0](LICENSE).
+The code, proofs and documentation are available under the [Apache License, Version 2.0](LICENSE). See the [attribution notice](NOTICE) for the OpenAI Yang–Mills input.
