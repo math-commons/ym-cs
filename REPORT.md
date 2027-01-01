@@ -145,6 +145,8 @@ $$
 
 Under this hypothesis, [`construct`](Lean/Observables/InfiniteCloverTheory.lean) yields unique large-box correlations, reflection positivity and one time evolution on the clover-generated Hilbert space. The approach to infinite volume is exponential for fixed separated products. The [orthogonal complement of all stationary states](Lean/Observables/InfiniteCloverGap.lean) contracts at least as fast as $e^{-\alpha t}$. The stationary space has dimension between one and $d$. [At rank one](docs/continuum/RANK-ONE-ORDERS.md) there is a unique vacuum up to scalars and the order-of-limits conclusion is stronger. At higher rank, [taking time to infinity first](docs/continuum/ORDER.md) requires care about splitting of the lowest band.
 
+A [single normalized heat weight](Lean/Observables/EntropyWeight.lean) suffices to obtain some finite rank. On squares of side $2B_j$ with $s_j/B_j\to0$, suppose that for infinitely many $j$ one state has weight at least a fixed $c>0$ at time $s_j$. The state may depend on $j$. Its contribution to the purity bounds the doubled-time log ratio by $-2\log c$, so one can choose $r$ before applying the [entropy criterion](Lean/Observables/EntropyRank.lean) at aspect $2s_j/B_j$. Establishing such a lower bound at level one remains open.
+
 To obtain a nontrivial mass gap, one must also show that an excitation survives. Under the same scalar estimate, the [three-reading theorem](docs/continuum/ELEMENTARY-SIGNAL.md) makes this equivalent to
 
 $$

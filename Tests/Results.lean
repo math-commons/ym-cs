@@ -12,6 +12,10 @@ import YMCS
 #print axioms YMCS.Marked.InfiniteBox.Cylinder.construct
 #check YMCS.Marked.InfiniteBox.construct
 #print axioms YMCS.Marked.InfiniteBox.construct
+#check YMCS.Marked.Stress.Time.scalar_of_defect
+#print axioms YMCS.Marked.Stress.Time.scalar_of_defect
+#check YMCS.Marked.Stress.Time.scalar_of_share
+#print axioms YMCS.Marked.Stress.Time.scalar_of_share
 #check YMCS.Marked.FiniteLevel.WindowTest.Frequent.plane
 #print axioms YMCS.Marked.FiniteLevel.WindowTest.Frequent.plane
 #check YMCS.Level.PureGuard.Serial.uniform_charts
