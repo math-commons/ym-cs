@@ -40,7 +40,9 @@ make audit
 make kernel
 ```
 
-All 85 modules of the [continuum parity proof](Lean/Matching/) are part of the library. The root exposes [the continuum coefficient](Lean/Matching/PhysicalParity.lean#L27) and [the bare integral](Lean/Matching/BareRatioCheck.lean#L18). Both appear in the [named checks](Tests/Results.lean). See the [verification record](docs/continuum/MATCHING-VERIFICATION.md) for coverage and the [build guide](docs/BUILD.md#planning-a-build) for resource requirements. We welcome independent reproduction on a second machine.
+All 85 modules of the [continuum parity proof](Lean/Matching/) are part of the library. The root exposes [the continuum coefficient](Lean/Matching/PhysicalParity.lean#L27) and [the bare integral](Lean/Matching/BareRatioCheck.lean#L18). Both appear in the [named checks](Tests/Results.lean).
+
+A [cold project build and full verification](docs/continuum/MATCHING-VERIFICATION.md#integrated-library) passed on one machine with prebuilt external dependencies. LeanChecker replayed every proof module from its own imports. See the [build guide](docs/BUILD.md#planning-a-build) for timings and disk use. We welcome independent reproduction on a second machine.
 
 ## Library map
 

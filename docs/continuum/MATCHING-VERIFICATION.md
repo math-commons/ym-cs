@@ -4,6 +4,22 @@
 
 The [Matching directory](../../Lean/Matching/) contains all 85 modules of the fixed-cube comparison. [YMCS](../../YMCS.lean) now imports [BareRatioCheck](../../Lean/Matching/BareRatioCheck.lean) and thereby [PhysicalParity](../../Lean/Matching/PhysicalParity.lean). The [manifest](../../proofs.sha256) covers the 13,243 proof modules, the root and 160 test files. See the [build guide](../BUILD.md) for the pinned toolchain and reproduction instructions.
 
+**All five Lean targets passed on 1 January 2027.** The run used the proof sources in `41168595ce11081dcba3e02c24a2f7ba5d25f30c`. It began with zero cached YM–CS objects. The [pinned Lean 4.32.0 toolchain and external libraries](../BUILD.md#pinned-dependencies), including OpenAI-YM and Mathlib, were already installed and built. This was a cold project build on one machine. Independent reproduction on a second machine remains open.
+
+| Command in run order | Wall time | What passed |
+| --- | ---: | --- |
+| `make check JOBS=8` | 9 h 05 m 14 s | 13,244 fresh compilations including the root, 892 named axiom reports, 1,360 matching signatures and 1,302 selected LeanChecker replays, including all 85 matching modules |
+| `make audit` | 17 s | 119,324 constant records, including 87,447 theorem records, across all 13,244 modules |
+| `make kernel` | 7 m 35 s | Batch kernel replay of the same 119,324 records, including 75 repeated theorem records checked under fresh names |
+| `make core-tests JOBS=8` | 2 m 16 s | All 158 original continuum scripts, including 4,255 axiom reports |
+| `make replay JOBS=8` | 2 h 42 m 52 s | All 13,243 proof modules replayed from their own imports, with the named axiom and signature checks repeated |
+
+The [audit](../../tools/AuditLibrary.lean) permitted only `propext`, `Classical.choice` and `Quot.sound`. The audit and batch replay excluded 208 generated `_unsafe_rec` helpers, all reported as `partial=true` and `unsafe=false`. The [five new named checks](../../Tests/Results.lean), including [`physical_signature`](../../Lean/Matching/PhysicalParity.lean#L27) and [`bare_ratio_check`](../../Lean/Matching/BareRatioCheck.lean#L18), each reported exactly the three permitted axioms.
+
+To reproduce the run, prepare the [build environment](../BUILD.md#pinned-dependencies), start with an empty project object directory and run the commands in the table in order. The last four commands reuse the objects from the first. On a 16-core arm64 Mac with 128 GiB of RAM the sequence took 11 h 58 m, with 2.5 GiB in `.build` at completion. The SHA-256 digest of `proofs.sha256` was `7f0c29dd424efa42f1ea62198cf9e9e13d22b017ef026adc9738ab3544b33b72`.
+
+The inventory, local documentation links, 57 finite regression tests, both geometry checks, five Gaussian-tail tests and [numerical coefficient check](ODD-COEFFICIENT.md) also passed.
+
 ## Combined tree
 
 This section records the earlier run **before** moving the matching modules into the library. Its commands and manifest digests refer to that revision.

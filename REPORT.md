@@ -190,7 +190,9 @@ The next analytical task is to bound that one-link change on scales where the fi
 
 ## 5. Verification
 
-### Combined tree checked on 31 December 2026
+### Integrated library checked on 1 January 2027
+
+The [cold build and full verification](docs/continuum/MATCHING-VERIFICATION.md#integrated-library) passed on one Mac using prebuilt external dependencies. We compiled all 13,243 proof modules and the root from source. The axiom audit and batch kernel replay covered 119,324 constant records. LeanChecker also replayed each proof module from its own imports. Independent reproduction on another machine remains open.
 
 The [integrated library](docs/continuum/MATCHING-VERIFICATION.md) includes all 85 modules of the parity proof. The [root](YMCS.lean) reaches [the normalized lattice integral](Lean/Matching/BareRatioCheck.lean#L18), [the continuum observable](Lean/Matching/PhysicalParity.lean#L27) and [the joint sign and coefficient theorem](Lean/Matching/ContinuumSignature.lean#L47). The [named tests](Tests/Results.lean) report their axioms. The [proof guide](docs/continuum/PARITY-PROOF.md#verification-boundary) traces the inputs to each step.
 

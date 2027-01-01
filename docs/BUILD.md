@@ -55,7 +55,9 @@ The [driver](../tools/build.py) uses flat module names and compiles each module 
 
 ## Planning a build
 
-The library contains 13,243 proof modules plus the root. See the [verification record](continuum/MATCHING-VERIFICATION.md) for the measured run. Install the pinned dependencies first. They require their own disk space.
+Allow about **9 hours for a cold `make check`** or **12 hours for all five Lean checks** on a comparable machine. The [measured run](continuum/MATCHING-VERIFICATION.md#integrated-library) used eight jobs on a 16-core Apple silicon Mac with 128 GiB of RAM. The 13,243 proof modules and the root compiled from source. Long chains of imports limit how many jobs can run at once.
+
+The completed `.build` directory occupied **2.5 GiB**. Budget at least 13 GiB free after installing the toolchain and external dependencies, since the driver requires more than 10 GiB free before it starts each compilation. External packages and their build products need additional space and are excluded from these measurements.
 
 ## Choosing a check
 
@@ -95,6 +97,8 @@ The driver keys each local object by its source hash, transitive local dependenc
 python3 -I tools/build.py check --out .local/cold --jobs 1
 python3 -I tools/library.py audit --out .local/cold
 python3 -I tools/library.py kernel --out .local/cold
+python3 -I tools/build.py build --out .local/cold --core-tests --jobs 1
+python3 -I tools/build.py replay --out .local/cold --jobs 1
 ```
 
 Use a previously unused path for a cold run. Reusing the path permits incremental builds. The direct Python commands read environment variables, while `.local/settings.mk` only affects Make.
