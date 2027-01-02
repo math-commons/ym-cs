@@ -64,13 +64,15 @@ The directory layout groups files for reading. Lean imports still use the origin
 
 ## Acknowledgments
 
-By **OpenAI Astra** and **Claude Fable**, directed by **Michael R. Douglas**.
+Original work by **OpenAI Astra** and **Claude Fable**, directed by **Michael R. Douglas**.
 
 We thank Edward Witten for suggesting this problem and for helpful discussions.
 
 We thank the OpenAI Yang–Mills team for the analysis and Lean proofs of the quadratic blocking recursion, the minimizing interpolation between lattices, and the locality bounds for curvature and its first differences. The [dependency analysis](docs/INTRODUCTION.md#lean-dependencies) details how the proofs for local fields, Wilson squares and bulk pressure use this work.
 
 We thank the Lean and Mathlib communities for the proof assistant and mathematical library.
+
+We credit subsequent contributions by role, including new arguments, formalization, computation, exposition and review. Please tell us [what you contributed and which sources you used](CONTRIBUTING.md#sources-and-credit). We preserve credit for substantial contributions in the relevant file or the [source record](docs/SOURCES.md).
 
 ## References
 

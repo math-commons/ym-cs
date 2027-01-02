@@ -2,6 +2,20 @@
 
 Start with the [claims report](REPORT.md) and the [build guide](docs/BUILD.md). Use a separate working branch for each question. Keep proposed comparisons with other regulators outside this baseline unless the comparison has its own explicit hypotheses and proof.
 
+## Sources and credit
+
+Include a short source statement in every pull request, including changes to notes, tests, scripts and data. Describe what you added and what you checked. Say “none” when there are no outside sources or no substantive AI assistance. Flag uncertainty explicitly. A single sentence is fine for a small edit.
+
+* **Mathematics.** Credit the source of the statement and the argument separately when they differ. Cite a paper and section, a theorem or a public discussion. If an issue comment supplied the idea, link to it. Say what you proved, extended, corrected or formalized.
+* **Implementation.** Distinguish work you wrote independently, a library you import and material you copied, adapted, translated or generated. For reuse, give the source link, revision, path or declaration, changes, license or permission and retained notices. For generated files, identify the generator and inputs. List only dependencies relevant to the change.
+* **People and tools.** Give the name or handle and role each contributor wants credited. Describe substantive AI assistance, including the tool or model if known, what it did, what material it transformed and what a person reviewed. Disclose unresolved checks.
+
+The human submitter should confirm authority to submit their own work under [Apache-2.0](LICENSE) and identify the terms covering third-party material. Keep applicable notices and mark modifications. If permission is uncertain, describe the issue without posting the material or private correspondence. Ask a maintainer before including it.
+
+**Before merge**, record who reviewed what and resolve permission questions for the material being included. Preserve agreed credit and sources for substantial changes in the relevant file or [source record](docs/SOURCES.md), with a link to the pull request. One entry can cover a batch with common origins and terms. List exceptions separately. Agree on any change to the project byline with the people concerned.
+
+See the [sample statements and worked source audit](docs/PROVENANCE-EXAMPLE.md). Maintainers handle release audits.
+
 ## Changing the library
 
 1. Choose a unique module name, including on a case-insensitive filesystem. Place the file in the relevant subdirectory of [Lean](Lean/). Use one `import Name` per line, with the original flat module names.

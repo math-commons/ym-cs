@@ -1,6 +1,8 @@
 # Scope and source provenance
 
-The AI systems OpenAI Astra and Claude Fable developed the mathematics and Lean formalization under the direction of Michael R. Douglas. The [citation file](../CITATION.cff) records the project credits. The code, proofs and documentation are licensed under the [Apache License, Version 2.0](../LICENSE).
+For new work, see [sources and credit](../CONTRIBUTING.md#sources-and-credit) and the [worked example](PROVENANCE-EXAMPLE.md). Record substantial contributions here or next to the work. Include the agreed name or handle, role, pull request, affected files, mathematical sources, implementation sources, tools and applicable terms.
+
+For the original release, the AI systems OpenAI Astra and Claude Fable developed the mathematics and Lean formalization under the direction of Michael R. Douglas. The [citation file](../CITATION.cff) records the project credits. The code, proofs and documentation are licensed under the [Apache License, Version 2.0](../LICENSE).
 
 OpenAI-YM is a separately installed [Lean dependency](INTRODUCTION.md#lean-dependencies). Its original project code uses the [Apache License, Version 2.0](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/LICENSE), the same license as YM–CS. The pinned distribution records [attribution notices](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/NOTICE) and [third-party licenses](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/THIRD_PARTY.md). The YM–CS [attribution notice](../NOTICE) identifies this dependency. [FaceRows4](../Lean/Kernels/FaceRows4.lean#L1-L3) imports three distinct free gauge field modules. [Projection](../Lean/Kernels/Projection.lean#L1) also imports `Traffic`.
 
